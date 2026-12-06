@@ -1,0 +1,132 @@
+[
+    {
+        "id": "evt_1789992597_357adc53",
+        "target_phone": "admin",
+        "type": "test_ping",
+        "payload": {
+            "message": "Admin ping test"
+        },
+        "timestamp": "2026-09-21T14:09:57+02:00",
+        "delivered": true
+    },
+    {
+        "id": "evt_1789992597_1e32e4ab",
+        "target_phone": "admin",
+        "type": "new_pending_ad",
+        "payload": {
+            "property": {
+                "id": "prop_1789992597_648",
+                "title": "Test Agricultural Land for Realtime Alert",
+                "description": "Testing continuous ringing alert for Super Admin",
+                "price": 1500000,
+                "location": "Tenkasi Main Road",
+                "city": "Tenkasi",
+                "propertyType": "Land",
+                "areaSqFt": 4356,
+                "superBuiltUpSqFt": 4356,
+                "carpetAreaSqFt": 4356,
+                "bedrooms": null,
+                "bathrooms": null,
+                "furnishingStatus": "Unfurnished",
+                "facing": "East",
+                "floor": "Ground Floor",
+                "maintenanceMonthly": null,
+                "landmark": "",
+                "posterType": "Direct Owner",
+                "landUnit": "Cent",
+                "landUnitValue": null,
+                "landFeatures": [],
+                "approvalType": "DTCP Approved",
+                "isBankLoanAvailable": false,
+                "isPriceNegotiable": true,
+                "waterSource": "Both",
+                "hasLift": false,
+                "hasTrees": false,
+                "treesDetails": "",
+                "hasIncome": false,
+                "incomeDetails": "",
+                "isLease": false,
+                "rentalSubType": "",
+                "advanceAmount": null,
+                "commercialAreaType": "",
+                "hasTable": false,
+                "hasFan": false,
+                "hasWaterSupply": false,
+                "hasShutter": false,
+                "powerPhase": "Single Phase",
+                "contactPhone": "9876543210",
+                "sellerName": "Karthik Test",
+                "sellerPhone": "9876543210",
+                "imageKeys": [
+                    "house_1"
+                ],
+                "imageUrls": [],
+                "imageUrl": null,
+                "customImageBase64": null,
+                "amenities": [
+                    "24x7 Security",
+                    "Power Backup"
+                ],
+                "agent": {
+                    "id": "user_1789992597",
+                    "name": "Karthik Test",
+                    "agencyName": "நேரடி உரிமையாளர் (Direct Owner)",
+                    "phone": "9876543210",
+                    "email": "tenkasidreams@gmail.com"
+                },
+                "postedDate": "2026-09-21T14:09:57+02:00",
+                "status": "pending",
+                "isFavorite": false,
+                "isVerified": false,
+                "isFeatured": false,
+                "isUserPosted": true,
+                "isPremium": true,
+                "views": 1,
+                "enquiries": 0
+            },
+            "notification": {
+                "id": "notif_1789992597_240",
+                "type": "new_property_ad",
+                "title": "🔔 புதிய விளம்பரம் அப்ரூவலுக்கு வந்துள்ளது!",
+                "message": "Karthik Test (9876543210) என்பவர் 'Test Agricultural Land for Realtime Alert' (₹1,500,000) என்ற புதிய விளம்பரத்தை பதிவிட்டுள்ளார். சரிபார்த்து அப்ரூவல் வழங்கவும்.",
+                "propertyId": "prop_1789992597_648",
+                "propertyTitle": "Test Agricultural Land for Realtime Alert",
+                "sellerName": "Karthik Test",
+                "sellerPhone": "9876543210",
+                "price": 1500000,
+                "propertyType": "Land",
+                "location": "Tenkasi Main Road",
+                "timestamp": "2026-09-21T14:09:57+02:00",
+                "isRead": false,
+                "status": "pending"
+            },
+            "timestamp": "2026-09-21T14:09:57+02:00"
+        },
+        "timestamp": "2026-09-21T14:09:57+02:00",
+        "delivered": true
+    },
+    {
+        "id": "evt_1789992598_9abd7b08",
+        "target_phone": "admin",
+        "type": "pending_ad_action_taken",
+        "payload": {
+            "propertyId": "prop_1789992597_648",
+            "status": "active",
+            "action": "approved"
+        },
+        "timestamp": "2026-09-21T14:09:58+02:00",
+        "delivered": true
+    },
+    {
+        "id": "evt_1789992598_4aabdecf",
+        "target_phone": "9876543210",
+        "type": "property_approval_status",
+        "payload": {
+            "propertyId": "prop_1789992597_648",
+            "status": "active",
+            "message": "உங்கள் விளம்பரம் வெற்றிகரமாக அப்ரூவல் செய்யப்பட்டது!"
+        },
+        "timestamp": "2026-09-21T14:09:58+02:00",
+        "delivered": false
+    }
+]

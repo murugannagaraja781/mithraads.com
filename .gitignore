@@ -1,0 +1,10 @@
+# Environment & secrets
+.env
+**/.env
+
+# Large binary builds
+*.apk
+
+# OS & editor files
+.DS_Store
+Thumbs.db
