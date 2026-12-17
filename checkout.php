@@ -5,9 +5,9 @@ header('Content-Type: text/html; charset=utf-8');
 
 // 1. Extract and sanitize parameters
 $propertyId = trim($_GET['property_id'] ?? $_GET['id'] ?? '');
-$buyerName = trim($_GET['buyer_name'] ?? $_GET['name'] ?? 'Tenkasi Dreams Buyer');
+$buyerName = trim($_GET['buyer_name'] ?? $_GET['name'] ?? 'mithraads.com Buyer');
 $buyerPhone = trim($_GET['buyer_phone'] ?? $_GET['phone'] ?? '9894174944');
-$buyerEmail = trim($_GET['buyer_email'] ?? $_GET['email'] ?? 'buyer@tenkasidreams.com');
+$buyerEmail = trim($_GET['buyer_email'] ?? $_GET['email'] ?? 'buyer@mithraads.com');
 $method = trim($_GET['method'] ?? 'Call');
 
 $price = OFFER_ACTIVE ? OFFER_UNLOCK_PRICE : CONTACT_UNLOCK_PRICE;
@@ -44,7 +44,7 @@ $isLive = (RAZORPAY_MODE === 'live');
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>பாதுகாப்பான கட்டணம் | தென்காசி கனவுகள்</title>
+  <title>பாதுகாப்பான கட்டணம் | mithraads.com</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -239,7 +239,7 @@ $isLive = (RAZORPAY_MODE === 'live');
 <div class="checkout-card">
   <div class="card-header">
     <div class="brand-badge">
-      <span>🏛️ தென்காசி கனவுகள்</span>
+      <span>🏛️ mithraads.com</span>
       <span class="mode-pill"><?php echo $isLive ? 'LIVE' : 'TEST MODE'; ?></span>
     </div>
     <h1 class="title">தொடர்பு எண் திறப்பு</h1>
@@ -349,7 +349,7 @@ async function launchRazorpay() {
       key: orderData.key_id || CONFIG.keyId,
       amount: orderData.amount,
       currency: orderData.currency || 'INR',
-      name: 'தென்காசி கனவுகள்',
+      name: 'mithraads.com',
       description: 'உரிமையாளர் தொடர்பு எண் திறப்பு',
       order_id: orderData.order_id,
       prefill: {
@@ -452,7 +452,7 @@ function handleAppDone() {
     window.FlutterApp.postMessage('payment_done');
   } else {
     try { window.close(); } catch (e) {}
-    window.location.href = 'https://ads.navanagari.com/close_webview';
+    window.location.href = 'https://mithraads.com/close_webview';
   }
 }
 

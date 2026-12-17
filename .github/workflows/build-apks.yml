@@ -1,0 +1,62 @@
+name: Build Android WebView APKs
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android-wrapper/**'
+      - '.github/workflows/build-apks.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Generate CI release signing keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore /tmp/mithraads-release.jks \
+            -alias mithraads \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass mithraads2026 -keypass mithraads2026 \
+            -dname "CN=mithraads.com, OU=Mobile, O=mithraads, L=Tenkasi, ST=TamilNadu, C=IN"
+
+      - name: Build User & Admin Release APKs
+        working-directory: android-wrapper
+        env:
+          ANDROID_KEYSTORE_PATH: /tmp/mithraads-release.jks
+          ANDROID_KEYSTORE_PASS: mithraads2026
+          ANDROID_KEY_ALIAS: mithraads
+          ANDROID_KEY_PASS: mithraads2026
+        run: |
+          gradle assembleUserRelease assembleAdminRelease --no-daemon
+
+      - name: Package Ads.apk and AdsAdmin.apk
+        run: |
+          mkdir -p /tmp/apks
+          cp android-wrapper/app/build/outputs/apk/user/release/app-user-release.apk /tmp/apks/Ads.apk
+          cp android-wrapper/app/build/outputs/apk/admin/release/app-admin-release.apk /tmp/apks/AdsAdmin.apk
+
+      - name: Upload APK Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: mithraads-olx-apks
+          path: |
+            /tmp/apks/Ads.apk
+            /tmp/apks/AdsAdmin.apk

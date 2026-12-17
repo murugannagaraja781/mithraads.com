@@ -18,55 +18,115 @@ require_once __DIR__ . '/config.php';
 
 $categoriesFile = DATA_DIR . '/categories.json';
 
-// Default categories with localized Tamil labels and modern assets
+// Default 12 OLX Categories with localized Tamil + English labels and assets
 $defaultCategories = [
     [
-        'id' => 'house',
-        'nameTa' => 'வீடு',
-        'nameEn' => 'House / Villa',
+        'id' => 'cars',
+        'nameTa' => 'கார்கள்',
+        'nameEn' => 'Cars',
+        'image' => 'assets/images/olx_car.jpg',
+        'icon' => '🚗',
+        'badge' => 'Hatchback, Sedan, SUV',
+        'subcategories' => ['Maruti Suzuki', 'Hyundai', 'Tata', 'Mahindra', 'Toyota', 'Honda']
+    ],
+    [
+        'id' => 'properties',
+        'nameTa' => 'சொத்துக்கள்',
+        'nameEn' => 'Properties',
         'image' => 'assets/images/cat_house.png',
         'icon' => '🏠',
-        'badge' => 'தனி வீடு & வில்லா'
+        'badge' => 'வீடு, நிலம், கடை, வாடகை',
+        'subcategories' => ['House & Villa', 'Land & Plots', 'For Rent: Houses & Flats', 'Shops & Commercial', 'Farmland']
     ],
     [
-        'id' => 'land',
-        'nameTa' => 'நிலம் / மனை',
-        'nameEn' => 'Plots & Land',
-        'image' => 'assets/images/cat_land.png',
-        'icon' => '📐',
-        'badge' => 'DTCP & மனை'
+        'id' => 'mobiles',
+        'nameTa' => 'மொபைல்கள்',
+        'nameEn' => 'Mobiles',
+        'image' => 'assets/images/olx_mobile.jpg',
+        'icon' => '📱',
+        'badge' => 'Smartphones & Tablets',
+        'subcategories' => ['Mobile Phones', 'Tablets', 'Mobile Accessories']
     ],
     [
-        'id' => 'farmland',
-        'nameTa' => 'தோட்டம்',
-        'nameEn' => 'Farm & Garden',
-        'image' => 'assets/images/cat_farm.png',
-        'icon' => '🌴',
-        'badge' => 'போர் & இலவச EB'
+        'id' => 'jobs',
+        'nameTa' => 'வேலைவாய்ப்பு',
+        'nameEn' => 'Jobs',
+        'image' => 'assets/images/olx_jobs.jpg',
+        'icon' => '💼',
+        'badge' => 'Full Time, Part Time, Driver',
+        'subcategories' => ['Sales & Marketing', 'Driver / Delivery', 'Data Entry & Back Office', 'IT & Software', 'Technician']
     ],
     [
-        'id' => 'shop',
-        'nameTa' => 'கடை / வணிகம்',
-        'nameEn' => 'Shop & Commercial',
-        'image' => 'assets/images/cat_shop.png',
-        'icon' => '🏪',
-        'badge' => 'மெயின் ரோடு & பஜார்'
+        'id' => 'bikes',
+        'nameTa' => 'பைக் & ஸ்கூட்டர்',
+        'nameEn' => 'Bikes',
+        'image' => 'assets/images/olx_bike.jpg',
+        'icon' => '🏍️',
+        'badge' => 'Motorcycles, Scooters, Cycles',
+        'subcategories' => ['Motorcycles', 'Scooters', 'Electric Scooters', 'Bicycles', 'Spare Parts']
     ],
     [
-        'id' => 'apartment',
-        'nameTa' => 'அபார்ட்மெண்ட்',
-        'nameEn' => 'Apartment & Flat',
-        'image' => 'assets/images/cat_apartment.png',
-        'icon' => '🏢',
-        'badge' => '1, 2, 3 BHK & லிப்ட்'
+        'id' => 'electronics',
+        'nameTa' => 'எலக்ட்ரானிக்ஸ்',
+        'nameEn' => 'Electronics & Appliances',
+        'image' => 'assets/images/olx_electronics.jpg',
+        'icon' => '💻',
+        'badge' => 'TV, Laptop, AC, Fridge',
+        'subcategories' => ['Computers & Laptops', 'TVs, Video & Audio', 'AC & Coolers', 'Kitchen & Home Appliances', 'Cameras & Lenses']
     ],
     [
-        'id' => 'rental',
-        'nameTa' => 'வாடகைக்கு',
-        'nameEn' => 'Rental Property',
-        'image' => 'assets/images/cat_rental.png',
-        'icon' => '🔑',
-        'badge' => 'வாடகை & லீஸ் (7 வகைகள்)'
+        'id' => 'commercial',
+        'nameTa' => 'வணிக வாகனங்கள்',
+        'nameEn' => 'Commercial Vehicles',
+        'image' => 'assets/images/olx_commercial.jpg',
+        'icon' => '🚚',
+        'badge' => 'Pickup, Auto, Tractor, Spares',
+        'subcategories' => ['Commercial & Other Vehicles', 'Spare Parts']
+    ],
+    [
+        'id' => 'furniture',
+        'nameTa' => 'பர்னிச்சர்',
+        'nameEn' => 'Furniture',
+        'image' => 'assets/images/olx_furniture.jpg',
+        'icon' => '🛋️',
+        'badge' => 'Sofa, Beds, Dining, Office',
+        'subcategories' => ['Sofa & Dining', 'Beds & Wardrobes', 'Home Decor & Garden', 'Office Furniture']
+    ],
+    [
+        'id' => 'fashion',
+        'nameTa' => 'ஃபேஷன்',
+        'nameEn' => 'Fashion',
+        'image' => 'assets/images/olx_fashion.jpg',
+        'icon' => '⌚',
+        'badge' => 'Men, Women, Watches, Shoes',
+        'subcategories' => ['Men', 'Women', 'Kids', 'Watches & Footwear']
+    ],
+    [
+        'id' => 'hobbies',
+        'nameTa' => 'புத்தகம் & விளையாட்டு',
+        'nameEn' => 'Books, Sports & Hobbies',
+        'image' => 'assets/images/olx_hobbies.jpg',
+        'icon' => '🎸',
+        'badge' => 'Books, Gym, Music, Sports',
+        'subcategories' => ['Books & Study', 'Gym & Fitness', 'Musical Instruments', 'Sports Equipment']
+    ],
+    [
+        'id' => 'pets',
+        'nameTa' => 'செல்லப்பிராணிகள்',
+        'nameEn' => 'Pets',
+        'image' => 'assets/images/olx_pets.jpg',
+        'icon' => '🐾',
+        'badge' => 'Dogs, Birds, Aquarium',
+        'subcategories' => ['Dogs', 'Fishes & Aquarium', 'Birds', 'Pet Food & Accessories']
+    ],
+    [
+        'id' => 'services',
+        'nameTa' => 'சேவைகள்',
+        'nameEn' => 'Services',
+        'image' => 'assets/images/olx_services.jpg',
+        'icon' => '🛠️',
+        'badge' => 'AC Repair, Movers, Legal',
+        'subcategories' => ['Electronics & Appliance Repair', 'Home Renovation & Painting', 'Packers & Movers', 'Legal & Document Services']
     ]
 ];
 
@@ -76,7 +136,11 @@ function getCategories($file, $defaults) {
         return $defaults;
     }
     $data = json_decode(file_get_contents($file), true);
-    return is_array($data) ? $data : $defaults;
+    if (!is_array($data) || count($data) < 10) {
+        file_put_contents($file, json_encode($defaults, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+        return $defaults;
+    }
+    return $data;
 }
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';

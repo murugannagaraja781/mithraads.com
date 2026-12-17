@@ -1,14 +1,20 @@
 <!DOCTYPE html>
-<html lang="ta">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Ads - ரியல் எஸ்டேட் & விளம்பரங்கள் | Navanagari Ads</title>
-  <meta name="description" content="Navanagari Ads - நிலம், மனை, வீடு, தோட்டம் வாங்க விற்க சிறந்த விளம்பரத் தளம்.">
+  <title>mithraads.com - Buy & Sell Cars, Bikes, Mobiles, Properties, Electronics & Jobs</title>
+  <meta name="description" content="mithraads.com - Free local classifieds marketplace to buy and sell Cars, Bikes, Mobiles, Electronics, Furniture, Properties, Jobs & Services.">
   
-  <link rel="icon" type="image/png" href="assets/images/app_logo.png">
+  <link rel="icon" type="image/png" href="assets/images/icon_192.png">
+  <link rel="apple-touch-icon" href="assets/images/icon_192.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#002F34">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=20260920_v3">
+  <link rel="stylesheet" href="css/style.css?v=20261217_olx6">
 </head>
 <body>
 
@@ -19,36 +25,53 @@
       <div class="container-xl">
         <div class="header-main-row">
           
-          <!-- Top Row on Mobile: Brand Logo + Location + Actions -->
+          <!-- Row 1 (OLX Style): Brand Logo left + Clean Location & Lang right on Mobile -->
           <div class="header-top-mobile-group">
-            <!-- Brand Logo -->
             <a href="index.html" class="header-brand">
-              <img src="assets/images/app_logo.png" alt="Navanagari Ads Logo" class="header-logo-img" onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='flex';">
+              <img id="headerLogoImg" src="assets/images/app_logo.png" alt="mithraads.com Logo" class="header-logo-img" onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='flex';">
               <div id="brandFallback" class="brand-text-block" style="display: none;">
-                <span class="brand-title">Ads</span>
-                <span class="brand-subtitle">NAVANAGARI ADS</span>
+                <span class="brand-title">mithraads.com</span>
+                <span class="brand-subtitle">OLX MARKETPLACE</span>
               </div>
             </a>
 
-            <!-- Location Selector (OLX Style) -->
-            <div class="header-location-box" onclick="alert('தென்காசி, திருநெல்வேலி, குற்றாலம், சுரண்டை பகுதிகள் தேர்ந்தெடுக்கப்பட்டுள்ளது')">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-              <span id="headerLocation" class="header-location-text">Tenkasi</span>
-              <span class="location-arrow">▼</span>
+            <div class="header-top-right-mob">
+              <div class="header-location-box" onclick="openLocationPickerModal()" title="Select Location / GPS">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.686-7-11a7 7 0 1 1 14 0c0 5.314-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <span id="headerLocation" class="header-location-text">Tenkasi</span>
+                <span class="location-arrow">▾</span>
+              </div>
+              <button class="lang-btn lang-toggle-btn mobile-lang-btn" onclick="toggleLanguage()" title="Switch Language">தமிழ்</button>
             </div>
           </div>
 
-          <!-- Wide Search Bar (OLX Style - Row 2 on Mobile) -->
-          <div class="header-search-bar">
-            <input type="text" class="header-search-input" id="searchInput" placeholder="வீடு, நிலம், தோட்டம், கடை தேடுங்கள்..." autocomplete="off">
-            <button class="header-search-btn" onclick="document.getElementById('searchInput').focus()" title="Search">
-              <svg style="width: 20px; height: 20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            </button>
+          <!-- Row 2 (OLX Style): Rounded Search + Voice Mic + Favorites Heart + Bell/Chats -->
+          <div class="header-search-group">
+            <div class="header-search-bar">
+              <button type="button" class="header-search-btn" onclick="document.getElementById('searchInput').focus()" title="Search" aria-label="Search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7.5"></circle><line x1="20" y1="20" x2="16.5" y2="16.5"></line></svg>
+              </button>
+              <input type="text" class="header-search-input" id="searchInput" placeholder='Search "Cars"' autocomplete="off">
+              <span class="header-search-divider"></span>
+              <button type="button" class="header-voice-btn" id="voiceSearchBtn" onclick="startVoiceSearch()" title="Voice Search" aria-label="Voice Search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+              </button>
+            </div>
+
+            <div class="header-quick-icons">
+              <button type="button" class="header-icon-btn" id="headerFavBtn" onclick="showFavorites()" title="Favorites" aria-label="Favorites">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button type="button" class="header-icon-btn" onclick="openChatListModal()" title="Chats & Notifications" aria-label="Chats & Notifications">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <span class="header-notify-dot" id="headerChatDot"></span>
+              </button>
+            </div>
           </div>
 
-          <!-- Header Right Actions -->
+          <!-- Header Desktop Right Actions -->
           <div class="header-right-actions">
-            <button class="lang-btn" id="langToggleBtn" onclick="toggleLanguage()">English</button>
+            <button class="lang-btn lang-toggle-btn" id="langToggleBtn" onclick="toggleLanguage()">தமிழ்</button>
             <button class="google-login-btn" id="headerLoginBtn" onclick="openGoogleLoginModal()">
               <svg class="google-g-icon" viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -56,121 +79,75 @@
                 <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
                 <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
               </svg>
-              <span id="userLoginText">Google Login</span>
+              <span id="userLoginText">Login</span>
             </button>
-            <a href="https://ads.navanagari.com/Ads.apk" download="Ads.apk" class="admin-nav-btn" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #10b981; font-weight: 700;" title="ஆண்ட்ராய்டு செயலியை பதிவிறக்க (Download Android App)">
+            <a href="https://mithraads.com/Ads.apk" download="Ads.apk" class="admin-nav-btn" title="Download Android App">
               <span>📲</span>
               <span class="admin-btn-text">App APK</span>
             </a>
-            <a href="admin/" class="admin-nav-btn" title="Super Admin Dashboard">
-              <span>⚙️</span>
-              <span class="admin-btn-text">Admin</span>
-            </a>
             <button class="btn-post-ad-olx" onclick="openPostAdModal()">
-              <span>+</span>
-              <span data-i18n="post_ad_title">விளம்பரம் பதிவிடு</span>
+              <span style="font-size: 16px; line-height: 1;">+</span>
+              <span data-i18n="post_ad_title">SELL</span>
             </button>
           </div>
 
         </div>
       </div>
 
-      <!-- 2. OLX CATEGORIES RIBBON BAR -->
+      <!-- 2. OLX CATEGORIES RIBBON BAR + MEGA MENU -->
       <nav class="categories-ribbon">
         <div class="container-xl">
           <div class="categories-ribbon-inner">
-            <button class="ribbon-all-btn" onclick="showAllCategories()">
-              <span data-i18n="sec_categories">அனைத்து வகைகள்</span>
+            <button class="ribbon-all-btn" onclick="toggleMegaMenu(event)">
+              <span data-i18n="sec_all">ALL CATEGORIES</span>
               <span>▼</span>
             </button>
-            <a class="ribbon-link" onclick="selectCategory('house')">🏡 <span data-i18n="cat_house">வீடு / வில்லா</span></a>
-            <a class="ribbon-link" onclick="selectCategory('land')">📐 <span data-i18n="cat_land">நிலம் / மனை</span></a>
-            <a class="ribbon-link" onclick="selectCategory('farmland')">🌴 <span data-i18n="cat_farmland">தோட்டம்</span></a>
-            <a class="ribbon-link" onclick="selectCategory('shop')">🏪 <span data-i18n="cat_shop">கடை / வணிகம்</span></a>
-            <a class="ribbon-link" onclick="selectCategory('apartment')">🏢 <span data-i18n="cat_apartment">அபார்ட்மெண்ட்</span></a>
-            <a class="ribbon-link" onclick="selectCategory('rental')">🔑 <span data-i18n="cat_rental">வாடகைக்கு</span></a>
-            <a class="ribbon-link" onclick="openBuyerBoardModal()">
-              <span>📋 மக்களின் தேவை</span>
-              <span class="ribbon-badge-tool ribbon-badge-purple">புதியது</span>
-            </a>
-            <a class="ribbon-link" onclick="openCalculatorModal()">
-              <span>📐 நில அளவை மாற்றி</span>
-              <span class="ribbon-badge-tool ribbon-badge-green">அளவை</span>
-            </a>
-            <a class="ribbon-link" onclick="openLegalAdviceModal()">
-              <span>⚖️ லீகல் அட்வைஸ்</span>
-              <span class="ribbon-badge-tool" style="background: #1E1B4B; color: #F59E0B; font-weight: 800;">சட்டம்</span>
-            </a>
+            <a class="ribbon-link" data-cat="cars" onclick="selectCategory('cars')">🚗 <span data-i18n="cat_cars">Cars</span></a>
+            <a class="ribbon-link" data-cat="bikes" onclick="selectCategory('bikes')">🏍️ <span data-i18n="cat_bikes">Bikes</span></a>
+            <a class="ribbon-link" data-cat="mobiles" onclick="selectCategory('mobiles')">📱 <span data-i18n="cat_mobiles">Mobiles</span></a>
+            <a class="ribbon-link" data-cat="properties" onclick="selectCategory('properties')">🏠 <span data-i18n="cat_properties">Properties</span></a>
+            <a class="ribbon-link" data-cat="electronics" onclick="selectCategory('electronics')">💻 <span data-i18n="cat_electronics">Electronics</span></a>
+            <a class="ribbon-link" data-cat="furniture" onclick="selectCategory('furniture')">🛋️ <span data-i18n="cat_furniture">Furniture</span></a>
+            <a class="ribbon-link" data-cat="jobs" onclick="selectCategory('jobs')">💼 <span data-i18n="cat_jobs">Jobs</span></a>
+            <a class="ribbon-link" data-cat="commercial" onclick="selectCategory('commercial')">🚚 <span data-i18n="cat_commercial">Commercial Vehicles</span></a>
+            <a class="ribbon-link" data-cat="services" onclick="selectCategory('services')">🛠️ <span data-i18n="cat_services">Services</span></a>
           </div>
         </div>
       </nav>
+
+      <!-- Expandable OLX All Categories Mega Menu -->
+      <div class="olx-mega-menu" id="olxMegaMenu">
+        <div class="container-xl">
+          <div class="mega-menu-grid" id="olxMegaMenuGrid">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
     </header>
 
     <!-- MAIN CONTENT AREA -->
-    <main style="flex: 1;">
+    <main style="flex: 1; min-width: 0; width: 100%;">
       
-      <!-- 3. HERO SHOWCASE & QUICK TOOLS SECTION (DESKTOP & MOBILE) -->
+      <!-- 3. FULL-WIDTH OLX HERO BANNER SECTION -->
       <section class="hero-showcase-section">
         <div class="container-xl">
           <div class="hero-desktop-grid">
-            
-            <!-- Left Hero Banner -->
-            <div class="hero-main-card" onclick="document.getElementById('searchInput').focus()">
-              <img src="assets/images/hero_banner.png" alt="Tenkasi Dreams Hero Banner" class="hero-main-img" onerror="this.style.display='none';">
+            <div class="hero-main-card" onclick="openPostAdModal()">
+              <img id="heroBannerImg" src="assets/images/hero_banner.png?v=20261215" alt="mithraads.com - Buy & Sell Everything" class="hero-main-img" onerror="this.style.display='none';">
             </div>
-
-            <!-- Right Side Stacked Quick Tools -->
-            <div class="hero-side-tools">
-              <!-- Tool 1: மக்களின் தேவை (Buyer Demands Board) -->
-              <div class="side-tool-card card-buyer-demand" onclick="openBuyerBoardModal()">
-                <div class="side-tool-header">
-                  <div class="side-tool-icon">👥</div>
-                  <span class="side-tool-badge badge-yellow" data-i18n="badge_new">புதியது</span>
-                </div>
-                <div>
-                  <div class="side-tool-title" data-i18n="quick_buyer_title">மக்களின் தேவை (Buyer Board)</div>
-                  <div class="side-tool-sub" data-i18n="quick_buyer_sub">இடம் & வீடு தேவை பதிவுகள் மற்றும் வாங்குபவர்கள்</div>
-                </div>
-              </div>
-
-              <!-- Tool 2: நில அளவை மாற்றி (Land Unit Converter) -->
-              <div class="side-tool-card card-land-calc" onclick="openCalculatorModal()">
-                <div class="side-tool-header">
-                  <div class="side-tool-icon">📐</div>
-                  <span class="side-tool-badge badge-white" data-i18n="badge_calc">அளவை</span>
-                </div>
-                <div>
-                  <div class="side-tool-title" data-i18n="quick_calc_title">நில அளவை மாற்றி (Calculator)</div>
-                  <div class="side-tool-sub" data-i18n="quick_calc_sub">சென்ட், குழி, ஏக்கர், ஹெக்டேர், சதுர அடி நேரடி கணக்கீடு</div>
-                </div>
-              </div>
-
-              <!-- Tool 3: லீகல் அட்வைஸ் (Legal Advice) -->
-              <div class="side-tool-card card-legal-advice" onclick="openLegalAdviceModal()" style="background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%); color: white; border: 1px solid rgba(255,255,255,0.15);">
-                <div class="side-tool-header">
-                  <div class="side-tool-icon" style="background: rgba(255,255,255,0.15);">⚖️</div>
-                  <span class="side-tool-badge" style="background: #F59E0B; color: #78350F; font-weight: 800;">வழக்கறிஞர்</span>
-                </div>
-                <div>
-                  <div class="side-tool-title" style="color: white;">லீகல் அட்வைஸ் (Legal Advice)</div>
-                  <div class="side-tool-sub" style="color: rgba(255,255,255,0.8);">பத்திர சரிபார்ப்பு, பட்டா & வில்லங்க ஆய்வு</div>
-                </div>
-              </div>
-            </div>
-
           </div>
         </div>
       </section>
 
-      <!-- 4. PHOTOGRAPHIC CATEGORIES STRIP (Balanced 6 Cards) -->
+      <!-- 4. ALL OLX CATEGORIES STRIP (12 Categories) -->
       <section class="category-strip-section">
         <div class="container-xl">
           <div class="section-headline-row">
             <div class="section-main-title">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 11h6V5H4v6zm0 8h6v-6H4v6zm8 0h6v-6h-6v6zm0-14v6h6V5h-6z"/></svg>
-              <span data-i18n="sec_categories">சொத்து வகைகள் (Explore Categories)</span>
+              <span data-i18n="sec_categories">Browse Categories</span>
             </div>
-            <button class="lang-btn" onclick="showAllCategories()" data-i18n="sec_show_all">அனைத்தும் காட்டு</button>
+            <button class="lang-btn" onclick="showAllCategories()" data-i18n="sec_show_all">Show All</button>
           </div>
           <div class="category-strip-grid" id="categoryGrid">
             <!-- Injected via JavaScript -->
@@ -178,31 +155,31 @@
         </div>
       </section>
 
-      <!-- 5. 100% VERIFICATION TRUST BANNER -->
+      <!-- 5. OLX SELL FASTER TRUST BANNER -->
       <section class="trust-banner-section">
         <div class="container-xl">
           <div class="trust-banner-card">
             <div class="trust-left">
-              <div class="trust-icon-box">🛡️</div>
+              <div class="trust-icon-box">⚡</div>
               <div>
-                <div class="trust-title" data-i18n="verify_title">100% சரிபார்க்கப்பட்ட நம்பகமான சொத்துக்கள்</div>
-                <div class="trust-sub" data-i18n="verify_subtitle">அனைத்து பத்திரங்களும் DTCP & பட்டா சரிபார்க்கப்பட்ட நேரடி சொத்துக்கள்</div>
+                <div class="trust-title" data-i18n="verify_title">Have something to sell? Post for FREE!</div>
+                <div class="trust-sub" data-i18n="verify_subtitle">Cars, Bikes, Mobiles, Electronics, Properties & Jobs — Direct Chat with Buyers</div>
               </div>
             </div>
-            <button class="trust-cta-btn" onclick="openPostAdModal()" data-i18n="verify_cta">இலவச விளம்பரம் போடுங்க ></button>
+            <button class="trust-cta-btn" onclick="openPostAdModal()" data-i18n="verify_cta">+ SELL NOW</button>
           </div>
         </div>
       </section>
 
-      <!-- 6. FEATURED PROPERTIES SECTION (4-COLUMN DESKTOP GRID) -->
+      <!-- 6. FEATURED ADS SECTION (4-COLUMN OLX GRID) -->
       <section class="featured-showcase-section" id="featuredSection">
         <div class="container-xl">
           <div class="section-headline-row">
             <div class="section-main-title">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-              <span data-i18n="sec_featured">சிறப்புச் சொத்துகள் (Featured Properties)</span>
+              <span data-i18n="sec_featured">Featured Ads</span>
             </div>
-            <span style="font-size: 12px; font-weight: 800; color: #D97706;" data-i18n="sec_hot">★ TOP RECOMMENDED</span>
+            <span style="font-size: 12px; font-weight: 800; color: #002F34; background: #FFCE32; padding: 3px 8px; border-radius: 3px;" data-i18n="sec_hot">FEATURED</span>
           </div>
           <div class="featured-desktop-grid" id="featuredContainer">
             <!-- Injected via JavaScript -->
@@ -210,13 +187,37 @@
         </div>
       </section>
 
-      <!-- 7. FRESH RECOMMENDATIONS / MAIN PROPERTY FEED (4-COLUMN OLX GRID) -->
+      <!-- 7. FRESH RECOMMENDATIONS / MAIN OLX FEED (4-COLUMN GRID + FILTERS) -->
       <section class="main-feed-section">
         <div class="container-xl">
           <div class="section-headline-row">
-            <div class="section-main-title" data-i18n="sec_latest">புதிய பரிந்துரைகள் (Fresh Recommendations)</div>
-            <div style="font-size: 13px; font-weight: 700; color: var(--text-secondary);" id="feedCount">கிடைப்பவை</div>
+            <div class="section-main-title" data-i18n="sec_latest">Fresh recommendations</div>
+            <div style="font-size: 13px; font-weight: 700; color: var(--text-secondary);" id="feedCount">Ads Available</div>
           </div>
+
+          <!-- OLX Filter & Sort Bar -->
+          <div class="olx-subcat-chips" id="subcategoryChipsRow" style="display: none;"></div>
+          <div class="olx-filter-toolbar">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <select id="priceFilterSelect" class="olx-filter-select" onchange="applyFeedFilters()">
+                <option value="all">💰 All Prices</option>
+                <option value="0-10000">Under ₹10,000</option>
+                <option value="10000-100000">₹10,000 - ₹1 Lakh</option>
+                <option value="100000-1000000">₹1 Lakh - ₹10 Lakh</option>
+                <option value="1000000-999999999">Above ₹10 Lakh</option>
+              </select>
+              <select id="sortFilterSelect" class="olx-filter-select" onchange="applyFeedFilters()">
+                <option value="newest">🕒 Newest First</option>
+                <option value="price_asc">⬆️ Price: Low to High</option>
+                <option value="price_desc">⬇️ Price: High to Low</option>
+              </select>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="lang-btn" id="buyerDemandsBtn" onclick="openBuyerBoardModal()">📋 Buyer Demands</button>
+              <button type="button" class="lang-btn" id="clearFiltersBtn" style="display: none; background: #FFF1F2; color: #BE123C; border-color: #FECDD3;" onclick="showAllCategories()">✕ Clear Filters</button>
+            </div>
+          </div>
+
           <div class="feed-grid-4col" id="latestGrid">
             <!-- Injected via JavaScript -->
           </div>
@@ -233,7 +234,7 @@
           <!-- Col 1: Popular Locations -->
           <div>
             <div class="footer-col-title">பிரபலமான இடங்கள் (Locations)</div>
-            <ul class="footer-links-list">
+            <ul class="footer-links-list" id="footerLocationsList">
               <li><a onclick="filterByLocation('Tenkasi')">தென்காசி (Tenkasi)</a></li>
               <li><a onclick="filterByLocation('Courtallam')">குற்றாலம் (Courtallam)</a></li>
               <li><a onclick="filterByLocation('Surandai')">சுரண்டை (Surandai)</a></li>
@@ -243,37 +244,38 @@
             </ul>
           </div>
 
-          <!-- Col 2: Categories -->
+          <!-- Col 2: Top OLX Categories -->
           <div>
-            <div class="footer-col-title">சொத்து பிரிவுகள் (Categories)</div>
+            <div class="footer-col-title">பிரபல பிரிவுகள் (Trending Categories)</div>
             <ul class="footer-links-list">
-              <li><a onclick="selectCategory('land')">DTCP மனைகள் (Plots & Lands)</a></li>
-              <li><a onclick="selectCategory('house')">தனி வீடுகள் & வில்லா (Villas)</a></li>
-              <li><a onclick="selectCategory('farmland')">விவசாய நிலம் & தோட்டம் (Farmlands)</a></li>
-              <li><a onclick="selectCategory('shop')">வணிகக் கடைகள் (Shops & Commercial)</a></li>
-              <li><a onclick="selectCategory('apartment')">அபார்ட்மெண்ட் வீடுகள் (Apartments)</a></li>
-              <li><a onclick="selectCategory('rental')">வாடகை & லீஸ் வீடுகள் (Rentals)</a></li>
+              <li><a onclick="selectCategory('cars')">🚗 கார்கள் (Used Cars)</a></li>
+              <li><a onclick="selectCategory('mobiles')">📱 மொபைல்கள் (Mobiles & Tablets)</a></li>
+              <li><a onclick="selectCategory('bikes')">🏍️ பைக் & ஸ்கூட்டர் (Bikes & Scooters)</a></li>
+              <li><a onclick="selectCategory('properties')">🏠 வீடு, நிலம் & வாடகை (Properties)</a></li>
+              <li><a onclick="selectCategory('electronics')">💻 எலக்ட்ரானிக்ஸ் (Laptop, TV, AC)</a></li>
+              <li><a onclick="selectCategory('jobs')">💼 வேலைவாய்ப்பு (Local Jobs)</a></li>
             </ul>
           </div>
 
           <!-- Col 3: Quick Services & Legal -->
           <div>
-            <div class="footer-col-title">சேவைகள் & சட்டம் (Policies)</div>
+            <div class="footer-col-title">சேவைகள் & சட்டம் (Tools & Policies)</div>
             <ul class="footer-links-list">
-              <li><a onclick="openBuyerBoardModal()">மக்களின் தேவை (Buyer Demands)</a></li>
-              <li><a onclick="openCalculatorModal()">நில அளவை மாற்றி (Calculator)</a></li>
-              <li><a href="terms.html">📜 விதிமுறைகள் (Terms & Conditions)</a></li>
-              <li><a href="privacy.html">🔒 தனியுரிமைக் கொள்கை (Privacy Policy)</a></li>
-              <li><a href="refund.html">💳 ரீஃபண்ட் கொள்கை (Refund Policy)</a></li>
-              <li><a href="admin/">நிர்வாகம் (Super Admin Portal)</a></li>
+              <li><a onclick="openChatListModal()">💬 எனது உரையாடல்கள் (OLX Chat)</a></li>
+              <li><a onclick="openBuyerBoardModal()">📋 மக்களின் தேவை (Buyer Demands)</a></li>
+              <li><a onclick="openCalculatorModal()">📐 நில அளவை மாற்றி (Land Calculator)</a></li>
+              <li><a onclick="openLegalAdviceModal()">⚖️ லீகல் அட்வைஸ் (Legal Advice)</a></li>
+              <li><a href="terms.html">📜 விதிமுறைகள் (Terms)</a></li>
+              <li><a href="privacy.html">🔒 தனியுரிமைக் கொள்கை (Privacy)</a></li>
+              <li><a href="refund.html">💳 ரீஃபண்ட் கொள்கை (Refund)</a></li>
             </ul>
           </div>
 
           <!-- Col 4: About & Contact -->
           <div>
-            <div class="footer-col-title">தென்காசி கனவுகள் (About Us)</div>
+            <div class="footer-col-title">mithraads.com (Buy & Sell)</div>
             <p style="font-size: 12.5px; color: var(--olx-text-sec); line-height: 1.5; margin-bottom: 10px;">
-              தென்காசி மற்றும் சுற்றுவட்டார பகுதிகளில் நம்பகமான நில விற்பனையாளர்கள். 100% மூலப்பத்திரம் சரிபார்க்கப்பட்ட சொத்துக்கள்.
+              கார், பைக், மொபைல், எலக்ட்ரானிக்ஸ், பர்னிச்சர், வீடு, நிலம், வேலைவாய்ப்பு என அனைத்தையும் அருகிலேயே வாங்க விற்க நம்பகமான OLX சந்தை.
             </p>
             <div style="font-size: 12px; font-weight: 700; color: var(--olx-navy);">📞 தொலைபேசி: <a href="tel:+919894174944" style="color: inherit; text-decoration: none;">+91 98941 74944</a></div>
             <div style="font-size: 12px; font-weight: 700; color: #25D366; margin-top: 4px;">💬 WhatsApp: <a href="https://wa.me/919894174944" target="_blank" style="color: inherit; text-decoration: none;">+91 98941 74944</a></div>
@@ -286,7 +288,7 @@
       <div class="footer-bottom-bar">
         <div class="container-xl">
           <div class="footer-bottom-inner">
-            <div>© 2026 Tenkasi Dreams Land Promoters. All Rights Reserved.</div>
+            <div>All rights reserved © 2026 mithraads.com</div>
             <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; font-weight: 600;">
               <a href="terms.html" style="color: inherit; text-decoration: underline;">Terms & Conditions</a>
               <span>•</span>
@@ -299,27 +301,27 @@
       </div>
     </footer>
 
-    <!-- 9. MOBILE STICKY BOTTOM NAVIGATION BAR (Visible on Mobile Only) -->
+    <!-- 9. MOBILE STICKY BOTTOM NAVIGATION BAR (Balanced 5-Item OLX App Nav) -->
     <nav class="mobile-bottom-nav">
-      <a href="index.html" class="nav-item active">
+      <a href="index.html" class="nav-item active" onclick="showAllCategories()">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-        <span data-i18n="nav_home">முகப்பு</span>
+        <span data-i18n="nav_home">Home</span>
       </a>
-      <div class="nav-item" onclick="showFavorites()">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-        <span data-i18n="nav_favs">விருப்பங்கள்</span>
+      <div class="nav-item" onclick="openChatListModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        <span data-i18n="nav_chats">Chats</span>
       </div>
-      <div class="nav-post-ad-btn" onclick="openPostAdModal()" title="விளம்பரம் பதிவிடு">
+      <div class="nav-post-ad-btn" onclick="openPostAdModal()" title="SELL">
         +
       </div>
-      <div class="nav-item" onclick="openBuyerBoardModal()">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
-        <span data-i18n="nav_needs">தேவைகள்</span>
+      <div class="nav-item" onclick="showFavorites()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <span data-i18n="nav_favs">My Ads</span>
       </div>
-      <a href="admin/" class="nav-item">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
-        <span data-i18n="nav_admin">Admin</span>
-      </a>
+      <div class="nav-item" onclick="openGoogleLoginModal()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        <span data-i18n="nav_account">Account</span>
+      </div>
     </nav>
 
   </div>
@@ -388,58 +390,75 @@
     </div>
   </div>
 
-  <!-- 4. Post Free Ad Modal -->
+  <!-- 4. OLX 2-Step Post Free Ad Modal -->
   <div class="modal-overlay" id="postAdModal">
-    <div class="modal-sheet">
+    <div class="modal-sheet" style="max-width: 640px;">
       <div class="modal-header">
-        <div class="modal-title">➕ 100% இலவச விளம்பரம் பதிவிடுக (Post Free Ad)</div>
+        <div class="modal-title" id="postAdModalHeaderTitle">POST YOUR AD (100% இலவச விளம்பரம்)</div>
         <button class="modal-close-btn" onclick="closeModal('postAdModal')">✕</button>
       </div>
       <div class="modal-body">
-        <!-- 100% Free & Admin Approval Notice -->
-        <div style="background: linear-gradient(135deg, #ECFDF5, #E0F2FE); border: 1px solid #A7F3D0; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px; color: #065F46; display: flex; align-items: flex-start; gap: 10px;">
-          <span style="font-size: 22px; line-height: 1;">💚</span>
-          <div>
-            <strong style="color: #047857;">100% முற்றிலும் இலவச சேவை!</strong><br>
-            உங்கள் சொத்தை கட்டணமின்றி இலவசமாக விளம்பரம் செய்யலாம். போலி பதிவுகளைத் தவிர்த்து பாதுகாப்பை உறுதிசெய்ய, <strong>சூப்பர் அட்மின் (Super Admin) சரிபார்த்து ஒப்புதல் (Approve)</strong> அளித்தவுடன் உங்கள் விளம்பரம் முகப்புப் பக்கத்தில் நேரலையாக அனைவருக்கும் தோன்றும்.
+        <!-- OLX STEP 1: CHOOSE CATEGORY -->
+        <div id="sellStep1">
+          <div style="font-size: 13px; font-weight: 800; color: #002F34; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 10px;">
+            Step 1 of 2: Choose a Category (பிரிவைத் தேர்ந்தெடுக்கவும்)
+          </div>
+          <div class="olx-sell-cat-grid" id="sellCategoryPickerGrid">
+            <!-- Populated via JS -->
           </div>
         </div>
 
-        <form id="postAdForm" onsubmit="handlePostAdSubmit(event)">
-          <!-- 1. Who is posting -->
-          <div class="post-form-row">
-            <label>யார் பதிவு செய்கிறீர்கள்? (Who is posting?)*</label>
-            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;">
-              <label class="poster-type-pill" style="display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;">
-                <input type="radio" name="posterType" value="Owner" checked style="accent-color: #002f34;">
-                <span>உரிமையாளர்</span>
-              </label>
-              <label class="poster-type-pill" style="display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;">
-                <input type="radio" name="posterType" value="Promoter" style="accent-color: #002f34;">
-                <span>புரோமோட்டர்</span>
-              </label>
-              <label class="poster-type-pill" style="display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;">
-                <input type="radio" name="posterType" value="Builder" style="accent-color: #002f34;">
-                <span>பில்டர்</span>
-              </label>
-              <label class="poster-type-pill" style="display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;">
-                <input type="radio" name="posterType" value="Agent" style="accent-color: #002f34;">
-                <span>ஏஜென்ட்</span>
-              </label>
+        <!-- OLX STEP 2: AD DETAILS -->
+        <div id="sellStep2" style="display: none;">
+          <div style="display: flex; align-items: center; justify-content: space-between; background: #F7F8F9; border: 1px solid #D8DFE0; border-radius: 4px; padding: 10px 12px; margin-bottom: 14px;">
+            <div>
+              <div style="font-size: 11px; color: #6C8385; font-weight: 700; text-transform: uppercase;">Selected Category</div>
+              <div style="font-size: 14px; font-weight: 800; color: #002F34;" id="sellSelectedCatLabel">Cars</div>
             </div>
+            <button type="button" class="lang-btn" onclick="showSellStep1()">Change</button>
           </div>
 
-          <div class="post-form-row">
-            <label>சொத்து வகை (Category)*</label>
-            <select name="propertyType" id="postPropertyTypeSelect" onchange="handlePropertyTypeChange(this.value)" style="font-weight: 700;">
-              <option value="House">🏡 வீடு / தனி வீடு / வில்லா (House & Villa)</option>
-              <option value="Land">📐 நிலம் / மனை (Land / Plot)</option>
-              <option value="Farmland">🌴 தோட்டம் / விவசாயம் (Farmland)</option>
-              <option value="Shop">🏪 கடை / வணிகம் (Shop)</option>
-              <option value="Apartment">🏢 அபார்ட்மெண்ட் (Apartment)</option>
-              <option value="Rental">🔑 வாடகைக்கு / லீஸ் (Rental)</option>
-            </select>
-          </div>
+          <form id="postAdForm" onsubmit="handlePostAdSubmit(event)">
+            <input type="hidden" name="olxMainCategory" id="olxMainCategoryInput" value="Cars">
+
+            <!-- Non-Real Estate Category Specific Fields (Dynamic) -->
+            <div id="olxGeneralCategoryFields" style="display: none; background: #F7F8F9; border: 1px solid #D8DFE0; border-radius: 6px; padding: 14px; margin-bottom: 14px;"></div>
+
+            <!-- Real Estate Category Wrapper (Preserved When Category = Properties) -->
+            <div id="olxPropertiesSubForm" style="display: none;">
+              <div class="post-form-row">
+                <label>யார் பதிவு செய்கிறீர்கள்? (Who is posting?)*</label>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;">
+                  <label class="poster-type-pill" style="display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;">
+                    <input type="radio" name="posterType" value="Owner" checked style="accent-color: #002f34;">
+                    <span>உரிமையாளர்</span>
+                  </label>
+                  <label class="poster-type-pill" style="display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;">
+                    <input type="radio" name="posterType" value="Promoter" style="accent-color: #002f34;">
+                    <span>புரோமோட்டர்</span>
+                  </label>
+                  <label class="poster-type-pill" style="display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;">
+                    <input type="radio" name="posterType" value="Builder" style="accent-color: #002f34;">
+                    <span>பில்டர்</span>
+                  </label>
+                  <label class="poster-type-pill" style="display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;">
+                    <input type="radio" name="posterType" value="Agent" style="accent-color: #002f34;">
+                    <span>ஏஜென்ட்</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="post-form-row">
+                <label>சொத்து வகை (Property Sub-Category)*</label>
+                <select name="propertyType" id="postPropertyTypeSelect" onchange="handlePropertyTypeChange(this.value)" style="font-weight: 700;">
+                  <option value="House">🏡 வீடு / தனி வீடு / வில்லா (House & Villa)</option>
+                  <option value="Land">📐 நிலம் / மனை (Land / Plot)</option>
+                  <option value="Farmland">🌴 தோட்டம் / விவசாயம் (Farmland)</option>
+                  <option value="Shop">🏪 கடை / வணிகம் (Shop)</option>
+                  <option value="Apartment">🏢 அபார்ட்மெண்ட் (Apartment)</option>
+                  <option value="Rental">🔑 வாடகைக்கு / லீஸ் (Rental)</option>
+                </select>
+              </div>
 
           <!-- DEDICATED HOUSE (வீடு) SPECIFIC FIELDS ACCORDING TO HANDWRITTEN NOTE -->
           <div id="houseSpecificSection" style="background: #F0F9FF; border: 1.5px solid #BAE6FD; border-radius: 12px; padding: 14px; margin-bottom: 16px;">
@@ -804,25 +823,6 @@
           </div>
 
           <div class="post-form-row">
-            <label>விளம்பரத் தலைப்பு (Title)*</label>
-            <input type="text" name="title" id="postAdTitleInput" required placeholder="உதா: 2 BHK தனி வீடு - 1200 Sq.Ft விற்பனைக்கு">
-          </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;" class="post-form-row">
-            <div>
-              <label>விலை ₹ (Price)*</label>
-              <input type="number" name="price" required placeholder="உதா: 3500000">
-            </div>
-            <div>
-              <label>விலை முறை</label>
-              <select name="priceType">
-                <option value="Negotiable">பேசிக்கலாம் (Negotiable)</option>
-                <option value="Fixed">நிலையானது (Fixed)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="post-form-row">
             <label>நில அளவு மதிப்பு & அலகு (Land Area)</label>
             <div style="display: flex; gap: 8px;">
               <input type="number" name="landUnitValue" placeholder="3" style="width: 50%;">
@@ -834,14 +834,49 @@
               </select>
             </div>
           </div>
+            </div><!-- End #olxPropertiesSubForm -->
 
           <div class="post-form-row">
-            <label>இடம் / ஊர் / Google Map லேண்ட்மார்க்*</label>
-            <input type="text" name="location" required placeholder="உதா: பாவூர்சத்திரம், தென்காசி">
+            <label>விளம்பரத் தலைப்பு (Ad Title)*</label>
+            <input type="text" name="title" id="postAdTitleInput" required placeholder="உதா: Maruti Swift VXi 2021 / Apple iPhone 14 / 2 BHK House">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;" class="post-form-row">
+            <div>
+              <label id="postAdPriceLabel">விலை ₹ (Price)*</label>
+              <input type="number" name="price" id="postAdPriceInput" required placeholder="உதா: 45000">
+            </div>
+            <div>
+              <label>விலை முறை</label>
+              <select name="priceType">
+                <option value="Negotiable">பேசிக்கலாம் (Negotiable)</option>
+                <option value="Fixed">நிலையானது (Fixed)</option>
+              </select>
+            </div>
           </div>
 
           <div class="post-form-row">
-            <label>விற்பனையாளர் பெயர் & தொடர்பு செல்போன் எண்*</label>
+            <label>புகைப்படங்கள் சேர்க்கவும் (Upload Photos - Up to 4)</label>
+            <div class="olx-photo-upload-box" onclick="document.getElementById('sellPhotoFiles').click()">
+              <div style="font-size: 22px; margin-bottom: 4px;">📷</div>
+              <div style="font-size: 13px; font-weight: 800; color: #002F34;">படங்களைத் தேர்ந்தெடுக்க கிளிக் செய்யவும் (Add Photos)</div>
+              <div style="font-size: 11px; color: #6C8385; margin-top: 2px;">JPG / PNG / WebP — நேராக உங்கள் போன்/கணினியிலிருந்து பதிவேற்றலாம்</div>
+              <input type="file" id="sellPhotoFiles" accept="image/*" multiple style="display: none;" onchange="handleSellPhotosSelected(this)">
+            </div>
+            <div class="olx-photo-previews" id="sellPhotoPreviews"></div>
+            <input type="url" name="imageUrl" placeholder="அல்லது Image URL (விருப்பத்தேர்வு: https://...)" style="margin-top: 8px;">
+          </div>
+
+          <div class="post-form-row">
+            <label>இடம் / ஊர் (Location)*</label>
+            <div style="display: flex; gap: 8px;">
+              <input type="text" name="location" id="postAdLocationInput" required placeholder="உதா: தென்காசி, திருநெல்வேலி, சென்னை" style="flex: 1;">
+              <button type="button" id="postAdGpsBtn" onclick="fillPostAdGpsLocation()" style="padding: 0 12px; background: #EFF6FF; color: #1D4ED8; border: 1.5px solid #93C5FD; border-radius: 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;">📍 GPS</button>
+            </div>
+          </div>
+
+          <div class="post-form-row">
+            <label>பெயர் & செல்போன் எண் (Seller Contact)*</label>
             <div style="display: flex; gap: 8px;">
               <input type="text" name="sellerName" required placeholder="உங்கள் பெயர்" style="width: 50%;">
               <input type="tel" name="sellerPhone" required placeholder="98941 74944" style="width: 50%;">
@@ -849,16 +884,12 @@
           </div>
 
           <div class="post-form-row">
-            <label>புகைப்பட முகவரி (Photo URL - விருப்பத்தேர்வு)</label>
-            <input type="url" name="imageUrl" placeholder="https://... (வீட்டின் புகைப்படம் இருந்தால் உள்ளிடவும்)">
+            <label>முழு விவரம் (Description)</label>
+            <textarea name="description" id="postAdDescInput" placeholder="பொருளின் நிலை, சிறப்புகள், மாடல், உத்தரவாதம் போன்ற முழு விவரங்களை உள்ளிடவும்..."></textarea>
           </div>
-
-          <div class="post-form-row">
-            <label>விளக்கம் (Description)</label>
-            <textarea name="description" placeholder="போர்வெல், குடிநீர் வசதி, ரோடு அணுகுமுறை, பட்டா விவரங்களை உள்ளிடவும்..."></textarea>
-          </div>
-          <button type="submit" class="post-submit-btn" id="submitPostAdBtn">✨ 100% இலவசமாக விளம்பரம் பதிவிடு (Submit Free Ad)</button>
+          <button type="submit" class="post-submit-btn" id="submitPostAdBtn">✨ 100% இலவசமாக விளம்பரம் பதிவிடு (Post Now)</button>
         </form>
+        </div><!-- End #sellStep2 -->
       </div>
     </div>
   </div>
@@ -1006,6 +1037,45 @@
     </div>
   </div>
 
+  <!-- 8. Location & Google GPS Picker Modal -->
+  <div class="modal-overlay" id="locationPickerModal">
+    <div class="modal-sheet" style="max-width: 460px; padding: 0; overflow: hidden; border-radius: 16px;">
+      <div style="background: linear-gradient(135deg, #002f34 0%, #004d40 100%); color: #fff; padding: 18px 22px; position: relative;">
+        <button class="modal-close-btn" style="position: absolute; right: 16px; top: 16px; color: #fff; background: rgba(255,255,255,0.15); border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-size: 14px;" onclick="closeModal('locationPickerModal')">✕</button>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 20px;">📍</span>
+          <div style="font-size: 16px; font-weight: 800;">இடம் / GPS தேர்வு (Select Location)</div>
+        </div>
+        <div style="font-size: 12px; color: #D1FAE5; margin-top: 3px;">உங்கள் தற்போதைய GPS இடம் அல்லது பகுதியைத் தேர்ந்தெடுக்கவும்</div>
+      </div>
+      <div class="modal-body" style="padding: 18px 22px;">
+        <button type="button" id="gpsDetectBtn" onclick="detectGpsLocation()" style="width: 100%; background: linear-gradient(135deg, #2563EB, #1D4ED8); color: #fff; border: none; padding: 12px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 3px 10px rgba(37,99,235,0.25); margin-bottom: 12px;">
+          <span>📡</span>
+          <span>தற்போதைய GPS இடத்தைக் கண்டறி (Use Current GPS)</span>
+        </button>
+
+        <div id="gpsStatusBox" style="display: none; font-size: 12px; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; font-weight: 600;"></div>
+
+        <form onsubmit="applyCustomLocationSearch(event)" style="display: flex; gap: 8px; margin-bottom: 14px;">
+          <input type="text" id="locationCustomInput" placeholder="ஊர் / பகுதி பெயர் (எ.கா: Tenkasi, Surandai)" style="flex: 1; padding: 10px 12px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 13px;">
+          <button type="submit" style="padding: 10px 14px; background: #002f34; color: #fff; border: none; border-radius: 8px; font-size: 12.5px; font-weight: 800; cursor: pointer;">Apply</button>
+        </form>
+
+        <div style="font-size: 11.5px; font-weight: 800; color: #64748B; text-transform: uppercase; margin-bottom: 8px;">பிரபலமான பகுதிகள் (Popular Areas)</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <button type="button" onclick="selectHeaderLocation('அனைத்து பகுதிகள்', 'all')" style="padding: 9px 10px; background: #ECFDF5; border: 1.5px solid #10B981; color: #065F46; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; text-align: left;">🌐 அனைத்து பகுதிகள் (All)</button>
+          <button type="button" onclick="selectHeaderLocation('தென்காசி', 'Tenkasi')" style="padding: 9px 10px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #0F172A; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;">📍 தென்காசி (Tenkasi)</button>
+          <button type="button" onclick="selectHeaderLocation('குற்றாலம்', 'Courtallam')" style="padding: 9px 10px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #0F172A; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;">📍 குற்றாலம் (Courtallam)</button>
+          <button type="button" onclick="selectHeaderLocation('சுரண்டை', 'Surandai')" style="padding: 9px 10px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #0F172A; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;">📍 சுரண்டை (Surandai)</button>
+          <button type="button" onclick="selectHeaderLocation('செங்கோட்டை', 'Shenkottai')" style="padding: 9px 10px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #0F172A; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;">📍 செங்கோட்டை (Shenkottai)</button>
+          <button type="button" onclick="selectHeaderLocation('பாவூர்சத்திரம்', 'Pavoorchatram')" style="padding: 9px 10px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #0F172A; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;">📍 பாவூர்சத்திரம்</button>
+          <button type="button" onclick="selectHeaderLocation('கடையநல்லூர்', 'Kadayanallur')" style="padding: 9px 10px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #0F172A; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;">📍 கடையநல்லூர்</button>
+          <button type="button" onclick="selectHeaderLocation('திருநெல்வேலி', 'Tirunelveli')" style="padding: 9px 10px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #0F172A; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;">📍 திருநெல்வேலி (Tirunelveli)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Razorpay Official Checkout SDK -->
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
@@ -1014,7 +1084,23 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
+  <!-- Google Identity Services (One Tap) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <!-- 9. OLX In-App Buyer-Seller Chat Modal -->
+  <div class="modal-overlay" id="olxChatModal">
+    <div class="modal-sheet" style="max-width: 520px;">
+      <div class="modal-header">
+        <div class="modal-title" id="olxChatModalTitle">💬 OLX உரையாடல் (Chats)</div>
+        <button class="modal-close-btn" onclick="closeModal('olxChatModal')">✕</button>
+      </div>
+      <div class="modal-body" id="olxChatModalBody">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
   <!-- JavaScript App Logic -->
-  <script src="js/app.js?v=20260920_v4"></script>
+  <script src="js/app.js?v=20261217_v13"></script>
 </body>
 </html>

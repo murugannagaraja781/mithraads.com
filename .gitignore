@@ -2,8 +2,11 @@
 .env
 **/.env
 
-# Large binary builds
+# Large binary builds & Android Gradle caches
 *.apk
+android-wrapper/.gradle/
+android-wrapper/**/build/
+android-wrapper/local.properties
 
 # OS & editor files
 .DS_Store

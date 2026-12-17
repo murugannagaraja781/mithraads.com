@@ -9,7 +9,7 @@ $v = time();
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title id="pageTitleDisplay">Ads - Super Admin Portal | சூப்பர் அட்மின்</title>
+  <title id="pageTitleDisplay">mithraads.com - Super Admin Portal | சூப்பர் அட்மின்</title>
   <link rel="icon" type="image/png" href="../assets/images/app_logo.png">
   
   <!-- Fonts -->
@@ -32,7 +32,7 @@ $v = time();
         <div class="login-logo" id="loginLogoContainer" style="display:flex; justify-content:center; margin-bottom:12px;">
           <img src="../assets/images/app_logo.png" style="width: 72px; height: 72px; border-radius: 50%; object-fit: contain; box-shadow: 0 4px 18px rgba(245,158,11,0.4);" alt="Ads Logo">
         </div>
-        <h1 class="login-title" id="loginTitleDisplay">Ads</h1>
+        <h1 class="login-title" id="loginTitleDisplay">mithraads.com</h1>
         <p class="login-subtitle" id="loginSubtitleDisplay">சூப்பர் அட்மின் கட்டுப்பாட்டு தளம் (Super Admin Portal)</p>
         <span class="badge-super-admin">👑 Super Admin Access</span>
       </div>
@@ -67,7 +67,7 @@ $v = time();
 
         <div style="display: flex; flex-direction: column; gap: 10px;">
           <!-- User App APK Button -->
-          <a href="https://ads.navanagari.com/Ads.apk" class="btn-app-dl" download="Ads.apk" style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(5, 150, 105, 0.25)); border: 1.5px solid #10b981; border-radius: 10px; color: #fff; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);">
+          <a href="https://mithraads.com/Ads.apk" class="btn-app-dl" download="Ads.apk" style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(5, 150, 105, 0.25)); border: 1.5px solid #10b981; border-radius: 10px; color: #fff; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);">
             <div style="display: flex; align-items: center; gap: 10px;">
               <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(16, 185, 129, 0.25); display: flex; align-items: center; justify-content: center; font-size: 18px;">📱</div>
               <div style="text-align: left;">
@@ -81,7 +81,7 @@ $v = time();
           </a>
 
           <!-- Admin App APK Button -->
-          <a href="https://ads.navanagari.com/AdsAdmin.apk" class="btn-app-dl" download="AdsAdmin.apk" style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(217, 119, 6, 0.25)); border: 1.5px solid #f59e0b; border-radius: 10px; color: #fff; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);">
+          <a href="https://mithraads.com/AdsAdmin.apk" class="btn-app-dl" download="AdsAdmin.apk" style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(217, 119, 6, 0.25)); border: 1.5px solid #f59e0b; border-radius: 10px; color: #fff; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);">
             <div style="display: flex; align-items: center; gap: 10px;">
               <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(245, 158, 11, 0.25); display: flex; align-items: center; justify-content: center; font-size: 18px;">🛡️</div>
               <div style="text-align: left;">
@@ -197,7 +197,7 @@ $v = time();
         <div class="admin-user-card">
           <div class="admin-avatar">SA</div>
           <div class="admin-info">
-            <div class="name" id="adminNameDisplay">Tenkasi Dreams Admin</div>
+            <div class="name" id="adminNameDisplay">mithraads.com Admin</div>
             <div class="role" id="adminRoleDisplay">Super Admin (admin3)</div>
           </div>
         </div>
@@ -214,7 +214,7 @@ $v = time();
       <header class="top-navbar">
         <div class="page-title-box">
           <h1 id="topNavTitleDisplay">தென்காசி ரியல் எஸ்டேட் நிர்வாகம்</h1>
-          <p id="topNavSubtitleDisplay">Tenkasi Dreams Land Real Estate Management System</p>
+          <p id="topNavSubtitleDisplay">mithraads.com Real Estate Management System</p>
         </div>
 
         <div class="nav-actions">
@@ -293,10 +293,10 @@ $v = time();
               </div>
             </div>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-              <a href="https://ads.navanagari.com/Ads.apk" download="Ads.apk" class="btn btn-emerald" style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; text-decoration: none; padding: 9px 16px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);">
+              <a href="https://mithraads.com/Ads.apk" download="Ads.apk" class="btn btn-emerald" style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; text-decoration: none; padding: 9px 16px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);">
                 <span>📱 பயனர் ஆப் (User APK)</span>
               </a>
-              <a href="https://ads.navanagari.com/AdsAdmin.apk" download="AdsAdmin.apk" class="btn btn-gold" style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; text-decoration: none; padding: 9px 16px; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);">
+              <a href="https://mithraads.com/AdsAdmin.apk" download="AdsAdmin.apk" class="btn btn-gold" style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; text-decoration: none; padding: 9px 16px; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);">
                 <span>🛡️ அட்மின் ஆப் (Admin APK)</span>
               </a>
               <button type="button" onclick="openApkDownloadModal()" class="btn btn-secondary" style="font-size: 12.5px; font-weight: 700; padding: 9px 14px;">
@@ -488,13 +488,68 @@ $v = time();
               <div class="cat-title">வாடகை / லீஸ்</div>
               <div class="cat-count"><span id="catCountRental">0</span> Ads</div>
             </div>
+            <div class="cat-pill-card" data-cat="cars">
+              <div class="cat-icon">🚗</div>
+              <div class="cat-title">Cars (கார்கள்)</div>
+              <div class="cat-count"><span id="catCountCars">0</span> Ads</div>
+            </div>
+            <div class="cat-pill-card" data-cat="bikes">
+              <div class="cat-icon">🏍️</div>
+              <div class="cat-title">Bikes (பைக்)</div>
+              <div class="cat-count"><span id="catCountBikes">0</span> Ads</div>
+            </div>
+            <div class="cat-pill-card" data-cat="mobiles">
+              <div class="cat-icon">📱</div>
+              <div class="cat-title">Mobiles</div>
+              <div class="cat-count"><span id="catCountMobiles">0</span> Ads</div>
+            </div>
+            <div class="cat-pill-card" data-cat="electronics">
+              <div class="cat-icon">💻</div>
+              <div class="cat-title">Electronics</div>
+              <div class="cat-count"><span id="catCountElectronics">0</span> Ads</div>
+            </div>
+            <div class="cat-pill-card" data-cat="jobs">
+              <div class="cat-icon">💼</div>
+              <div class="cat-title">Jobs</div>
+              <div class="cat-count"><span id="catCountJobs">0</span> Ads</div>
+            </div>
+            <div class="cat-pill-card" data-cat="furniture">
+              <div class="cat-icon">🛋️</div>
+              <div class="cat-title">Furniture</div>
+              <div class="cat-count"><span id="catCountFurniture">0</span> Ads</div>
+            </div>
+            <div class="cat-pill-card" data-cat="commercial">
+              <div class="cat-icon">🚚</div>
+              <div class="cat-title">Commercial Veh</div>
+              <div class="cat-count"><span id="catCountCommercial">0</span> Ads</div>
+            </div>
+            <div class="cat-pill-card" data-cat="fashion">
+              <div class="cat-icon">⌚</div>
+              <div class="cat-title">Fashion</div>
+              <div class="cat-count"><span id="catCountFashion">0</span> Ads</div>
+            </div>
+            <div class="cat-pill-card" data-cat="hobbies">
+              <div class="cat-icon">🎸</div>
+              <div class="cat-title">Books & Sports</div>
+              <div class="cat-count"><span id="catCountHobbies">0</span> Ads</div>
+            </div>
+            <div class="cat-pill-card" data-cat="pets">
+              <div class="cat-icon">🐾</div>
+              <div class="cat-title">Pets</div>
+              <div class="cat-count"><span id="catCountPets">0</span> Ads</div>
+            </div>
+            <div class="cat-pill-card" data-cat="services">
+              <div class="cat-icon">🛠️</div>
+              <div class="cat-title">Services</div>
+              <div class="cat-count"><span id="catCountServices">0</span> Ads</div>
+            </div>
           </div>
 
           <!-- Properties Master Table Section -->
           <div class="section-card">
             <div class="section-header">
               <div class="section-title">
-                <span>🏡 அனைத்து சொத்து விளம்பரங்கள் & இலவச/கட்டண அனுமதி (All Ads - Free/Paid Control)</span>
+                <span>🛒 அனைத்து OLX & சொத்து விளம்பரங்கள் (All Marketplace Ads Control)</span>
               </div>
 
               <div class="table-controls">
@@ -505,12 +560,27 @@ $v = time();
 
                 <select id="tableCategoryFilter" class="select-filter">
                   <option value="all">அனைத்து பிரிவுகள் (All Categories)</option>
-                  <option value="house">வீடு (House / Villa)</option>
-                  <option value="land">மனை / நிலம் (Land / Plots)</option>
-                  <option value="farmland">தோட்டம் (Farmland / Orchard)</option>
-                  <option value="shop">கடை / வணிகம் (Shop / Commercial)</option>
-                  <option value="apartment">அபார்ட்மெண்ட் (Apartment)</option>
-                  <option value="rental">வாடகைக்கு (Rental / Lease)</option>
+                  <optgroup label="OLX Marketplace">
+                    <option value="cars">🚗 Cars (கார்கள்)</option>
+                    <option value="bikes">🏍️ Bikes & Scooters</option>
+                    <option value="mobiles">📱 Mobiles & Tablets</option>
+                    <option value="electronics">💻 Electronics & Appliances</option>
+                    <option value="commercial">🚚 Commercial Vehicles</option>
+                    <option value="jobs">💼 Jobs (வேலைவாய்ப்பு)</option>
+                    <option value="furniture">🛋️ Furniture</option>
+                    <option value="fashion">⌚ Fashion</option>
+                    <option value="hobbies">🎸 Books & Sports</option>
+                    <option value="pets">🐾 Pets</option>
+                    <option value="services">🛠️ Services</option>
+                  </optgroup>
+                  <optgroup label="Properties / Real Estate">
+                    <option value="house">🏡 வீடு (House / Villa)</option>
+                    <option value="land">📐 மனை / நிலம் (Land / Plots)</option>
+                    <option value="farmland">🌴 தோட்டம் (Farmland / Orchard)</option>
+                    <option value="shop">🏪 கடை / வணிகம் (Shop / Commercial)</option>
+                    <option value="apartment">🏢 அபார்ட்மெண்ட் (Apartment)</option>
+                    <option value="rental">🔑 வாடகைக்கு (Rental / Lease)</option>
+                  </optgroup>
                 </select>
 
                 <select id="tableStatusFilter" class="select-filter">
@@ -850,11 +920,11 @@ $v = time();
                 <div class="form-grid-3">
                   <div class="form-group">
                     <label class="form-label">செயலி / இணையதள பெயர் (App & Brand Name) *</label>
-                    <input type="text" id="env_APP_NAME" class="form-control" placeholder="Tenkasi Dreams Land" required>
+                    <input type="text" id="env_APP_NAME" class="form-control" placeholder="mithraads.com" required>
                   </div>
                   <div class="form-group">
                     <label class="form-label">டேக்லைன் / முழக்கம் (Slogan / Tagline)</label>
-                    <input type="text" id="env_APP_TAGLINE" class="form-control" placeholder="தென்காசி கனவுகள் - ரியல் எஸ்டேட்">
+                    <input type="text" id="env_APP_TAGLINE" class="form-control" placeholder="mithraads.com - ரியல் எஸ்டேட்">
                   </div>
                   <div class="form-group">
                     <label class="form-label">லோகோ ஐகான் / Emoji (Logo Symbol)</label>
@@ -876,12 +946,19 @@ $v = time();
                 <div class="form-grid-2">
                   <div class="form-group">
                     <label class="form-label">Hero Banner Image URL (முகப்பு பேனர்)</label>
-                    <input type="text" id="env_HERO_BANNER_URL" class="form-control" placeholder="https://domain.com/banner.jpg">
+                    <input type="text" id="env_HERO_BANNER_URL" class="form-control" placeholder="https://domain.com/banner.jpg" oninput="updateBannerPreview(this.value)">
                   </div>
                   <div class="form-group">
                     <label class="form-label">புதிய Banner படம் Upload செய்ய</label>
                     <input type="file" id="uploadBannerFile" class="form-control" accept="image/*" onchange="handleBrandImageUpload(this, 'banner')">
                   </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <span style="font-size:12px; color:var(--text-muted);">Live Hero Banner Preview:</span>
+                    <button type="button" class="btn btn-secondary" style="font-size:11px; padding:4px 10px;" onclick="resetHeroBannerToDefault()">Default Banner-க்கு மாற்று</button>
+                  </div>
+                  <img id="heroBannerPreviewImg" src="../assets/images/hero_banner.png" alt="Hero Banner Preview" style="width:100%; max-height:150px; object-fit:cover; border-radius:10px; border:1px solid var(--border-glass); background:#0b1120;">
                 </div>
 
                 <div class="form-grid-3">
@@ -901,13 +978,13 @@ $v = time();
                   </div>
                   <div class="form-group">
                     <label class="form-label">நிறுவனத்தின் பெயர் (Company Name)</label>
-                    <input type="text" id="env_COMPANY_NAME" class="form-control" placeholder="Tenkasi Dreams Real Estate Group">
+                    <input type="text" id="env_COMPANY_NAME" class="form-control" placeholder="mithraads.com">
                   </div>
                 </div>
 
                 <div class="form-group">
                   <label class="form-label">அடிக்குறிப்பு காப்புரிமை வாசகம் (Footer Copyright)</label>
-                  <input type="text" id="env_FOOTER_COPYRIGHT" class="form-control" placeholder="© 2026 Tenkasi Dreams Land. All Rights Reserved.">
+                  <input type="text" id="env_FOOTER_COPYRIGHT" class="form-control" placeholder="© 2026 mithraads.com. All Rights Reserved.">
                 </div>
               </div>
 
@@ -1667,25 +1744,40 @@ $v = time();
 
           <div class="form-grid-3">
             <div class="form-group">
-              <label class="form-label">சொத்து வகை (Category) *</label>
+              <label class="form-label">விளம்பர வகை (Category) *</label>
               <select id="propType" class="form-control" required>
-                <option value="House">வீடு (House / Villa)</option>
-                <option value="Land">மனை / நிலம் (Land / Plots)</option>
-                <option value="Farmland">தோட்டம் (Farmland / Orchard)</option>
-                <option value="Shop">கடை / வணிகம் (Shop / Commercial)</option>
-                <option value="Apartment">அபார்ட்மெண்ட் (Apartment / Flat)</option>
-                <option value="Rental">வாடகைக்கு (Rental / Lease)</option>
+                <optgroup label="OLX Marketplace Categories">
+                  <option value="Cars">🚗 Cars (கார்கள்)</option>
+                  <option value="Bikes">🏍️ Bikes & Scooters</option>
+                  <option value="Mobiles">📱 Mobiles & Tablets</option>
+                  <option value="Electronics">💻 Electronics & Appliances</option>
+                  <option value="Commercial Vehicles">🚚 Commercial Vehicles & Spares</option>
+                  <option value="Jobs">💼 Jobs (வேலைவாய்ப்பு)</option>
+                  <option value="Furniture">🛋️ Furniture (பர்னிச்சர்)</option>
+                  <option value="Fashion">⌚ Fashion (ஃபேஷன்)</option>
+                  <option value="Books & Sports">🎸 Books, Sports & Hobbies</option>
+                  <option value="Pets">🐾 Pets (செல்லப்பிராணிகள்)</option>
+                  <option value="Services">🛠️ Services (சேவைகள்)</option>
+                </optgroup>
+                <optgroup label="Properties / Real Estate">
+                  <option value="House">🏡 வீடு (House / Villa)</option>
+                  <option value="Land">📐 மனை / நிலம் (Land / Plots)</option>
+                  <option value="Farmland">🌴 தோட்டம் (Farmland / Orchard)</option>
+                  <option value="Shop">🏪 கடை / வணிகம் (Shop / Commercial)</option>
+                  <option value="Apartment">🏢 அபார்ட்மெண்ட் (Apartment / Flat)</option>
+                  <option value="Rental">🔑 வாடகைக்கு (Rental / Lease)</option>
+                </optgroup>
               </select>
             </div>
 
             <div class="form-group">
-              <label class="form-label">விலை (Price in ₹) *</label>
-              <input type="number" id="propPrice" class="form-control" placeholder="4500000" required>
+              <label class="form-label">விலை / சம்பளம் (Price in ₹) *</label>
+              <input type="number" id="propPrice" class="form-control" placeholder="450000" required>
             </div>
 
             <div class="form-group">
-              <label class="form-label">பரப்பளவு (Area in Sq.Ft) *</label>
-              <input type="number" id="propAreaSqFt" class="form-control" placeholder="1500" required>
+              <label class="form-label">பரப்பளவு (Sq.Ft — சொத்துக்களுக்கு மட்டும்)</label>
+              <input type="number" id="propAreaSqFt" class="form-control" placeholder="0">
             </div>
           </div>
 
@@ -1938,7 +2030,7 @@ $v = time();
               <button type="button" class="btn btn-secondary" style="font-size: 11px; padding: 4px 8px;" onclick="applyMsgTemplate('வணக்கம்! நீங்கள் தேடும் சொத்து விபரம் குறித்து உதவ நாங்கள் தயாராக உள்ளோம். ஏதேனும் சந்தேகங்கள் உள்ளதா?')">
                 🤝 உதவி வேண்டுமா?
               </button>
-              <button type="button" class="btn btn-secondary" style="font-size: 11px; padding: 4px 8px;" onclick="applyMsgTemplate('சிறப்பு சலுகை: உங்கள் சொத்தை தென்காசி கனவுகள் தளத்தில் இன்று இலவசமாக பதிவேற்றுங்கள்!')">
+              <button type="button" class="btn btn-secondary" style="font-size: 11px; padding: 4px 8px;" onclick="applyMsgTemplate('சிறப்பு சலுகை: உங்கள் சொத்தை mithraads.com தளத்தில் இன்று இலவசமாக பதிவேற்றுங்கள்!')">
                 🎁 இலவச விளம்பர சலுகை
               </button>
               <button type="button" class="btn btn-secondary" style="font-size: 11px; padding: 4px 8px;" onclick="applyMsgTemplate('வணக்கம்! நீங்கள் பார்த்த சொத்தின் உரிமையாளரிடம் பேச விரும்புகிறீர்களா? எங்களை +91 98941 74944 எண்ணில் தொடர்பு கொள்ளவும்.')">
@@ -1985,10 +2077,10 @@ $v = time();
               <button type="button" class="btn btn-secondary" style="font-size: 11px; padding: 4px 8px;" onclick="applyBroadcastTemplate('🎉 புதிய சொத்துக்கள் சேர்க்கப்பட்டன!', 'தென்காசி, குற்றாலம் மற்றும் சுற்றுவட்டார பகுதிகளில் பிரத்யேக வீட்டுமனைகள் மற்றும் வீடுகள் இன்று விற்பனைக்கு வந்துள்ளன! உடனே பார்வையிடுங்கள்.')">
                 🏡 புதிய சொத்துக்கள்
               </button>
-              <button type="button" class="btn btn-secondary" style="font-size: 11px; padding: 4px 8px;" onclick="applyBroadcastTemplate('🎁 சிறப்பு இலவச விளம்பர சலுகை!', 'உங்கள் நிலம் அல்லது வீட்டை தென்காசி கனவுகள் தளத்தில் இன்று முற்றிலும் இலவசமாக விளம்பரம் செய்யலாம். இந்த அறிய வாய்ப்பை பயன்படுத்தி உடனே விளம்பரம் பதிவிடுங்கள்!')">
+              <button type="button" class="btn btn-secondary" style="font-size: 11px; padding: 4px 8px;" onclick="applyBroadcastTemplate('🎁 சிறப்பு இலவச விளம்பர சலுகை!', 'உங்கள் நிலம் அல்லது வீட்டை mithraads.com தளத்தில் இன்று முற்றிலும் இலவசமாக விளம்பரம் செய்யலாம். இந்த அறிய வாய்ப்பை பயன்படுத்தி உடனே விளம்பரம் பதிவிடுங்கள்!')">
                 🎁 இலவச விளம்பரம்
               </button>
-              <button type="button" class="btn btn-secondary" style="font-size: 11px; padding: 4px 8px;" onclick="applyBroadcastTemplate('🔔 ஆப் புதுப்பிப்பு & வேகமான வசதிகள்!', 'தென்காசி கனவுகள் மொபைல் ஆப் புதிய மேம்பாடுகளுடன் தயார்! புதிய சொத்துக்களை எளிதாக தேடி உரிமையாளர்களை உடனே தொடர்பு கொள்ளுங்கள்.')">
+              <button type="button" class="btn btn-secondary" style="font-size: 11px; padding: 4px 8px;" onclick="applyBroadcastTemplate('🔔 ஆப் புதுப்பிப்பு & வேகமான வசதிகள்!', 'mithraads.com மொபைல் ஆப் புதிய மேம்பாடுகளுடன் தயார்! புதிய சொத்துக்களை எளிதாக தேடி உரிமையாளர்களை உடனே தொடர்பு கொள்ளுங்கள்.')">
                 ⚡ ஆப் அப்டேட்
               </button>
             </div>
@@ -2047,7 +2139,7 @@ $v = time();
             </div>
           </div>
           <div style="display: flex; gap: 8px;">
-            <a href="https://ads.navanagari.com/Ads.apk" download="Ads.apk" class="btn btn-emerald" style="padding: 9px 16px; font-size: 13px; font-weight: 800; text-decoration: none; display: flex; align-items: center; gap: 6px;">
+            <a href="https://mithraads.com/Ads.apk" download="Ads.apk" class="btn btn-emerald" style="padding: 9px 16px; font-size: 13px; font-weight: 800; text-decoration: none; display: flex; align-items: center; gap: 6px;">
               <span>⬇️ பதிவிறக்கு (Download)</span>
             </a>
             <button type="button" class="btn btn-secondary" onclick="copyApkDownloadLink('client')" style="padding: 9px 12px; font-size: 12px;" title="இணைப்பை நகலெடு">
@@ -2076,7 +2168,7 @@ $v = time();
             </div>
           </div>
           <div style="display: flex; gap: 8px;">
-            <a href="https://ads.navanagari.com/AdsAdmin.apk" download="AdsAdmin.apk" class="btn btn-gold" style="padding: 9px 16px; font-size: 13px; font-weight: 800; text-decoration: none; display: flex; align-items: center; gap: 6px;">
+            <a href="https://mithraads.com/AdsAdmin.apk" download="AdsAdmin.apk" class="btn btn-gold" style="padding: 9px 16px; font-size: 13px; font-weight: 800; text-decoration: none; display: flex; align-items: center; gap: 6px;">
               <span>⬇️ பதிவிறக்கு (Download)</span>
             </a>
             <button type="button" class="btn btn-secondary" onclick="copyApkDownloadLink('admin')" style="padding: 9px 12px; font-size: 12px;" title="இணைப்பை நகலெடு">

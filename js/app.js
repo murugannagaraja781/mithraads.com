@@ -1,116 +1,142 @@
 /**
- * Tenkasi Dreams Land - Web App Engine
+ * mithraads.com - Web App Engine
  * Replicating Desktop OLX Portal Layout & Mobile App Layout
  */
 
 // --- 1. Bilingual Localized Strings (Tamil & English) ---
 const I18N = {
   ta: {
-    app_title: 'Ads',
-    app_tagline: 'Navanagari Ads',
-    search_placeholder: 'வீடு, நிலம், தோட்டம், கடை தேடுங்கள்...',
+    app_title: 'mithraads.com',
+    app_tagline: 'mithraads.com',
+    search_placeholder: 'கார், மொபைல், பைக், வீடு, வேலை தேடுங்கள்...',
     location_default: 'தென்காசி, தமிழ்நாடு',
-    hero_title: 'உங்கள் கனவின் இடம் இங்கே!',
-    hero_subtitle: 'வீடு, நிலம், தோட்டம், முதலீடு... எல்லாமும் ஒரே இடத்தில்!',
-    hero_cta: 'Ads →',
-    verify_title: '100% சரிபார்க்கப்பட்ட நம்பகமான சொத்துக்கள்',
-    verify_subtitle: 'அனைத்து பத்திரங்களும் DTCP & பட்டா சரிபார்க்கப்பட்ட நேரடி சொத்துக்கள்',
-    verify_cta: 'இலவச விளம்பரம் போடுங்க >',
-    sec_categories: 'சொத்து பிரிவுகள் (Explore Categories)',
-    sec_all: 'அனைத்தும்',
-    sec_featured: 'சிறப்புச் சொத்துகள் (Featured Properties)',
-    sec_hot: '★ TOP RECOMMENDED',
-    sec_nearby: 'அருகிலுள்ள சொத்துகள்',
-    sec_latest: 'புதிய பரிந்துரைகள் (Fresh Recommendations)',
+    verify_title: 'பயன்படுத்தாத பொருட்களை உடனே விற்று பணமாக்குங்கள்!',
+    verify_subtitle: 'கார், பைக், மொபைல், டிவி, வீடு, வேலைவாய்ப்பு — 100% இலவச விளம்பரம் & நேரடி Chat',
+    verify_cta: '+ இலவச விளம்பரம் போடுங்க',
+    sec_categories: 'அனைத்து பிரிவுகள் (Browse Categories)',
+    sec_all: 'அனைத்து பிரிவுகள்',
+    sec_featured: 'சிறப்பு விளம்பரங்கள் (Featured Ads)',
+    sec_hot: 'FEATURED',
+    sec_nearby: 'அருகிலுள்ளவை',
+    sec_latest: 'புதிய பரிந்துரைகள் (Fresh recommendations)',
     sec_available: 'கிடைப்பவை',
     sec_show_all: 'அனைத்தும் காட்டு',
-    sec_no_props: 'இந்த பிரிவில் சொத்துகள் எதுவும் இல்லை',
-    quick_buyer_title: 'மக்களின் தேவை (Buyer Board)',
-    quick_buyer_sub: 'இடம் & வீடு தேவை பதிவுகள் மற்றும் வாங்குபவர்கள்',
-    quick_calc_title: 'நில அளவை மாற்றி (Calculator)',
-    quick_calc_sub: 'சென்ட், குழி, ஏக்கர், ஹெக்டேர் நேரடி கணக்கீடு',
-    badge_new: 'புதியது',
-    badge_calc: 'அளவை',
+    sec_no_props: 'இந்த பிரிவில் விளம்பரங்கள் எதுவும் இல்லை',
     nav_home: 'முகப்பு',
+    nav_chats: 'உரையாடல்',
     nav_favs: 'விருப்பங்கள்',
     nav_post: 'பதிவிடு',
     nav_needs: 'தேவைகள்',
-    nav_admin: 'நிர்வாகம்',
+    nav_account: 'கணக்கு',
     call_now: 'அழைக்கவும்',
     whatsapp: 'வாட்ஸ்அப்',
     verified_badge: 'சரிபார்க்கப்பட்டது',
-    price_lakh: 'லட்சம்',
-    price_crore: 'கோடி',
-    price_k: 'ஆயிரம்',
     unit_cent: 'சென்ட்',
     unit_kuzhi: 'குழி',
     unit_acre: 'ஏக்கர்',
     unit_sqft: 'ச.அடி',
-    post_ad_title: 'விளம்பரம் பதிவிடு',
-    post_success_msg: 'விளம்பரம் வெற்றிகரமாக வெளியிடப்பட்டது!'
+    post_ad_title: 'SELL',
+    post_success_msg: 'விளம்பரம் வெற்றிகரமாக வெளியிடப்பட்டது!',
+    cat_cars: 'கார்கள்',
+    cat_properties: 'சொத்துக்கள்',
+    cat_mobiles: 'மொபைல்கள்',
+    cat_jobs: 'வேலைவாய்ப்பு',
+    cat_bikes: 'பைக் & ஸ்கூட்டர்',
+    cat_electronics: 'எலக்ட்ரானிக்ஸ்',
+    cat_commercial: 'வணிக வாகனங்கள்',
+    cat_furniture: 'பர்னிச்சர்',
+    cat_fashion: 'ஃபேஷன்',
+    cat_hobbies: 'புத்தகம் & விளையாட்டு',
+    cat_pets: 'செல்லப்பிராணிகள்',
+    cat_services: 'சேவைகள்',
+    cat_house: 'வீடு / வில்லா',
+    cat_land: 'நிலம் / மனை',
+    cat_farmland: 'தோட்டம்',
+    cat_shop: 'கடை / வணிகம்',
+    cat_apartment: 'அபார்ட்மெண்ட்',
+    cat_rental: 'வாடகைக்கு'
   },
   en: {
-    app_title: 'Ads',
-    app_tagline: 'Navanagari Ads',
-    search_placeholder: 'Search House, Land, Farm, Shop...',
+    app_title: 'mithraads.com',
+    app_tagline: 'mithraads.com',
+    search_placeholder: 'Find Cars, Mobile Phones, Bikes, Properties and more...',
     location_default: 'Tenkasi, Tamil Nadu',
-    hero_title: 'Your Dream Place is Here!',
-    hero_subtitle: 'House, Land, Farm, Investment... Everything in one place!',
-    hero_cta: 'Tenkasi Dreams →',
-    verify_title: '100% Verified & Trusted Properties',
-    verify_subtitle: 'Direct legal titles, DTCP & Patta verified properties across Tenkasi',
-    verify_cta: 'Post Free Ad >',
-    sec_categories: 'Explore Categories',
-    sec_all: 'All Categories',
-    sec_featured: 'Featured Properties',
-    sec_hot: '★ TOP RECOMMENDED',
-    sec_nearby: 'Nearby Properties',
-    sec_latest: 'Fresh Recommendations',
-    sec_available: 'Available',
+    verify_title: 'Have something to sell? Post for FREE!',
+    verify_subtitle: 'Cars, Bikes, Mobiles, Electronics, Properties & Jobs — Direct Chat with Buyers',
+    verify_cta: '+ SELL NOW',
+    sec_categories: 'Browse Categories',
+    sec_all: 'ALL CATEGORIES',
+    sec_featured: 'Featured Ads',
+    sec_hot: 'FEATURED',
+    sec_nearby: 'Nearby Ads',
+    sec_latest: 'Fresh recommendations',
+    sec_available: 'Ads Available',
     sec_show_all: 'Show All',
-    sec_no_props: 'No properties found in this category',
-    quick_buyer_title: "People's Demand (Buyer Board)",
-    quick_buyer_sub: 'Buyer & Tenant Requests with Direct Contact',
-    quick_calc_title: 'Land Calculator',
-    quick_calc_sub: 'Live Cent, Kuzhi, Acre, Hectare Converter',
-    badge_new: 'NEW',
-    badge_calc: 'CONVERT',
+    sec_no_props: 'No ads found matching your filter',
     nav_home: 'Home',
-    nav_favs: 'Favorites',
-    nav_post: 'Post Ad',
+    nav_chats: 'Chats',
+    nav_favs: 'My Ads',
+    nav_post: 'Sell',
     nav_needs: 'Demands',
-    nav_admin: 'Admin',
+    nav_account: 'Account',
     call_now: 'Call Now',
     whatsapp: 'WhatsApp',
     verified_badge: 'Verified',
-    price_lakh: 'Lakh',
-    price_crore: 'Crore',
-    price_k: 'K',
     unit_cent: 'Cent',
     unit_kuzhi: 'Kuzhi',
     unit_acre: 'Acre',
     unit_sqft: 'sq.ft',
-    post_ad_title: 'Post Free Ad',
-    post_success_msg: 'Property Ad Posted Successfully!'
+    post_ad_title: 'SELL',
+    post_success_msg: 'Ad Posted Successfully!',
+    cat_cars: 'Cars',
+    cat_properties: 'Properties',
+    cat_mobiles: 'Mobiles',
+    cat_jobs: 'Jobs',
+    cat_bikes: 'Bikes',
+    cat_electronics: 'Electronics',
+    cat_commercial: 'Commercial Vehicles',
+    cat_furniture: 'Furniture',
+    cat_fashion: 'Fashion',
+    cat_hobbies: 'Books & Sports',
+    cat_pets: 'Pets',
+    cat_services: 'Services',
+    cat_house: 'House / Villa',
+    cat_land: 'Land / Plots',
+    cat_farmland: 'Farm / Thottam',
+    cat_shop: 'Shop / Commercial',
+    cat_apartment: 'Apartment',
+    cat_rental: 'Rental / Lease'
   }
 };
 
-// 6 Categories matching the Flutter App
+// 12 Full OLX Marketplace Categories
 const CATEGORIES = [
-  { id: 'house', nameEn: 'House / Villa', nameTa: 'வீடு / வில்லா', img: 'assets/images/cat_house.png' },
-  { id: 'land', nameEn: 'Land / Plots', nameTa: 'நிலம் / மனை', img: 'assets/images/cat_land.png' },
-  { id: 'farmland', nameEn: 'Farm / Thottam', nameTa: 'விவசாய தோட்டம்', img: 'assets/images/cat_farm.png' },
-  { id: 'shop', nameEn: 'Shop / Commercial', nameTa: 'வணிகக் கடை', img: 'assets/images/cat_shop.png' },
-  { id: 'apartment', nameEn: 'Apartment', nameTa: 'அபார்ட்மெண்ட்', img: 'assets/images/cat_apartment.png' },
-  { id: 'rental', nameEn: 'Rental / Lease', nameTa: 'வாடகைக்கு', img: 'assets/images/cat_rental.png' }
+  { id: 'cars', nameEn: 'Cars', nameTa: 'கார்கள்', icon: '🚗', img: 'assets/images/olx_car.jpg', apiType: 'Cars', subTa: 'Hatchback, Sedan, SUV', subcategories: ['Maruti Suzuki', 'Hyundai', 'Tata', 'Mahindra', 'Toyota', 'Honda'] },
+  { id: 'properties', nameEn: 'Properties', nameTa: 'சொத்துக்கள்', icon: '🏠', img: 'assets/images/cat_house.png', apiType: 'House', subTa: 'வீடு, நிலம், கடை, வாடகை', subcategories: ['House', 'Land', 'Farmland', 'Shop', 'Apartment', 'Rental'] },
+  { id: 'mobiles', nameEn: 'Mobiles', nameTa: 'மொபைல்கள்', icon: '📱', img: 'assets/images/olx_mobile.jpg', apiType: 'Mobiles', subTa: 'Smartphones, Tablets', subcategories: ['Mobile Phones', 'Apple iPhone', 'Samsung', 'Tablets', 'Mobile Accessories'] },
+  { id: 'jobs', nameEn: 'Jobs', nameTa: 'வேலைவாய்ப்பு', icon: '💼', img: 'assets/images/olx_jobs.jpg', apiType: 'Jobs', subTa: 'Full Time, Part Time, Driver', subcategories: ['Data Entry & Back Office', 'Sales & Marketing', 'Driver / Delivery', 'IT & Software', 'Technician'] },
+  { id: 'bikes', nameEn: 'Bikes & Scooters', nameTa: 'பைக் & ஸ்கூட்டர்', icon: '🏍️', img: 'assets/images/olx_bike.jpg', apiType: 'Bikes', subTa: 'Motorcycles, Scooters, Cycles', subcategories: ['Motorcycles', 'Scooters', 'Royal Enfield', 'Electric Scooters', 'Bicycles'] },
+  { id: 'electronics', nameEn: 'Electronics', nameTa: 'எலக்ட்ரானிக்ஸ்', icon: '💻', img: 'assets/images/olx_electronics.jpg', apiType: 'Electronics', subTa: 'TV, Laptop, AC, Fridge', subcategories: ['Computers & Laptops', 'TVs, Video & Audio', 'AC & Coolers', 'Kitchen & Home Appliances', 'Cameras & Lenses'] },
+  { id: 'commercial', nameEn: 'Commercial Vehicles', nameTa: 'வணிக வாகனங்கள்', icon: '🚚', img: 'assets/images/olx_commercial.jpg', apiType: 'Commercial Vehicles', subTa: 'Pickup, Auto, Tractor', subcategories: ['Commercial & Other Vehicles', 'Tata Ace / Pickup', 'Auto Rickshaw', 'Spare Parts'] },
+  { id: 'furniture', nameEn: 'Furniture', nameTa: 'பர்னிச்சர்', icon: '🛋️', img: 'assets/images/olx_furniture.jpg', apiType: 'Furniture', subTa: 'Sofa, Dining, Beds, Office', subcategories: ['Sofa & Dining', 'Beds & Wardrobes', 'Home Decor & Garden', 'Office Furniture'] },
+  { id: 'fashion', nameEn: 'Fashion', nameTa: 'ஃபேஷன்', icon: '⌚', img: 'assets/images/olx_fashion.jpg', apiType: 'Fashion', subTa: 'Men, Women, Watches, Shoes', subcategories: ['Men', 'Women', 'Kids', 'Watches & Footwear'] },
+  { id: 'hobbies', nameEn: 'Books & Sports', nameTa: 'புத்தகம் & விளையாட்டு', icon: '🎸', img: 'assets/images/olx_hobbies.jpg', apiType: 'Books & Sports', subTa: 'Books, Gym, Music, Sports', subcategories: ['Books & Study', 'Gym & Fitness', 'Musical Instruments', 'Sports Equipment'] },
+  { id: 'pets', nameEn: 'Pets', nameTa: 'செல்லப்பிராணிகள்', icon: '🐾', img: 'assets/images/olx_pets.jpg', apiType: 'Pets', subTa: 'Dogs, Birds, Aquarium', subcategories: ['Dogs', 'Birds', 'Fishes & Aquarium', 'Pet Accessories'] },
+  { id: 'services', nameEn: 'Services', nameTa: 'சேவைகள்', icon: '🛠️', img: 'assets/images/olx_services.jpg', apiType: 'Services', subTa: 'AC Repair, Movers, Legal', subcategories: ['Electronics & Appliance Repair', 'Home Renovation & Painting', 'Packers & Movers', 'Legal & Document Services'] }
 ];
 
 // App State
 let state = {
-  lang: localStorage.getItem('tenkasi_lang') || 'ta',
+  lang: localStorage.getItem('mithra_lang') || 'en',
   activeCategory: 'all',
+  activeSubCategory: 'all',
+  priceFilter: 'all',
+  sortBy: 'newest',
+  onlyFavorites: false,
   searchQuery: '',
-  selectedLocation: 'Tenkasi, Tamil Nadu',
+  selectedLocation: localStorage.getItem('mithra_selected_location_label') || '',
+  locationFilter: localStorage.getItem('mithra_selected_location_filter') || 'all',
+  gpsCoords: JSON.parse(localStorage.getItem('mithra_gps_coords') || 'null'),
   properties: [],
   favorites: JSON.parse(localStorage.getItem('tenkasi_favs') || '[]'),
   requirements: [],
@@ -118,6 +144,9 @@ let state = {
   unlockedProperties: JSON.parse(localStorage.getItem('tenkasi_unlocked_props') || '[]'),
   freeContactsUsed: parseInt(localStorage.getItem('tenkasi_free_contacts_used') || '0', 10),
   pendingUnlockPropId: null,
+  sellUploadedPhotos: [],
+  activeChatConvId: null,
+  activeChatProp: null,
   paymentConfig: {
     razorpayKeyId: 'rzp_test_TeE2LFCxmmioPq',
     razorpayAccountId: 'acc_Tdw7B4Z0zFh95x',
@@ -126,9 +155,35 @@ let state = {
   }
 };
 
-// --- Initialization ---
+// --- Initialization & PWA App Install ---
+let deferredPwaPrompt = null;
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPwaPrompt = e;
+  });
+  if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
+
+async function triggerPwaInstall() {
+  if (deferredPwaPrompt) {
+    deferredPwaPrompt.prompt();
+    try { await deferredPwaPrompt.userChoice; } catch (_) {}
+    deferredPwaPrompt = null;
+  } else {
+    alert(state.lang === 'ta'
+      ? 'உங்கள் Chrome browser menu (⋮) -> "Add to Home screen" / "Install app" மூலம் உடனே App-ஆக install செய்யலாம்.'
+      : 'Tap your browser menu (⋮) and choose "Add to Home screen" / "Install app" to launch mithraads fullscreen.');
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initUI();
+  handleGoogleRedirectHash();
+  initGoogleOneTap();
+  fetchSiteBranding();
   fetchPaymentConfig();
   fetchProperties();
   fetchRequirements();
@@ -141,11 +196,27 @@ function t(key) {
   return dict[key] || key;
 }
 
+function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
 function setLanguage(lang) {
   state.lang = lang;
-  localStorage.setItem('tenkasi_lang', lang);
+  localStorage.setItem('mithra_lang', lang);
+  if (typeof document !== 'undefined' && document.documentElement) {
+    document.documentElement.lang = lang;
+  }
   updateStaticTexts();
+  updateUserAuthUI();
   renderCategories();
+  renderMegaMenu();
+  renderSubcategoryChips();
   renderProperties();
 }
 
@@ -154,31 +225,449 @@ function toggleLanguage() {
 }
 
 function initUI() {
+  if (typeof document !== 'undefined' && document.documentElement) {
+    document.documentElement.lang = state.lang;
+  }
   updateStaticTexts();
+  renderFooterLocations();
   updateUserAuthUI();
   renderCategories();
+  renderMegaMenu();
+  autoSyncGrantedGps();
+  document.addEventListener('click', (e) => {
+    const mega = document.getElementById('olxMegaMenu');
+    const trigger = document.querySelector('.ribbon-all-btn');
+    if (mega && mega.classList.contains('open') && !mega.contains(e.target) && (!trigger || !trigger.contains(e.target))) {
+      mega.classList.remove('open');
+    }
+  });
 }
 
 function updateStaticTexts() {
+  const isTa = state.lang === 'ta';
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     el.textContent = t(key);
   });
   const searchInput = document.getElementById('searchInput');
   if (searchInput) {
-    searchInput.placeholder = t('search_placeholder');
+    searchInput.placeholder = isTa ? 'தேடுக "கார்கள்"' : 'Search "Cars"';
   }
-  const langBtn = document.getElementById('langToggleBtn');
-  if (langBtn) {
-    langBtn.textContent = state.lang === 'ta' ? 'English' : 'தமிழ்';
-  }
+  document.querySelectorAll('.lang-toggle-btn').forEach(btn => {
+    btn.textContent = isTa ? 'English' : 'தமிழ்';
+  });
   const headerLoc = document.getElementById('headerLocation');
   if (headerLoc) {
-    headerLoc.textContent = state.lang === 'ta' ? 'தென்காசி' : 'Tenkasi';
+    const rawLoc = (state.selectedLocation || '').trim();
+    if (!rawLoc || rawLoc === 'தென்காசி' || rawLoc === 'Tenkasi') {
+      headerLoc.textContent = isTa ? 'தென்காசி' : 'Tenkasi';
+    } else {
+      headerLoc.textContent = rawLoc;
+    }
   }
+  const pf = document.getElementById('priceFilterSelect');
+  if (pf && pf.options && pf.options.length >= 5) {
+    pf.options[0].textContent = isTa ? '💰 அனைத்து விலை (All Prices)' : '💰 All Prices';
+    pf.options[1].textContent = isTa ? '₹10,000-க்கு கீழ்' : 'Under ₹10,000';
+    pf.options[2].textContent = '₹10,000 - ₹1 Lakh';
+    pf.options[3].textContent = '₹1 Lakh - ₹10 Lakh';
+    pf.options[4].textContent = isTa ? '₹10 Lakh-க்கு மேல்' : 'Above ₹10 Lakh';
+  }
+  const sf = document.getElementById('sortFilterSelect');
+  if (sf && sf.options && sf.options.length >= 3) {
+    sf.options[0].textContent = isTa ? '🕒 புதியவை முதலில்' : '🕒 Newest First';
+    sf.options[1].textContent = isTa ? '⬆️ விலை: குறைவு → அதிகம்' : '⬆️ Price: Low to High';
+    sf.options[2].textContent = isTa ? '⬇️ விலை: அதிகம் → குறைவு' : '⬇️ Price: High to Low';
+  }
+  const bdBtn = document.getElementById('buyerDemandsBtn');
+  if (bdBtn) bdBtn.textContent = isTa ? '📋 மக்கள் தேவைகள்' : '📋 Buyer Demands';
+  const cfBtn = document.getElementById('clearFiltersBtn');
+  if (cfBtn) cfBtn.textContent = isTa ? '✕ வடிகட்டலை நீக்கு' : '✕ Clear Filters';
 }
 
-// --- 2. Category Strip Rendering (Balanced 6 Cards) ---
+const LOCATION_ALIASES = {
+  tenkasi: ['tenkasi', 'thenkasi', 'தென்காசி'],
+  courtallam: ['courtallam', 'குற்றாலம்', 'kuttalam'],
+  surandai: ['surandai', 'சுரண்டை'],
+  shenkottai: ['shenkottai', 'sengottai', 'செங்கோட்டை'],
+  pavoorchatram: ['pavoorchatram', 'pavoor', 'பாவூர்சத்திரம்'],
+  kadayanallur: ['kadayanallur', 'கடையநல்லூர்'],
+  sankarankovil: ['sankarankovil', 'சங்கரன்கோவில்'],
+  tirunelveli: ['tirunelveli', 'nellai', 'திருநெல்வேலி']
+};
+
+function matchesLocationFilter(p, filterKey) {
+  if (!filterKey || filterKey === 'all') return true;
+  const f = filterKey.toLowerCase().trim();
+  const hay = `${p.location || ''} ${p.city || ''} ${p.title || ''}`.toLowerCase();
+  const terms = [f];
+  for (const group of Object.values(LOCATION_ALIASES)) {
+    if (group.some(term => f.includes(term) || term.includes(f))) {
+      terms.push(...group);
+    }
+  }
+  return terms.some(t => t && hay.includes(t));
+}
+
+function openLocationPickerModal() {
+  const modal = document.getElementById('locationPickerModal');
+  const input = document.getElementById('locationCustomInput');
+  const statusBox = document.getElementById('gpsStatusBox');
+  if (input) input.value = (state.locationFilter && state.locationFilter !== 'all') ? state.locationFilter : '';
+  if (statusBox) {
+    if (state.gpsCoords && state.gpsCoords.lat) {
+      statusBox.style.display = 'block';
+      statusBox.style.background = '#ECFDF5';
+      statusBox.style.color = '#065F46';
+      statusBox.innerHTML = `📍 GPS: ${state.selectedLocation || 'Detected'} (<a href="https://maps.google.com/?q=${state.gpsCoords.lat},${state.gpsCoords.lng}" target="_blank" style="color:#1D4ED8; text-decoration:underline;">Google Maps</a>)`;
+    } else {
+      statusBox.style.display = 'none';
+    }
+  }
+  if (modal) modal.classList.add('active');
+}
+
+const DEFAULT_FOOTER_LOCATIONS = [
+  { label: 'தென்காசி (Tenkasi)', key: 'Tenkasi' },
+  { label: 'குற்றாலம் (Courtallam)', key: 'Courtallam' },
+  { label: 'சுரண்டை (Surandai)', key: 'Surandai' },
+  { label: 'செங்கோட்டை (Shenkottai)', key: 'Shenkottai' },
+  { label: 'சங்கரன்கோவில் (Sankarankovil)', key: 'Sankarankovil' },
+  { label: 'திருநெல்வேலி (Tirunelveli)', key: 'Tirunelveli' }
+];
+
+const REGIONAL_FOOTER_HUBS = {
+  chennai: [
+    { label: 'சென்னை (Chennai)', key: 'Chennai' },
+    { label: 'அண்ணா நகர் (Anna Nagar)', key: 'Anna Nagar' },
+    { label: 'வேளச்சேரி (Velachery)', key: 'Velachery' },
+    { label: 'தாம்பரம் (Tambaram)', key: 'Tambaram' },
+    { label: 'போரூர் (Porur)', key: 'Porur' },
+    { label: 'ஓஎம்ஆர் (OMR)', key: 'OMR' }
+  ],
+  madurai: [
+    { label: 'மதுரை (Madurai)', key: 'Madurai' },
+    { label: 'அண்ணா நகர் (Anna Nagar)', key: 'Anna Nagar' },
+    { label: 'திருப்பரங்குன்றம் (Thiruparankundram)', key: 'Thiruparankundram' },
+    { label: 'மேலூர் (Melur)', key: 'Melur' },
+    { label: 'திருமங்கலம் (Thirumangalam)', key: 'Thirumangalam' },
+    { label: 'மாட்டுத்தாவணி (Mattuthavani)', key: 'Mattuthavani' }
+  ],
+  coimbatore: [
+    { label: 'கோயம்புத்தூர் (Coimbatore)', key: 'Coimbatore' },
+    { label: 'ஆர்.எஸ்.புரம் (RS Puram)', key: 'RS Puram' },
+    { label: 'பீளமேடு (Peelamedu)', key: 'Peelamedu' },
+    { label: 'சரவணம்பட்டி (Saravanampatti)', key: 'Saravanampatti' },
+    { label: 'பொள்ளாச்சி (Pollachi)', key: 'Pollachi' },
+    { label: 'திருப்பூர் (Tiruppur)', key: 'Tiruppur' }
+  ],
+  trichy: [
+    { label: 'திருச்சி (Tiruchirappalli)', key: 'Tiruchirappalli' },
+    { label: 'ஸ்ரீரங்கம் (Srirangam)', key: 'Srirangam' },
+    { label: 'தில்லை நகர் (Thillai Nagar)', key: 'Thillai Nagar' },
+    { label: 'கே.கே.நகர் (KK Nagar)', key: 'KK Nagar' },
+    { label: 'மணப்பாறை (Manapparai)', key: 'Manapparai' },
+    { label: 'தஞ்சாவூர் (Thanjavur)', key: 'Thanjavur' }
+  ],
+  salem: [
+    { label: 'சேலம் (Salem)', key: 'Salem' },
+    { label: 'ஃபேர்லேண்ட்ஸ் (Fairlands)', key: 'Fairlands' },
+    { label: 'அஸ்தம்பட்டி (Hasthampatti)', key: 'Hasthampatti' },
+    { label: 'ஆத்தூர் (Attur)', key: 'Attur' },
+    { label: 'மேட்டூர் (Mettur)', key: 'Mettur' },
+    { label: 'நாமக்கல் (Namakkal)', key: 'Namakkal' }
+  ],
+  kanyakumari: [
+    { label: 'நாகர்கோவில் (Nagercoil)', key: 'Nagercoil' },
+    { label: 'கன்னியாகுமரி (Kanyakumari)', key: 'Kanyakumari' },
+    { label: 'மார்த்தாண்டம் (Marthandam)', key: 'Marthandam' },
+    { label: 'குளச்சல் (Colachel)', key: 'Colachel' },
+    { label: 'வள்ளியூர் (Valliyoor)', key: 'Valliyoor' },
+    { label: 'திருநெல்வேலி (Tirunelveli)', key: 'Tirunelveli' }
+  ],
+  thoothukudi: [
+    { label: 'தூத்துக்குடி (Thoothukudi)', key: 'Thoothukudi' },
+    { label: 'கோவில்பட்டி (Kovilpatti)', key: 'Kovilpatti' },
+    { label: 'திருச்செந்தூர் (Tiruchendur)', key: 'Tiruchendur' },
+    { label: 'ஸ்ரீவைகுண்டம் (Srivaikuntam)', key: 'Srivaikuntam' },
+    { label: 'சாத்தான்குளம் (Sathankulam)', key: 'Sathankulam' },
+    { label: 'திருநெல்வேலி (Tirunelveli)', key: 'Tirunelveli' }
+  ]
+};
+
+function getFooterLocationsList() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('mithra_footer_locations') || 'null');
+    if (Array.isArray(saved) && saved.length > 0) return saved;
+  } catch (_) {}
+  return DEFAULT_FOOTER_LOCATIONS;
+}
+
+function updateFooterLocationsFromPlace(place) {
+  if (!place) return;
+  const candidates = [place.shortName, place.locality, place.city, place.district, ...(place.nearby || [])]
+    .map(s => (s || '').trim())
+    .filter(Boolean);
+  const joined = candidates.join(' ').toLowerCase();
+
+  // Check if in Tenkasi / Tirunelveli default region
+  const isTenkasiRegion = ['tenkasi', 'thenkasi', 'courtallam', 'surandai', 'shenkottai', 'sengottai', 'sankarankovil', 'tirunelveli', 'pavoor', 'kadayanallur', 'alangulam']
+    .some(k => joined.includes(k));
+
+  let list = [];
+  if (isTenkasiRegion) {
+    list = [...DEFAULT_FOOTER_LOCATIONS];
+    if (place.shortName && !list.some(item => matchesLocationFilter({ location: item.key, city: item.key, title: item.label }, place.shortName))) {
+      list.unshift({ label: `📍 ${place.shortName}`, key: place.shortName });
+      list = list.slice(0, 6);
+    }
+  } else {
+    // Check regional hub presets
+    for (const [hubKey, hubList] of Object.entries(REGIONAL_FOOTER_HUBS)) {
+      if (joined.includes(hubKey) || (hubKey === 'kanyakumari' && joined.includes('nagercoil')) || (hubKey === 'trichy' && joined.includes('tiruchirappalli'))) {
+        list = [...hubList];
+        break;
+      }
+    }
+    // Build dynamic list from geocoder hierarchy if not in preset hubs
+    const seen = new Set(list.map(i => i.key.toLowerCase()));
+    const dynamicFront = [];
+    for (const name of candidates) {
+      const lower = name.toLowerCase();
+      if (lower === 'india' || lower === 'tamil nadu' || seen.has(lower)) continue;
+      seen.add(lower);
+      dynamicFront.push({ label: name, key: name });
+    }
+    list = [...dynamicFront, ...list];
+    if (list.length === 0) {
+      list = [...DEFAULT_FOOTER_LOCATIONS];
+    } else {
+      for (const fallback of DEFAULT_FOOTER_LOCATIONS) {
+        if (list.length >= 6) break;
+        if (!seen.has(fallback.key.toLowerCase())) {
+          seen.add(fallback.key.toLowerCase());
+          list.push(fallback);
+        }
+      }
+      list = list.slice(0, 6);
+    }
+  }
+
+  localStorage.setItem('mithra_footer_locations', JSON.stringify(list));
+  renderFooterLocations(list);
+}
+
+function renderFooterLocations(customList) {
+  const ul = document.getElementById('footerLocationsList');
+  if (!ul) return;
+  const items = Array.isArray(customList) && customList.length ? customList : getFooterLocationsList();
+  ul.innerHTML = items.map(item => {
+    const safeKey = String(item.key || '').replace(/'/g, "\\'");
+    return `<li><a onclick="filterByLocation('${safeKey}')">${item.label}</a></li>`;
+  }).join('');
+}
+
+async function autoSyncGrantedGps() {
+  if (!navigator.geolocation || !navigator.permissions || !navigator.permissions.query) return;
+  try {
+    const perm = await navigator.permissions.query({ name: 'geolocation' });
+    if (perm && perm.state === 'granted') {
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          state.gpsCoords = { lat, lng };
+          localStorage.setItem('mithra_gps_coords', JSON.stringify(state.gpsCoords));
+          const place = await reverseGeocodeCoords(lat, lng);
+          updateFooterLocationsFromPlace(place);
+          if (!localStorage.getItem('mithra_selected_location_label')) {
+            state.selectedLocation = place.shortName;
+            const headerLoc = document.getElementById('headerLocation');
+            if (headerLoc) headerLoc.textContent = place.shortName;
+          }
+        },
+        () => {},
+        { maximumAge: 300000, timeout: 8000 }
+      );
+    }
+  } catch (_) {}
+}
+
+function selectHeaderLocation(displayLabel, filterKey, placeInfo) {
+  state.selectedLocation = displayLabel;
+  state.locationFilter = filterKey || 'all';
+  localStorage.setItem('mithra_selected_location_label', state.selectedLocation);
+  localStorage.setItem('mithra_selected_location_filter', state.locationFilter);
+
+  const headerLoc = document.getElementById('headerLocation');
+  if (headerLoc) headerLoc.textContent = displayLabel;
+
+  if (placeInfo) {
+    updateFooterLocationsFromPlace(placeInfo);
+  } else if (filterKey === 'all') {
+    localStorage.setItem('mithra_footer_locations', JSON.stringify(DEFAULT_FOOTER_LOCATIONS));
+    renderFooterLocations(DEFAULT_FOOTER_LOCATIONS);
+  } else if (filterKey) {
+    updateFooterLocationsFromPlace({ shortName: filterKey, city: filterKey });
+  }
+
+  // If filter yields 0 listings (e.g., user is browsing from another city), keep label but show all listings
+  if (state.locationFilter !== 'all' && state.properties.length > 0) {
+    const hasMatch = state.properties.some(p => (p.status || 'active').toLowerCase() === 'active' && matchesLocationFilter(p, state.locationFilter));
+    if (!hasMatch) {
+      state.locationFilter = 'all';
+      localStorage.setItem('mithra_selected_location_filter', 'all');
+    }
+  }
+
+  renderProperties();
+  closeModal('locationPickerModal');
+}
+
+function applyCustomLocationSearch(event) {
+  if (event) event.preventDefault();
+  const input = document.getElementById('locationCustomInput');
+  const val = (input ? input.value : '').trim();
+  if (!val) {
+    selectHeaderLocation(state.lang === 'ta' ? 'தென்காசி' : 'Tenkasi', 'all');
+    return;
+  }
+  selectHeaderLocation(val, val);
+}
+
+async function reverseGeocodeCoords(lat, lng) {
+  try {
+    const res = await fetch(`https://api-bdc.io/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lng)}&localityLanguage=en`);
+    const data = await res.json();
+    const city = data.city || data.locality || data.principalSubdivision || '';
+    const locality = data.locality || '';
+    const adminList = (data.localityInfo && Array.isArray(data.localityInfo.administrative))
+      ? data.localityInfo.administrative.map(a => a.name).filter(Boolean).reverse()
+      : [];
+    const area = locality && city && locality !== city ? `${locality}, ${city}` : city;
+    if (city) {
+      return {
+        shortName: locality || city,
+        fullName: area || city,
+        locality: locality,
+        city: city,
+        district: adminList.find(n => n.toLowerCase().includes('district')) || adminList[1] || '',
+        nearby: adminList
+      };
+    }
+  } catch (_) {}
+
+  try {
+    const res2 = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&accept-language=en`);
+    const d2 = await res2.json();
+    const addr = d2.address || {};
+    const town = addr.town || addr.village || addr.city || addr.suburb || addr.state_district || '';
+    if (town) {
+      return {
+        shortName: town,
+        fullName: d2.display_name || town,
+        locality: addr.suburb || addr.village || addr.town || '',
+        city: addr.city || addr.town || '',
+        district: addr.state_district || addr.county || '',
+        nearby: [addr.suburb, addr.town, addr.village, addr.city, addr.county, addr.state_district].filter(Boolean)
+      };
+    }
+  } catch (_) {}
+
+  return { shortName: `${lat.toFixed(3)}, ${lng.toFixed(3)}`, fullName: `${lat.toFixed(4)}, ${lng.toFixed(4)}`, nearby: [] };
+}
+
+function detectGpsLocation() {
+  const btn = document.getElementById('gpsDetectBtn');
+  const statusBox = document.getElementById('gpsStatusBox');
+  if (!navigator.geolocation) {
+    alert('உங்கள் உலாவியில் GPS வசதி இல்லை (Geolocation is not supported).');
+    return;
+  }
+
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<span>⏳</span><span>GPS இடம் கண்டறியப்படுகிறது...</span>';
+  }
+  if (statusBox) {
+    statusBox.style.display = 'block';
+    statusBox.style.background = '#EFF6FF';
+    statusBox.style.color = '#1E40AF';
+    statusBox.textContent = '📡 GPS சிக்னல் பெறப்படுகிறது... அனுமதி (Allow) வழங்கவும்.';
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    async (pos) => {
+      const lat = pos.coords.latitude;
+      const lng = pos.coords.longitude;
+      state.gpsCoords = { lat, lng };
+      localStorage.setItem('mithra_gps_coords', JSON.stringify(state.gpsCoords));
+
+      const place = await reverseGeocodeCoords(lat, lng);
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = '<span>📡</span><span>தற்போதைய GPS இடத்தைக் கண்டறி (Use Current GPS)</span>';
+      }
+      if (statusBox) {
+        statusBox.style.display = 'block';
+        statusBox.style.background = '#ECFDF5';
+        statusBox.style.color = '#065F46';
+        statusBox.innerHTML = `✅ கண்டறியப்பட்டது: <b>${place.shortName}</b> (<a href="https://maps.google.com/?q=${lat},${lng}" target="_blank" style="color:#1D4ED8; text-decoration:underline;">Google Map</a>)`;
+      }
+      selectHeaderLocation(place.shortName, place.shortName, place);
+    },
+    (err) => {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = '<span>📡</span><span>தற்போதைய GPS இடத்தைக் கண்டறி (Use Current GPS)</span>';
+      }
+      if (statusBox) {
+        statusBox.style.display = 'block';
+        statusBox.style.background = '#FEF2F2';
+        statusBox.style.color = '#991B1B';
+        statusBox.textContent = err.code === 1
+          ? '⚠️ Location அனுமதி மறுக்கப்பட்டது. Browser Settings-ல் Allow செய்யவும்.'
+          : '⚠️ GPS இடம் கிடைக்கவில்லை. கீழே உள்ள பகுதியைத் தேர்ந்தெடுக்கவும்.';
+      }
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+  );
+}
+
+function fillPostAdGpsLocation() {
+  const input = document.getElementById('postAdLocationInput');
+  const btn = document.getElementById('postAdGpsBtn');
+  if (!navigator.geolocation || !input) {
+    alert('Geolocation is not supported in this browser.');
+    return;
+  }
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '⏳...';
+  }
+  navigator.geolocation.getCurrentPosition(
+    async (pos) => {
+      const lat = pos.coords.latitude;
+      const lng = pos.coords.longitude;
+      const place = await reverseGeocodeCoords(lat, lng);
+      input.value = `${place.fullName} (GPS: ${lat.toFixed(5)}, ${lng.toFixed(5)})`;
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '✓ GPS';
+      }
+    },
+    () => {
+      alert('GPS இடம் பெற முடியவில்லை. Location அனுமதியை Allow செய்யவும்.');
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '📍 GPS';
+      }
+    },
+    { enableHighAccuracy: true, timeout: 10000 }
+  );
+}
+
+// --- 2. OLX 12 Categories Strip, Mega Menu & Subcategory Filter Chips ---
 function renderCategories() {
   const container = document.getElementById('categoryGrid');
   if (!container) return;
@@ -189,43 +678,176 @@ function renderCategories() {
     return `
       <div class="cat-box ${isActive ? 'active' : ''}" onclick="selectCategory('${cat.id}')">
         <div class="cat-box-img-wrap">
-          <img src="${cat.img}" alt="${label}" onerror="this.src='assets/images/cat_land.png'">
+          <img src="${cat.img}" alt="${label}" onerror="this.src='assets/images/olx_car.jpg'">
         </div>
-        <div class="cat-box-label">${label}</div>
+        <div class="cat-box-label">${cat.icon} ${label}</div>
       </div>
     `;
   }).join('');
 }
 
-function selectCategory(catId) {
-  if (state.activeCategory === catId) {
+function renderMegaMenu() {
+  const grid = document.getElementById('olxMegaMenuGrid');
+  if (!grid) return;
+
+  grid.innerHTML = CATEGORIES.map(cat => {
+    const title = state.lang === 'ta' ? `${cat.nameTa} (${cat.nameEn})` : cat.nameEn;
+    const subs = (cat.subcategories || []).map(s => `
+      <li><a onclick="selectCategory('${cat.id}', '${s.replace(/'/g, "\\'")}'); closeMegaMenu();">${s}</a></li>
+    `).join('');
+    return `
+      <div>
+        <div class="mega-col-title" onclick="selectCategory('${cat.id}'); closeMegaMenu();">
+          <span>${cat.icon}</span>
+          <span>${title}</span>
+        </div>
+        <ul class="mega-sub-list">${subs}</ul>
+      </div>
+    `;
+  }).join('');
+}
+
+function toggleMegaMenu(e) {
+  if (e) e.stopPropagation();
+  const mega = document.getElementById('olxMegaMenu');
+  if (!mega) return;
+  mega.classList.toggle('open');
+}
+
+function closeMegaMenu() {
+  const mega = document.getElementById('olxMegaMenu');
+  if (mega) mega.classList.remove('open');
+}
+
+function renderSubcategoryChips() {
+  const row = document.getElementById('subcategoryChipsRow');
+  if (!row) return;
+  if (state.activeCategory === 'all') {
+    row.style.display = 'none';
+    row.innerHTML = '';
+    return;
+  }
+
+  const realEstateCat = ['house', 'land', 'farmland', 'shop', 'apartment', 'rental'].includes(state.activeCategory);
+  const catObj = CATEGORIES.find(c => c.id === (realEstateCat ? 'properties' : state.activeCategory));
+  if (!catObj) {
+    row.style.display = 'none';
+    return;
+  }
+
+  let chips = `<button class="subcat-chip ${state.activeSubCategory === 'all' ? 'active' : ''}" onclick="selectCategory('${catObj.id}', 'all')">All ${catObj.nameEn}</button>`;
+  (catObj.subcategories || []).forEach(sub => {
+    const isAct = state.activeSubCategory.toLowerCase() === sub.toLowerCase();
+    chips += `<button class="subcat-chip ${isAct ? 'active' : ''}" onclick="selectCategory('${catObj.id}', '${sub.replace(/'/g, "\\'")}')">${sub}</button>`;
+  });
+
+  if (catObj.id === 'properties') {
+    chips += `<button class="subcat-chip" style="background:#ECFDF5; border-color:#10B981; color:#065F46;" onclick="openCalculatorModal()">📐 Land Calculator</button>`;
+    chips += `<button class="subcat-chip" style="background:#FEF3C7; border-color:#F59E0B; color:#92400E;" onclick="openLegalAdviceModal()">⚖️ Legal Advice</button>`;
+  }
+
+  row.innerHTML = chips;
+  row.style.display = 'flex';
+}
+
+function matchesCategory(p, catId, subCat = 'all') {
+  const type = (p.propertyType || '').toLowerCase();
+  if (!catId || catId === 'all') return true;
+
+  let catMatched = false;
+  if (catId === 'properties' || catId === 'property') {
+    catMatched = ['house', 'villa', 'land', 'plot', 'farm', 'thottam', 'shop', 'office', 'apartment', 'flat', 'rental', 'lease', 'propert'].some(k => type.includes(k)) || type === 'commercial';
+  } else if (catId === 'cars') {
+    catMatched = type === 'cars' || type === 'car';
+  } else if (catId === 'bikes') {
+    catMatched = type.includes('bike') || type.includes('scooter') || type.includes('motorcycle') || type.includes('cycle');
+  } else if (catId === 'mobiles') {
+    catMatched = type.includes('mobile') || type.includes('phone') || type.includes('tablet');
+  } else if (catId === 'electronics') {
+    catMatched = type.includes('electronic') || type.includes('appliance') || type.includes('laptop') || type.includes('tv');
+  } else if (catId === 'commercial') {
+    catMatched = type.includes('commercial vehicle') || type.includes('truck') || type.includes('pickup') || type.includes('tractor');
+  } else if (catId === 'furniture') {
+    catMatched = type.includes('furniture') || type.includes('sofa');
+  } else if (catId === 'fashion') {
+    catMatched = type.includes('fashion');
+  } else if (catId === 'hobbies') {
+    catMatched = type.includes('book') || type.includes('sport') || type.includes('hobbi');
+  } else if (catId === 'pets') {
+    catMatched = type.includes('pet');
+  } else if (catId === 'services') {
+    catMatched = type.includes('service');
+  } else if (catId === 'jobs') {
+    catMatched = type.includes('job');
+  } else {
+    catMatched = type.includes(catId);
+  }
+
+  if (!catMatched) return false;
+  if (!subCat || subCat === 'all') return true;
+
+  const s = subCat.toLowerCase();
+  const hay = `${p.propertyType || ''} ${p.rentalSubType || ''} ${p.title || ''} ${p.landmark || ''} ${(p.landFeatures || []).join(' ')}`.toLowerCase();
+  return hay.includes(s);
+}
+
+function selectCategory(catId, subCat = 'all') {
+  state.onlyFavorites = false;
+  if (state.activeCategory === catId && subCat === 'all' && state.activeSubCategory === 'all') {
     state.activeCategory = 'all';
+    state.activeSubCategory = 'all';
   } else {
     state.activeCategory = catId;
+    state.activeSubCategory = subCat || 'all';
   }
+  const favBtn = document.getElementById('headerFavBtn');
+  if (favBtn) favBtn.classList.toggle('active', Boolean(state.onlyFavorites));
   renderCategories();
+  renderSubcategoryChips();
   renderProperties();
   
-  // Highlight in ribbon
+  // Highlight active category in ribbon
   document.querySelectorAll('.ribbon-link').forEach(link => {
-    link.classList.remove('active');
+    const linkCat = link.getAttribute('data-cat');
+    link.classList.toggle('active', linkCat && linkCat === state.activeCategory);
   });
 }
 
+function applyFeedFilters() {
+  const pf = document.getElementById('priceFilterSelect');
+  const sf = document.getElementById('sortFilterSelect');
+  if (pf) state.priceFilter = pf.value;
+  if (sf) state.sortBy = sf.value;
+  renderProperties();
+}
+
 function showAllCategories() {
+  state.onlyFavorites = false;
   state.activeCategory = 'all';
+  state.activeSubCategory = 'all';
+  state.priceFilter = 'all';
+  state.sortBy = 'newest';
   state.searchQuery = '';
+  state.locationFilter = 'all';
+  localStorage.setItem('mithra_selected_location_filter', 'all');
   const sInput = document.getElementById('searchInput');
   if (sInput) sInput.value = '';
+  const pf = document.getElementById('priceFilterSelect');
+  if (pf) pf.value = 'all';
+  const sf = document.getElementById('sortFilterSelect');
+  if (sf) sf.value = 'newest';
+  const locEl = document.getElementById('headerLocation');
+  if (locEl) locEl.textContent = state.lang === 'ta' ? 'தென்காசி' : 'Tenkasi';
+  document.querySelectorAll('.ribbon-link').forEach(link => link.classList.remove('active'));
+  const favBtn = document.getElementById('headerFavBtn');
+  if (favBtn) favBtn.classList.toggle('active', Boolean(state.onlyFavorites));
   renderCategories();
+  renderSubcategoryChips();
   renderProperties();
 }
 
 function filterByLocation(loc) {
-  state.searchQuery = loc;
-  const sInput = document.getElementById('searchInput');
-  if (sInput) sInput.value = loc;
-  renderProperties();
+  selectHeaderLocation(loc, loc);
   window.scrollTo({ top: 350, behavior: 'smooth' });
 }
 
@@ -247,7 +869,77 @@ async function fetchProperties() {
 }
 
 function loadFallbackProperties() {
+  const now = Date.now();
+  const iso = (daysAgo = 0) => new Date(now - daysAgo * 86400000).toISOString();
   state.properties = [
+    {
+      id: 'olx_fb_1',
+      title: 'Maruti Suzuki Swift VXi 2021 • Single Owner',
+      propertyType: 'Cars',
+      rentalSubType: 'Maruti Suzuki',
+      price: 545000,
+      location: 'Tenkasi New Bus Stand, Tenkasi',
+      landmark: '2021 • 28,400 km • Petrol',
+      furnishingStatus: 'Like New',
+      landFeatures: ['Single Owner', 'ABS & Airbags', 'Comprehensive Insurance'],
+      imageUrls: ['/assets/images/olx_car.jpg'],
+      isVerified: true,
+      isFeatured: true,
+      postedDate: iso(0),
+      status: 'active',
+      agent: { name: 'Karthik Motors', phone: '+91 98941 74944' }
+    },
+    {
+      id: 'olx_fb_2',
+      title: 'Apple iPhone 15 Pro 256GB (Blue Titanium)',
+      propertyType: 'Mobiles',
+      rentalSubType: 'Apple iPhone',
+      price: 78500,
+      location: 'Main Bazaar, Tenkasi',
+      landmark: '256 GB • Battery 96% • Bill & Box',
+      furnishingStatus: 'Like New',
+      landFeatures: ['Under Warranty', 'Original Box & Cable', 'No Scratches'],
+      imageUrls: ['/assets/images/olx_mobile.jpg'],
+      isVerified: true,
+      isFeatured: true,
+      postedDate: iso(0),
+      status: 'active',
+      agent: { name: 'Arjun Mobile Zone', phone: '+91 98421 55678' }
+    },
+    {
+      id: 'olx_fb_3',
+      title: 'Royal Enfield Classic 350 Dual Channel 2022',
+      propertyType: 'Bikes',
+      rentalSubType: 'Royal Enfield',
+      price: 168000,
+      location: 'Courtallam Road, Tenkasi',
+      landmark: '2022 • 14,200 km • Signals Edition',
+      furnishingStatus: 'Good',
+      landFeatures: ['Dual Channel ABS', 'Showroom Service', 'TN 76 Reg'],
+      imageUrls: ['/assets/images/olx_bike.jpg'],
+      isVerified: true,
+      isFeatured: true,
+      postedDate: iso(1),
+      status: 'active',
+      agent: { name: 'Suresh Rider', phone: '+91 94431 22334' }
+    },
+    {
+      id: 'olx_fb_4',
+      title: 'Dell XPS 13 Core i7 16GB RAM + Sony 55" 4K Smart TV',
+      propertyType: 'Electronics',
+      rentalSubType: 'Computers & Laptops',
+      price: 46500,
+      location: 'Surandai, Tenkasi',
+      landmark: 'Intel i7 • 16GB / 512GB SSD',
+      furnishingStatus: 'Used - Excellent',
+      landFeatures: ['16GB RAM', '512GB NVMe SSD', 'Original Charger'],
+      imageUrls: ['/assets/images/olx_electronics.jpg'],
+      isVerified: true,
+      isFeatured: false,
+      postedDate: iso(1),
+      status: 'active',
+      agent: { name: 'TechCare Systems', phone: '+91 97890 11223' }
+    },
     {
       id: 'prop_1',
       title: '3 BHK Modern Independent Luxury Villa',
@@ -258,9 +950,11 @@ function loadFallbackProperties() {
       landUnitValue: 5,
       landUnit: 'Cent',
       facing: 'North-East',
+      imageUrls: ['assets/images/rec_house.png'],
       isVerified: true,
       isFeatured: true,
-      postedDate: new Date().toISOString(),
+      postedDate: iso(2),
+      status: 'active',
       agent: { name: 'Rajesh Kumar', phone: '+91 98401 23456' }
     },
     {
@@ -273,90 +967,68 @@ function loadFallbackProperties() {
       landUnitValue: 10,
       landUnit: 'Cent',
       facing: 'East',
+      imageUrls: ['assets/images/rec_land.png'],
       isVerified: true,
-      isFeatured: true,
-      postedDate: new Date().toISOString(),
+      isFeatured: false,
+      postedDate: iso(2),
+      status: 'active',
       agent: { name: 'Murugan', phone: '+91 98941 74944' }
     },
     {
-      id: 'prop_3',
-      title: '2.5 Acres Coconut Farmland with Free EB Service',
-      propertyType: 'Farmland',
-      price: 6500000,
-      location: 'Shenkottai, Tenkasi',
-      areaSqFt: 108900,
-      landUnitValue: 2.5,
-      landUnit: 'Acre',
-      facing: 'North',
-      isVerified: true,
-      isFeatured: true,
-      postedDate: new Date().toISOString(),
-      agent: { name: 'Senthil Nathan', phone: '+91 94431 12345' }
-    },
-    {
-      id: 'prop_4',
-      title: 'Commercial Corner Road Shop with 3-Phase Power',
-      propertyType: 'Shop',
-      price: 4500000,
-      location: 'Old Bus Stand, Tenkasi',
-      areaSqFt: 850,
-      landUnitValue: 850,
-      landUnit: 'Sq.Ft',
-      facing: 'East',
-      isVerified: true,
-      isFeatured: true,
-      postedDate: new Date().toISOString(),
-      agent: { name: 'Direct Owner', phone: '+91 98941 74944' }
-    },
-    {
-      id: 'prop_5',
-      title: '2 BHK Gated Community Luxury Apartment',
-      propertyType: 'Apartment',
-      price: 4200000,
+      id: 'olx_fb_5',
+      title: 'Solid Teak Wood 6-Seater L-Shape Sofa Set',
+      propertyType: 'Furniture',
+      rentalSubType: 'Sofa & Dining',
+      price: 28000,
       location: 'Sankarankovil Road, Tenkasi',
-      areaSqFt: 1100,
-      landUnitValue: 1100,
-      landUnit: 'Sq.Ft',
-      facing: 'South',
+      landmark: 'Pure Teak Wood • 1 Year Old',
+      furnishingStatus: 'Like New',
+      landFeatures: ['6 Seater', 'Center Table Included'],
+      imageUrls: ['/assets/images/olx_furniture.jpg'],
       isVerified: true,
       isFeatured: false,
-      postedDate: new Date().toISOString(),
-      agent: { name: 'Realty Hub', phone: '+91 98941 74944' }
+      postedDate: iso(3),
+      status: 'active',
+      agent: { name: 'Lakshmi Furnitures', phone: '+91 98941 74944' }
     },
     {
-      id: 'prop_6',
-      title: 'Commercial Space for Rent / Office Lease',
-      propertyType: 'Rental',
-      price: 25000,
-      location: 'Main Bazaar, Tenkasi',
-      areaSqFt: 1200,
-      landUnitValue: 1200,
-      landUnit: 'Sq.Ft',
-      facing: 'North',
+      id: 'olx_fb_6',
+      title: 'Office Accountant & Billing Executive (Full Time)',
+      propertyType: 'Jobs',
+      rentalSubType: 'Data Entry & Back Office',
+      price: 22000,
+      location: 'Tenkasi Town, Tenkasi',
+      landmark: 'Full Time • Tally & Excel Required',
+      approvalType: 'Immediate Joining',
+      landFeatures: ['Day Shift', 'PF + ESI Bonus'],
+      imageUrls: ['/assets/images/olx_jobs.jpg'],
       isVerified: true,
       isFeatured: false,
-      postedDate: new Date().toISOString(),
-      agent: { name: 'Direct Owner', phone: '+91 98941 74944' }
+      postedDate: iso(1),
+      status: 'active',
+      agent: { name: 'Mithra Traders HR', phone: '+91 98941 74944' }
     }
   ];
 }
 
-function formatPrice(amount, isRental = false) {
-  if (!amount || isNaN(amount)) return '₹ --';
-  const num = Number(amount);
-  const isTa = state.lang === 'ta';
+function isMonthlyListing(p) {
+  const type = (p && p.propertyType ? p.propertyType : '').toLowerCase();
+  return type.includes('rental') || type.includes('lease') || type.includes('job') || type.includes('வாடகை');
+}
 
-  if (num >= 10000000) {
-    const cr = (num / 10000000).toFixed(2).replace(/\.00$/, '');
-    return `₹ ${cr} ${isTa ? 'கோடி' : 'Cr'}${isRental ? '/mo' : ''}`;
-  } else if (num >= 100000) {
-    const lk = (num / 100000).toFixed(2).replace(/\.00$/, '');
-    return `₹ ${lk} ${isTa ? 'லட்சம்' : 'Lakh'}${isRental ? '/mo' : ''}`;
-  } else if (num >= 1000) {
-    const k = (num / 1000).toFixed(0);
-    return `₹ ${k} K${isRental ? '/mo' : ''}`;
+function isRealEstateListing(p) {
+  const type = (p && p.propertyType ? p.propertyType : '').toLowerCase();
+  if (type.includes('commercial vehicle')) return false;
+  return ['house', 'villa', 'land', 'plot', 'farm', 'thottam', 'shop', 'office', 'apartment', 'flat', 'rental', 'lease'].some(k => type.includes(k)) || type === 'commercial';
+}
+
+function formatPrice(amount, isMonthly = false) {
+  if (!amount || isNaN(amount) || Number(amount) <= 0) {
+    return state.lang === 'ta' ? 'விலை பேசலாம்' : 'Price on Call';
   }
-  return `₹ ${num.toLocaleString('en-IN')}${isRental ? '/mo' : ''}`;
+  const num = Math.round(Number(amount));
+  const suffix = isMonthly ? (state.lang === 'ta' ? '/மாதம்' : '/mo') : '';
+  return `₹ ${num.toLocaleString('en-IN')}${suffix}`;
 }
 
 function getAreaDisplay(p) {
@@ -367,46 +1039,105 @@ function getAreaDisplay(p) {
   return `${p.areaSqFt || 0} sq.ft`;
 }
 
-function getPropertyImage(p) {
-  if (p.imageUrls && p.imageUrls.length > 0) return p.imageUrls[0];
+const OLX_CATEGORY_IMAGE_MAP = [
+  { keys: ['commercial vehicle', 'truck', 'pickup', 'auto', 'tractor', 'spare'], img: '/assets/images/olx_commercial.jpg' },
+  { keys: ['bike', 'scooter', 'motorcycle', 'cycle'], img: '/assets/images/olx_bike.jpg' },
+  { keys: ['car'], img: '/assets/images/olx_car.jpg' },
+  { keys: ['mobile', 'phone', 'tablet'], img: '/assets/images/olx_mobile.jpg' },
+  { keys: ['electronic', 'appliance', 'laptop', 'tv', 'fridge', 'camera'], img: '/assets/images/olx_electronics.jpg' },
+  { keys: ['job', 'hiring'], img: '/assets/images/olx_jobs.jpg' },
+  { keys: ['furniture', 'sofa', 'bed', 'wardrobe'], img: '/assets/images/olx_furniture.jpg' },
+  { keys: ['fashion', 'watch', 'shoe'], img: '/assets/images/olx_fashion.jpg' },
+  { keys: ['book', 'sport', 'hobbi', 'gym', 'guitar', 'music'], img: '/assets/images/olx_hobbies.jpg' },
+  { keys: ['pet', 'dog', 'bird', 'fish'], img: '/assets/images/olx_pets.jpg' },
+  { keys: ['service', 'repair', 'painter', 'mover'], img: '/assets/images/olx_services.jpg' },
+  { keys: ['house', 'villa'], img: 'assets/images/rec_house.png' },
+  { keys: ['land', 'plot'], img: 'assets/images/rec_land.png' },
+  { keys: ['farm', 'garden', 'தோட்டம்', 'thottam'], img: 'assets/images/rec_farm.png' },
+  { keys: ['apartment', 'flat'], img: 'assets/images/rec_apartment.png' },
+  { keys: ['rental', 'lease', 'வாடகை'], img: 'assets/images/rec_rental.png' },
+  { keys: ['shop', 'office', 'commercial'], img: 'assets/images/cat_shop.png' }
+];
+
+function normalizeImageUrl(u) {
+  if (!u || typeof u !== 'string') return '';
+  if (u.startsWith('../')) return u.slice(3);
+  return u;
+}
+
+function getPropertyImages(p) {
+  const list = Array.isArray(p.imageUrls) ? p.imageUrls.map(normalizeImageUrl).filter(Boolean) : [];
+  if (list.length > 0) return list;
+  if (p.imageUrl) return [normalizeImageUrl(p.imageUrl)];
   const type = (p.propertyType || '').toLowerCase();
-  if (type.includes('house') || type.includes('villa')) return 'assets/images/rec_house.png';
-  if (type.includes('land') || type.includes('plot')) return 'assets/images/rec_land.png';
-  if (type.includes('farm') || type.includes('garden') || type.includes('தோட்டம்')) return 'assets/images/rec_farm.png';
-  if (type.includes('apartment') || type.includes('flat')) return 'assets/images/rec_apartment.png';
-  if (type.includes('rental') || type.includes('lease') || type.includes('வாடகை')) return 'assets/images/rec_rental.png';
-  if (type.includes('shop') || type.includes('commercial') || type.includes('office')) return 'assets/images/cat_shop.png';
-  return 'assets/images/rec_house.png';
+  const match = OLX_CATEGORY_IMAGE_MAP.find(entry => entry.keys.some(k => type.includes(k)));
+  return [match ? match.img : 'assets/images/rec_house.png'];
+}
+
+function getPropertyImage(p) {
+  return getPropertyImages(p)[0];
+}
+
+function getCardHighlightSpec(p) {
+  if (p.landmark && String(p.landmark).trim()) {
+    return escapeHtml(String(p.landmark).trim());
+  }
+  if (isRealEstateListing(p)) {
+    const area = getAreaDisplay(p);
+    const facing = p.facing ? ` • ${escapeHtml(p.facing)} Facing` : '';
+    return `${escapeHtml(area)}${facing}`.trim() || escapeHtml(p.propertyType || 'Property');
+  }
+  return escapeHtml([p.rentalSubType, p.furnishingStatus].filter(Boolean).join(' • ') || p.propertyType || 'For Sale');
+}
+
+function formatCardDate(dateStr) {
+  if (!dateStr) return state.lang === 'ta' ? 'இன்று' : 'TODAY';
+  const d = new Date(dateStr);
+  if (isNaN(d.getTime())) return state.lang === 'ta' ? 'சமீபத்தில்' : 'RECENT';
+  const now = new Date();
+  const diffDays = Math.floor((now.setHours(0,0,0,0) - new Date(d).setHours(0,0,0,0)) / 86400000);
+  if (diffDays <= 0) return state.lang === 'ta' ? 'இன்று' : 'TODAY';
+  if (diffDays === 1) return state.lang === 'ta' ? 'நேற்று' : 'YESTERDAY';
+  const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  return `${months[d.getMonth()]} ${String(d.getDate()).padStart(2, '0')}`;
 }
 
 function buildCardHtml(p, isFeaturedCard = false) {
   const isFav = state.favorites.includes(p.id);
-  const priceFormatted = formatPrice(p.price, p.propertyType === 'Rental');
-  const areaFormatted = getAreaDisplay(p);
+  const priceFormatted = formatPrice(p.price, isMonthlyListing(p));
+  const specLine = getCardHighlightSpec(p);
   const locationShort = (p.location || 'TENKASI').split(',')[0].toUpperCase();
   const isPremium = p.isPremium === true || p.isPremium === 1 || p.isPremium === '1' || p.isPremium === 'true';
+  const hasFeatured = Boolean(p.isFeatured || isFeaturedCard);
+  const dateLabel = formatCardDate(p.postedDate || p.createdAt);
 
   return `
-    <div class="olx-property-card ${isPremium ? 'premium-card' : ''}" onclick="openPropertyDetail('${p.id}')">
+    <div class="olx-property-card ${hasFeatured ? 'is-featured-card' : ''} ${isPremium ? 'premium-card' : ''}" onclick="openPropertyDetail('${p.id}')">
       <div class="card-top-thumbnail">
-        <img src="${getPropertyImage(p)}" alt="${p.title}" loading="lazy">
-        ${(p.isFeatured || isFeaturedCard) ? `<div class="badge-hot-tag">★ ${t('sec_hot')}</div>` : ''}
-        ${isPremium
-          ? `<div class="badge-premium-tag">💎 ${state.lang === 'ta' ? 'பிரீமியம்' : 'PREMIUM'}</div>`
-          : `<div class="badge-free-tag">🟢 ${state.lang === 'ta' ? 'இலவச தொடர்பு' : 'FREE'}</div>`
-        }
-        <button class="card-favorite-icon ${isFav ? 'active' : ''}" onclick="toggleFavorite(event, '${p.id}')" title="Save Favorite">♥</button>
-        ${p.isVerified ? `<div class="badge-verified-tag">✓ ${t('verified_badge')}</div>` : ''}
+        <img src="${getPropertyImage(p)}" alt="${escapeHtml(p.title)}" loading="lazy">
+        ${hasFeatured ? `<div class="badge-hot-tag">FEATURED</div>` : ''}
+        <button class="card-favorite-icon ${isFav ? 'active' : ''}" onclick="toggleFavorite(event, '${p.id}')" title="Save Favorite" aria-label="Favorite">
+          ${isFav
+            ? `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`
+            : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`
+          }
+        </button>
       </div>
       <div class="card-content-wrap">
         <div>
-          <div class="card-price-text ${isPremium ? 'premium-price' : ''}">${priceFormatted}</div>
-          <div class="card-specs-line">${areaFormatted} ${p.facing ? '• ' + p.facing + ' Facing' : ''}</div>
-          <div class="card-title-text" title="${p.title}">${p.title}</div>
+          <div class="card-price-row">
+            <div class="card-price-text ${isPremium ? 'premium-price' : ''}">${priceFormatted}</div>
+            ${isPremium
+              ? `<span class="card-inline-tag tag-premium">⭐ PREMIUM</span>`
+              : (p.isVerified ? `<span class="card-inline-tag tag-free">✓ ${state.lang === 'ta' ? 'சரிபார்க்கப்பட்டது' : 'VERIFIED'}</span>` : '')
+            }
+          </div>
+          <div class="card-specs-line">${specLine}</div>
+          <div class="card-title-text" title="${escapeHtml(p.title)}">${escapeHtml(p.title)}</div>
         </div>
         <div class="card-footer-info">
-          <span>📍 ${locationShort}</span>
-          <span>${isPremium ? '⭐ PREMIUM' : '100% VERIFIED'}</span>
+          <span class="card-footer-loc">${escapeHtml(locationShort)}</span>
+          <span class="card-footer-date">${dateLabel}</span>
         </div>
       </div>
     </div>
@@ -416,26 +1147,52 @@ function buildCardHtml(p, isFeaturedCard = false) {
 function renderProperties() {
   const searchQ = state.searchQuery.toLowerCase().trim();
   const cat = state.activeCategory;
+  const subCat = state.activeSubCategory || 'all';
+
+  let minPrice = 0;
+  let maxPrice = Infinity;
+  if (state.priceFilter && state.priceFilter.includes('-')) {
+    const [lo, hi] = state.priceFilter.split('-').map(Number);
+    if (!isNaN(lo)) minPrice = lo;
+    if (!isNaN(hi)) maxPrice = hi;
+  }
 
   let filtered = state.properties.filter(p => {
-    // Only show active / approved properties to the public
     const status = (p.status || 'active').toLowerCase();
     if (status !== 'active') return false;
+    if (state.onlyFavorites && !state.favorites.includes(p.id)) return false;
 
-    // Category match
-    if (cat !== 'all') {
-      const pType = (p.propertyType || '').toLowerCase();
-      if (!pType.includes(cat)) return false;
+    if (!matchesCategory(p, cat, subCat)) return false;
+
+    if (state.locationFilter && state.locationFilter !== 'all') {
+      if (!matchesLocationFilter(p, state.locationFilter)) return false;
     }
-    // Search match
+
+    const priceNum = Number(p.price || 0);
+    if (state.priceFilter && state.priceFilter !== 'all') {
+      if (priceNum < minPrice || priceNum > maxPrice) return false;
+    }
+
     if (searchQ) {
-      const matchTitle = (p.title || '').toLowerCase().includes(searchQ);
-      const matchLoc = (p.location || '').toLowerCase().includes(searchQ);
-      const matchType = (p.propertyType || '').toLowerCase().includes(searchQ);
-      if (!matchTitle && !matchLoc && !matchType) return false;
+      const hay = `${p.title || ''} ${p.location || ''} ${p.propertyType || ''} ${p.landmark || ''} ${p.rentalSubType || ''} ${p.description || ''} ${(p.landFeatures || []).join(' ')}`.toLowerCase();
+      if (!hay.includes(searchQ)) return false;
     }
     return true;
   });
+
+  if (state.sortBy === 'price_asc') {
+    filtered.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+  } else if (state.sortBy === 'price_desc') {
+    filtered.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+  } else {
+    filtered.sort((a, b) => new Date(b.postedDate || b.createdAt || 0) - new Date(a.postedDate || a.createdAt || 0));
+  }
+
+  const clearBtn = document.getElementById('clearFiltersBtn');
+  if (clearBtn) {
+    const hasFilters = cat !== 'all' || state.priceFilter !== 'all' || state.sortBy !== 'newest' || state.onlyFavorites || Boolean(searchQ) || (state.locationFilter && state.locationFilter !== 'all');
+    clearBtn.style.display = hasFilters ? 'inline-flex' : 'none';
+  }
 
   // 1. Featured Section
   const featured = filtered.filter(p => p.isFeatured);
@@ -443,7 +1200,7 @@ function renderProperties() {
   const featuredContainer = document.getElementById('featuredContainer');
 
   if (featuredContainer && featuredSection) {
-    if (featured.length > 0 && cat === 'all' && !searchQ) {
+    if (featured.length > 0 && cat === 'all' && state.priceFilter === 'all' && !searchQ && !state.onlyFavorites) {
       featuredSection.style.display = 'block';
       featuredContainer.innerHTML = featured.map(p => buildCardHtml(p, true)).join('');
     } else {
@@ -460,7 +1217,7 @@ function renderProperties() {
     if (filtered.length === 0) {
       feedContainer.innerHTML = `
         <div style="grid-column: 1 / -1; text-align: center; padding: 40px 16px; background: #FFFFFF; border-radius: 8px; border: 1px solid #D8DFE0;">
-          <div style="font-size: 48px; margin-bottom: 8px;">🏡</div>
+          <div style="font-size: 48px; margin-bottom: 8px;">🔍</div>
           <div style="font-size: 16px; font-weight: 700; color: #1E293B;">${t('sec_no_props')}</div>
           <button class="lang-btn" style="margin-top: 12px;" onclick="showAllCategories()">${t('sec_show_all')}</button>
         </div>
@@ -486,14 +1243,23 @@ function toggleFavorite(event, propId) {
 }
 
 function showFavorites() {
-  const favProps = state.properties.filter(p => state.favorites.includes(p.id));
+  if (state.favorites.length === 0) {
+    alert(state.lang === 'ta' ? 'விருப்பமான விளம்பரம் எதுவும் சேர்க்கப்படவில்லை. கார்டில் உள்ள ♥ ஐகானை தட்டவும்.' : 'No saved favorites yet. Tap the heart icon on any listing.');
+    return;
+  }
+  state.onlyFavorites = !state.onlyFavorites;
   state.activeCategory = 'all';
   state.searchQuery = '';
-  state.properties = favProps.length > 0 ? favProps : state.properties;
+  const favBtn = document.getElementById('headerFavBtn');
+  if (favBtn) favBtn.classList.toggle('active', state.onlyFavorites);
+  renderCategories();
   renderProperties();
 }
 
-// --- 5. Search Bar Handling ---
+// --- 5. Search Bar & Voice Search Handling ---
+const OLX_SEARCH_HINTS_EN = ['Search "Cars"', 'Search "Mobiles"', 'Search "Jobs"', 'Search "Bikes"', 'Search "Properties"'];
+const OLX_SEARCH_HINTS_TA = ['தேடுக "கார்கள்"', 'தேடுக "மொபைல்கள்"', 'தேடுக "வேலைவாய்ப்பு"', 'தேடுக "பைக்"', 'தேடுக "சொத்துக்கள்"'];
+
 function initSearch() {
   const input = document.getElementById('searchInput');
   if (!input) return;
@@ -501,9 +1267,93 @@ function initSearch() {
     state.searchQuery = e.target.value;
     renderProperties();
   });
+  let hintIdx = 0;
+  setInterval(() => {
+    if (document.activeElement === input || input.value) return;
+    hintIdx = (hintIdx + 1) % OLX_SEARCH_HINTS_EN.length;
+    input.placeholder = state.lang === 'ta' ? OLX_SEARCH_HINTS_TA[hintIdx] : OLX_SEARCH_HINTS_EN[hintIdx];
+  }, 3000);
+}
+
+function startVoiceSearch() {
+  const input = document.getElementById('searchInput');
+  const btn = document.getElementById('voiceSearchBtn');
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    if (input) input.focus();
+    return;
+  }
+  try {
+    const recognition = new SpeechRec();
+    recognition.lang = state.lang === 'ta' ? 'ta-IN' : 'en-IN';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    if (btn) btn.style.color = '#E53935';
+    recognition.onresult = (ev) => {
+      const spoken = ev.results?.[0]?.[0]?.transcript || '';
+      if (input) {
+        input.value = spoken;
+        state.searchQuery = spoken;
+        renderProperties();
+      }
+    };
+    recognition.onend = () => { if (btn) btn.style.color = ''; };
+    recognition.onerror = () => {
+      if (btn) btn.style.color = '';
+      if (input) input.focus();
+    };
+    recognition.start();
+  } catch (err) {
+    if (input) input.focus();
+  }
 }
 
 // --- 6. Property Detail Modal ---
+function renderDetailSpecsGrid(prop) {
+  const type = (prop.propertyType || '').toLowerCase();
+  let rows = [];
+  if (isRealEstateListing(prop)) {
+    rows = [
+      { label: 'சொத்து வகை (Type)', val: prop.propertyType || 'House' },
+      { label: 'நில அளவு (Area)', val: getAreaDisplay(prop) || 'Standard' },
+      { label: 'திசை (Facing)', val: prop.facing || 'East' },
+      { label: 'அங்கீகாரம் (Approval)', val: prop.approvalType || 'Patta / Approved' }
+    ];
+  } else if (type.includes('job')) {
+    rows = [
+      { label: 'பிரிவு (Category)', val: prop.rentalSubType || 'Jobs' },
+      { label: 'பணி விவரம் (Role / Shift)', val: prop.landmark || 'Full Time' },
+      { label: 'தகுதி / நிலை (Experience)', val: prop.furnishingStatus || 'Fresher / Experienced' },
+      { label: 'வேலை வகை (Joining)', val: prop.approvalType || 'Immediate Joining' }
+    ];
+  } else if (['car', 'bike', 'scooter', 'motorcycle', 'commercial vehicle', 'truck', 'pickup'].some(k => type.includes(k))) {
+    rows = [
+      { label: 'வாகன வகை (Brand / Model)', val: prop.rentalSubType || prop.propertyType },
+      { label: 'சிறப்பு விவரம் (Specs)', val: prop.landmark || 'Well Maintained' },
+      { label: 'நிலை (Condition)', val: prop.furnishingStatus || 'Used - Good' },
+      { label: 'பதிவு / இடம் (Location)', val: (prop.location || 'Tenkasi').split(',')[0] }
+    ];
+  } else {
+    rows = [
+      { label: 'பிரிவு (Category)', val: prop.propertyType || 'Classified' },
+      { label: 'வகை / பிராண்ட் (Sub-Category)', val: prop.rentalSubType || 'Standard' },
+      { label: 'முக்கிய விவரம் (Highlights)', val: prop.landmark || 'Original Quality' },
+      { label: 'நிலை (Condition)', val: prop.furnishingStatus || 'Like New' }
+    ];
+  }
+
+  return `
+    <div class="detail-specs-grid">
+      ${rows.map(r => `
+        <div class="detail-spec-item">
+          <span class="detail-spec-label">${r.label}</span>
+          <span class="detail-spec-val">${escapeHtml(r.val || '--')}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
 function openPropertyDetail(propId) {
   const prop = state.properties.find(p => p.id == propId);
   if (!prop) return;
@@ -512,40 +1362,66 @@ function openPropertyDetail(propId) {
   const content = document.getElementById('propertyDetailBody');
   if (!modal || !content) return;
 
+  const imgs = getPropertyImages(prop);
+  const sellerName = prop.agent?.name || prop.sellerName || 'mithraads Seller';
   const phone = prop.agent?.phone || '+919894174944';
   const cleanPhone = phone.replace(/[^0-9]/g, '');
-  const waMsg = encodeURIComponent(`வணக்கம், Tenkasi Dreams இணையதளத்தில் உங்கள் விளம்பரத்தை பார்த்தேன்: ${prop.title} (${formatPrice(prop.price)}). கூடுதல் விவரங்கள் அறிய விரும்புகிறேன்.`);
+  const isMonthly = isMonthlyListing(prop);
+  const waMsg = encodeURIComponent(`வணக்கம், mithraads.com இணையதளத்தில் உங்கள் விளம்பரத்தை பார்த்தேன்: ${prop.title} (${formatPrice(prop.price, isMonthly)}). கூடுதல் விவரங்கள் அறிய விரும்புகிறேன்.`);
+
+  const features = Array.isArray(prop.landFeatures) ? prop.landFeatures.filter(Boolean) : [];
 
   content.innerHTML = `
     <div class="detail-gallery">
-      <img src="${getPropertyImage(prop)}" alt="${prop.title}">
+      <img id="detailMainImg" src="${imgs[0]}" alt="${escapeHtml(prop.title)}">
     </div>
-    <div class="detail-price">${formatPrice(prop.price, prop.propertyType === 'Rental')}</div>
-    <div class="detail-title">${prop.title}</div>
-    <div style="font-size: 13px; color: #64748B; margin-bottom: 14px;">📍 ${prop.location || 'Tenkasi'}</div>
+    ${imgs.length > 1 ? `
+      <div style="display:flex; gap:8px; margin:-6px 0 12px; overflow-x:auto; padding-bottom:4px;">
+        ${imgs.map((imgUrl, idx) => `
+          <img src="${imgUrl}" alt="Photo ${idx + 1}" onclick="document.getElementById('detailMainImg').src='${imgUrl}'" style="width:62px; height:52px; object-fit:cover; border-radius:4px; border:1.5px solid #CBD5E1; cursor:pointer;">
+        `).join('')}
+      </div>
+    ` : ''}
 
-    <div class="detail-specs-grid">
-      <div class="detail-spec-item">
-        <span class="detail-spec-label">சொத்து வகை (Type)</span>
-        <span class="detail-spec-val">${prop.propertyType || 'House'}</span>
-      </div>
-      <div class="detail-spec-item">
-        <span class="detail-spec-label">நில அளவு (Area)</span>
-        <span class="detail-spec-val">${getAreaDisplay(prop)}</span>
-      </div>
-      <div class="detail-spec-item">
-        <span class="detail-spec-label">திசை (Facing)</span>
-        <span class="detail-spec-val">${prop.facing || 'East'}</span>
-      </div>
-      <div class="detail-spec-item">
-        <span class="detail-spec-label">அங்கீகாரம் (Approval)</span>
-        <span class="detail-spec-val">${prop.approvalType || 'DTCP / Patta Approved'}</span>
-      </div>
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+      <span style="background:#EFF1F3; color:#002F34; font-size:11px; font-weight:800; padding:3px 9px; border-radius:4px; text-transform:uppercase;">${escapeHtml(prop.propertyType || 'Listing')}</span>
+      ${prop.isPriceNegotiable ? `<span style="background:#ECFDF5; color:#065F46; font-size:11px; font-weight:800; padding:3px 9px; border-radius:4px;">Negotiable</span>` : ''}
+      <span style="margin-left:auto; font-size:11px; color:#6C8385; font-weight:700;">${formatCardDate(prop.postedDate || prop.createdAt)}</span>
     </div>
+
+    <div class="detail-price">${formatPrice(prop.price, isMonthly)}</div>
+    <div class="detail-title">${escapeHtml(prop.title)}</div>
+    <div style="font-size: 13px; color: #64748B; margin-bottom: 14px;">📍 ${escapeHtml(prop.location || 'Tenkasi')}</div>
+
+    ${renderDetailSpecsGrid(prop)}
+
+    ${features.length > 0 ? `
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;">
+        ${features.map(f => `<span style="background:#F8FAFC; border:1px solid #E2E8F0; color:#334155; font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:20px;">✓ ${escapeHtml(f)}</span>`).join('')}
+      </div>
+    ` : ''}
 
     <div style="font-size: 14px; font-weight: 800; margin-bottom: 6px; color: #0F172A;">முழு விவரம் (Description)</div>
     <div style="font-size: 13px; color: #475569; line-height: 1.6; margin-bottom: 16px;">
-      ${prop.description || 'Tenkasi Dreams சரிபார்க்கப்பட்ட சொத்து. நல்ல குடியிருப்பு பகுதி, தார் சாலை மற்றும் சுத்தமான குடிநீர் வசதி கொண்டது.'}
+      ${escapeHtml(prop.description || 'mithraads.com சரிபார்க்கப்பட்ட விளம்பரம். நேரடி விற்பனையாளரைத் தொடர்பு கொண்டு பேசி வாங்கலாம்.')}
+    </div>
+
+    <div style="background:#F7F8F9; border:1px solid #D8DFE0; border-radius:6px; padding:12px; margin-bottom:14px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div style="width:40px; height:40px; border-radius:50%; background:#002F34; color:#FFCE32; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:16px;">
+            ${escapeHtml((sellerName || 'S').charAt(0).toUpperCase())}
+          </div>
+          <div>
+            <div style="font-size:14px; font-weight:800; color:#002F34;">${escapeHtml(sellerName)}</div>
+            <div style="font-size:11.5px; color:#059669; font-weight:700;">✓ ${escapeHtml(prop.posterType || 'Verified Seller')}</div>
+          </div>
+        </div>
+      </div>
+      <button type="button" onclick="openChatWithSeller('${prop.id}')" style="width:100%; background:#002F34; color:#FFFFFF; border:none; border-radius:4px; padding:11px 14px; font-size:14px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;">
+        <span>💬</span>
+        <span>${state.lang === 'ta' ? 'விற்பனையாளருடன் உரையாடு (Chat with Seller)' : 'Chat with Seller'}</span>
+      </button>
     </div>
 
     ${renderContactSection(prop, phone, cleanPhone, waMsg)}
@@ -660,13 +1536,24 @@ function openPostAdModal(category) {
   const modal = document.getElementById('postAdModal');
   if (!modal) return;
 
-  const active = category || (state.activeCategory === 'house' ? 'House' : (state.activeCategory === 'land' ? 'Land' : (state.activeCategory === 'farmland' ? 'Farmland' : (state.activeCategory === 'shop' ? 'Shop' : (state.activeCategory === 'rental' ? 'Rental' : 'House')))));
+  state.sellUploadedPhotos = [];
+  renderSellPhotoPreviews();
+  renderSellCategoryPicker();
 
-  const select = document.getElementById('postPropertyTypeSelect');
-  if (select) {
-    select.value = active;
-    handlePropertyTypeChange(active);
+  if (category) {
+    const low = String(category).toLowerCase();
+    const realEstateTypes = ['house', 'land', 'farmland', 'shop', 'apartment', 'rental'];
+    if (realEstateTypes.includes(low)) {
+      selectSellCategory('properties', category);
+    } else {
+      const catObj = CATEGORIES.find(c => c.id === low || c.apiType.toLowerCase() === low || c.nameEn.toLowerCase() === low);
+      if (catObj) selectSellCategory(catObj.id);
+      else showSellStep1();
+    }
+  } else {
+    showSellStep1();
   }
+
   modal.classList.add('active');
 }
 
@@ -683,6 +1570,11 @@ function handlePropertyTypeChange(type) {
   if (farmSec) farmSec.style.display = type === 'Farmland' ? 'block' : 'none';
   if (aptSec) aptSec.style.display = type === 'Apartment' ? 'block' : 'none';
   if (rentalSec) rentalSec.style.display = type === 'Rental' ? 'block' : 'none';
+
+  const priceLabel = document.getElementById('postAdPriceLabel');
+  if (priceLabel) {
+    priceLabel.textContent = type === 'Rental' ? 'மாத வாடகை ₹ (Monthly Rent)*' : 'விலை ₹ (Price)*';
+  }
 
   if (titleInput) {
     if (type === 'House') {
@@ -710,106 +1602,154 @@ async function handlePostAdSubmit(event) {
     submitBtn.innerHTML = '⏳ சமர்ப்பிக்கப்படுகிறது...';
   }
   const formData = new FormData(form);
+  const mainCatId = (formData.get('olxMainCategory') || 'properties').toLowerCase();
+  const uploadedImgs = Array.isArray(state.sellUploadedPhotos) ? [...state.sellUploadedPhotos] : [];
+  const manualImageUrl = (formData.get('imageUrl') || '').toString().trim();
+  const finalImageUrls = uploadedImgs.length > 0 ? uploadedImgs : (manualImageUrl ? [manualImageUrl] : []);
 
-  const propType = formData.get('propertyType') || 'House';
-  const isHouse = propType === 'House';
-  const isLand = propType === 'Land';
-  const isFarmland = propType === 'Farmland';
-  const isApt = propType === 'Apartment';
-  const isRental = propType === 'Rental';
+  let payload;
+  if (mainCatId === 'properties') {
+    const propType = formData.get('propertyType') || 'House';
+    const isHouse = propType === 'House';
+    const isLand = propType === 'Land';
+    const isFarmland = propType === 'Farmland';
+    const isApt = propType === 'Apartment';
+    const isRental = propType === 'Rental';
 
-  // Gather category specific amenities
-  const amenities = [];
-  if (isHouse) {
-    form.querySelectorAll('input[name="houseAmenities"]:checked').forEach(cb => amenities.push(cb.value));
-  } else if (isLand) {
-    form.querySelectorAll('input[name="landAmenities"]:checked').forEach(cb => amenities.push(cb.value));
-  } else if (isFarmland) {
-    form.querySelectorAll('input[name="farmWaterEb"]:checked').forEach(cb => amenities.push(cb.value));
-    if (formData.get('hasTrees') === 'Yes') amenities.push('மரங்கள்: ' + (formData.get('treesDetail') || 'உண்டு'));
-    if (formData.get('hasIncome') === 'Yes') amenities.push('வருமானம்: ' + (formData.get('incomeDetail') || 'உண்டு'));
-  }
+    const amenities = [];
+    if (isHouse) {
+      form.querySelectorAll('input[name="houseAmenities"]:checked').forEach(cb => amenities.push(cb.value));
+    } else if (isLand) {
+      form.querySelectorAll('input[name="landAmenities"]:checked').forEach(cb => amenities.push(cb.value));
+    } else if (isFarmland) {
+      form.querySelectorAll('input[name="farmWaterEb"]:checked').forEach(cb => amenities.push(cb.value));
+      if (formData.get('hasTrees') === 'Yes') amenities.push('மரங்கள்: ' + (formData.get('treesDetail') || 'உண்டு'));
+      if (formData.get('hasIncome') === 'Yes') amenities.push('வருமானம்: ' + (formData.get('incomeDetail') || 'உண்டு'));
+    }
 
-  // Calculate Area SqFt and Units
-  let calculatedSqFt = 1200;
-  let unitVal = 10;
-  let unit = 'Cent';
-  let bedrooms = null;
-  let subType = null;
-  let approval = 'Standard';
-  let loanOk = true;
-  let facing = 'East';
+    let calculatedSqFt = 1200;
+    let unitVal = 10;
+    let unit = 'Cent';
+    let bedrooms = null;
+    let subType = null;
+    let approval = 'Standard';
+    let loanOk = true;
+    let facing = 'East';
 
-  if (isHouse) {
-    calculatedSqFt = Number(formData.get('builtAreaSqFt') || 1200);
-    bedrooms = Number(formData.get('houseBhk') || 2);
-    subType = formData.get('houseSubType') || 'தனி வீடு';
-    approval = subType.includes('அப்ரூவல்') ? 'Approved' : 'Standard';
-    loanOk = subType.includes('Finance') || true;
-    facing = formData.get('facing') || 'East';
-  } else if (isLand) {
-    unit = formData.get('landUnit') || 'Cent';
-    unitVal = Number(formData.get('landAreaValue') || 10);
-    if (unit === 'Cent') calculatedSqFt = Math.round(unitVal * 435.6);
-    else if (unit === 'Acre') calculatedSqFt = Math.round(unitVal * 43560);
-    else if (unit === 'Kuzhi') calculatedSqFt = Math.round(unitVal * 144);
-    else calculatedSqFt = Math.round(unitVal);
-    approval = formData.get('landApproval') || 'DTCP Approved';
-    loanOk = formData.get('landFinance') === 'Yes';
-    subType = 'மனை / நிலம்';
-    facing = formData.get('landFacing') || 'East';
-  } else if (isFarmland) {
-    unit = formData.get('farmUnit') || 'Acre';
-    unitVal = Number(formData.get('farmAreaValue') || 2);
-    if (unit === 'Acre') calculatedSqFt = Math.round(unitVal * 43560);
-    else if (unit === 'Cent') calculatedSqFt = Math.round(unitVal * 435.6);
-    else if (unit === 'Kuzhi') calculatedSqFt = Math.round(unitVal * 144);
-    else calculatedSqFt = Math.round(unitVal);
-    subType = 'விவசாய தோட்டம்';
-    approval = 'Panchayat Approved';
-    facing = formData.get('farmFacing') || 'East';
-  } else if (isApt) {
-    calculatedSqFt = Number(formData.get('aptAreaSqFt') || 1050);
-    bedrooms = Number(formData.get('aptBhk') || 2);
-    subType = formData.get('aptUds') ? ('UDS: ' + formData.get('aptUds')) : 'Apartment';
-    approval = formData.get('aptApproval') || 'CMDA / DTCP Approved';
-    facing = formData.get('aptFacing') || 'East';
-    amenities.push(formData.get('aptWater') || 'Bore Water');
-    if (formData.get('aptLift') === 'Yes') amenities.push('லிஃப்ட் வசதி உண்டு');
-  } else if (isRental) {
-    subType = formData.get('rentalSubType') || 'வீடு (House)';
-    unit = 'Rent';
-    unitVal = Number(formData.get('rentalMonthlyAmount') || 8500);
-    calculatedSqFt = Number(formData.get('areaSqFt') || 800);
+    if (isHouse) {
+      calculatedSqFt = Number(formData.get('builtAreaSqFt') || 1200);
+      bedrooms = Number(formData.get('houseBhk') || 2);
+      subType = formData.get('houseSubType') || 'தனி வீடு';
+      approval = subType.includes('அப்ரூவல்') ? 'Approved' : 'Standard';
+      facing = formData.get('facing') || 'East';
+    } else if (isLand) {
+      unit = formData.get('landUnit') || 'Cent';
+      unitVal = Number(formData.get('landAreaValue') || 10);
+      if (unit === 'Cent') calculatedSqFt = Math.round(unitVal * 435.6);
+      else if (unit === 'Acre') calculatedSqFt = Math.round(unitVal * 43560);
+      else if (unit === 'Kuzhi') calculatedSqFt = Math.round(unitVal * 144);
+      else calculatedSqFt = Math.round(unitVal);
+      approval = formData.get('landApproval') || 'DTCP Approved';
+      loanOk = formData.get('landFinance') === 'Yes';
+      subType = 'மனை / நிலம்';
+      facing = formData.get('landFacing') || 'East';
+    } else if (isFarmland) {
+      unit = formData.get('farmUnit') || 'Acre';
+      unitVal = Number(formData.get('farmAreaValue') || 2);
+      if (unit === 'Acre') calculatedSqFt = Math.round(unitVal * 43560);
+      else if (unit === 'Cent') calculatedSqFt = Math.round(unitVal * 435.6);
+      else if (unit === 'Kuzhi') calculatedSqFt = Math.round(unitVal * 144);
+      else calculatedSqFt = Math.round(unitVal);
+      subType = 'விவசாய தோட்டம்';
+      approval = 'Panchayat Approved';
+      facing = formData.get('farmFacing') || 'East';
+    } else if (isApt) {
+      calculatedSqFt = Number(formData.get('aptAreaSqFt') || 1050);
+      bedrooms = Number(formData.get('aptBhk') || 2);
+      subType = formData.get('aptUds') ? ('UDS: ' + formData.get('aptUds')) : 'Apartment';
+      approval = formData.get('aptApproval') || 'CMDA / DTCP Approved';
+      facing = formData.get('aptFacing') || 'East';
+      amenities.push(formData.get('aptWater') || 'Bore Water');
+      if (formData.get('aptLift') === 'Yes') amenities.push('லிஃப்ட் வசதி உண்டு');
+    } else if (isRental) {
+      subType = formData.get('rentalSubType') || 'வீடு (House)';
+      unit = 'Rent';
+      unitVal = Number(formData.get('rentalMonthlyAmount') || 8500);
+      calculatedSqFt = Number(formData.get('areaSqFt') || 800);
+    } else {
+      calculatedSqFt = Number(formData.get('areaSqFt') || 500);
+      subType = 'கடை / வணிகம்';
+    }
+
+    payload = {
+      title: formData.get('title'),
+      propertyType: propType,
+      posterType: formData.get('posterType') || 'Owner',
+      price: Number(formData.get('price')),
+      isPriceNegotiable: formData.get('priceType') === 'Negotiable',
+      location: formData.get('location'),
+      areaSqFt: calculatedSqFt,
+      bedrooms: bedrooms,
+      rentalSubType: subType,
+      furnishingStatus: isHouse ? (formData.get('houseStatus') || 'Complete (முழுமை பெற்றது)') : 'Unfurnished',
+      approvalType: approval,
+      isBankLoanAvailable: loanOk,
+      landFeatures: amenities.length ? amenities : ['போர்வெல்', 'EB மின் இணைப்பு'],
+      landUnitValue: unitVal,
+      landUnit: unit,
+      facing: facing,
+      description: formData.get('description'),
+      sellerName: formData.get('sellerName'),
+      sellerPhone: formData.get('sellerPhone'),
+      imageUrl: finalImageUrls[0] || '',
+      imageUrls: finalImageUrls,
+      isUserPosted: true,
+      status: 'pending'
+    };
   } else {
-    calculatedSqFt = Number(formData.get('areaSqFt') || 500);
-    subType = 'கடை / வணிகம்';
-  }
+    const catObj = CATEGORIES.find(c => c.id === mainCatId) || { apiType: 'Classified', nameEn: 'Classified' };
+    const subCat = (formData.get('sellSubCategory') || catObj.nameEn || '').toString().trim();
+    const brand = (formData.get('sellBrand') || '').toString().trim();
+    const year = (formData.get('sellYear') || '').toString().trim();
+    const km = (formData.get('sellKm') || '').toString().trim();
+    const fuelOrShift = (formData.get('sellFuel') || '').toString().trim();
+    const condition = (formData.get('sellCondition') || 'Like New').toString().trim();
+    const specNote = (formData.get('sellSpecNote') || '').toString().trim();
 
-  const payload = {
-    title: formData.get('title'),
-    propertyType: propType,
-    posterType: formData.get('posterType') || 'Owner',
-    price: Number(formData.get('price')),
-    isPriceNegotiable: formData.get('priceType') === 'Negotiable',
-    location: formData.get('location'),
-    areaSqFt: calculatedSqFt,
-    bedrooms: bedrooms,
-    rentalSubType: subType,
-    furnishingStatus: isHouse ? (formData.get('houseStatus') || 'Complete (முழுமை பெற்றது)') : 'Unfurnished',
-    approvalType: approval,
-    isBankLoanAvailable: loanOk,
-    landFeatures: amenities.length ? amenities : ['போர்வெல்', 'EB மின் இணைப்பு'],
-    landUnitValue: unitVal,
-    landUnit: unit,
-    facing: facing,
-    description: formData.get('description'),
-    sellerName: formData.get('sellerName'),
-    sellerPhone: formData.get('sellerPhone'),
-    imageUrl: formData.get('imageUrl') || '',
-    isUserPosted: true,
-    status: 'pending'
-  };
+    const landmarkParts = [
+      year,
+      km ? `${Number(km).toLocaleString('en-IN')} km` : '',
+      fuelOrShift,
+      brand,
+      specNote
+    ].filter(Boolean);
+
+    payload = {
+      title: formData.get('title'),
+      propertyType: catObj.apiType,
+      posterType: formData.get('posterType') || 'Owner',
+      price: Number(formData.get('price') || 0),
+      isPriceNegotiable: formData.get('priceType') === 'Negotiable',
+      location: formData.get('location'),
+      landmark: landmarkParts.join(' • ') || subCat,
+      rentalSubType: subCat,
+      furnishingStatus: condition,
+      approvalType: mainCatId === 'jobs' ? (fuelOrShift || 'Full Time') : condition,
+      isBankLoanAvailable: false,
+      landFeatures: [subCat, brand, fuelOrShift, condition, specNote].filter(Boolean),
+      areaSqFt: 0,
+      landUnitValue: 1,
+      landUnit: mainCatId === 'jobs' ? 'Month' : 'Unit',
+      facing: '',
+      description: formData.get('description'),
+      sellerName: formData.get('sellerName'),
+      sellerPhone: formData.get('sellerPhone'),
+      imageUrl: finalImageUrls[0] || '',
+      imageUrls: finalImageUrls,
+      isUserPosted: true,
+      status: 'pending'
+    };
+  }
 
   try {
     const res = await fetch('api/properties.php', {
@@ -818,20 +1758,24 @@ async function handlePostAdSubmit(event) {
       body: JSON.stringify(payload)
     });
     const resData = await res.json();
+    if (!resData.success) {
+      alert(resData.error || 'பிழை ஏற்பட்டது. மீண்டும் முயற்சிக்கவும்.');
+      return;
+    }
     closeModal('postAdModal');
     form.reset();
+    state.sellUploadedPhotos = [];
+    renderSellPhotoPreviews();
 
-    // Show nice confirmation modal
     const succModal = document.getElementById('postAdSuccessModal');
-    if (succModal) {
-      succModal.classList.add('active');
-    }
+    if (succModal) succModal.classList.add('active');
+    fetchProperties();
   } catch (err) {
     alert('பிழை ஏற்பட்டது. தயவுசெய்து மீண்டும் முயற்சிக்கவும்.');
   } finally {
     if (submitBtn) {
       submitBtn.disabled = false;
-      submitBtn.innerHTML = '✨ 100% இலவசமாக விளம்பரம் பதிவிடு (Submit Free Ad)';
+      submitBtn.innerHTML = '✨ 100% இலவசமாக விளம்பரம் பதிவிடு (Post Now)';
     }
   }
 }
@@ -894,12 +1838,10 @@ function updateUserAuthUI() {
   if (state.user && state.user.isLoggedIn) {
     const shortName = state.user.name.split(' ')[0];
     userText.textContent = shortName;
-    loginBtn.style.borderColor = '#10B981';
-    loginBtn.style.background = '#ECFDF5';
+    loginBtn.classList.add('logged-in');
   } else {
-    userText.textContent = state.lang === 'ta' ? 'Google உள்நுழைவு' : 'Google Login';
-    loginBtn.style.borderColor = '#CBD5E1';
-    loginBtn.style.background = '#FFFFFF';
+    userText.textContent = state.lang === 'ta' ? 'உள்நுழைக' : 'Login';
+    loginBtn.classList.remove('logged-in');
   }
 }
 
@@ -907,17 +1849,29 @@ function openGoogleLoginModal(reason = '') {
   const modal = document.getElementById('googleLoginModal');
   const body = document.getElementById('googleLoginBody');
   if (!modal || !body) return;
+  const isTa = state.lang === 'ta';
+
+  const appInstallHtml = `
+    <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #E5E9EA; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+      <button type="button" onclick="triggerPwaInstall()" style="padding: 9px 10px; background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; border-radius: 6px; font-size: 12px; font-weight: 800; cursor: pointer;">
+        📲 ${isTa ? 'App Install செய்க' : 'Install App'}
+      </button>
+      <a href="https://mithraads.com/Ads.apk" download="Ads.apk" style="text-decoration: none; display: flex; align-items: center; justify-content: center; padding: 9px 10px; background: #F0FDF4; color: #065F46; border: 1px solid #A7F3D0; border-radius: 6px; font-size: 12px; font-weight: 800;">
+        ⬇️ ${isTa ? 'Android APK' : 'Android APK'}
+      </a>
+    </div>
+  `;
 
   if (state.user && state.user.isLoggedIn) {
     // Logged In View
     body.innerHTML = `
       <div style="text-align: center; padding: 10px 0;">
         <div style="width: 64px; height: 64px; border-radius: 50%; background: #002f34; color: #FFFFFF; font-size: 26px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px auto; border: 3px solid #BFDBFE;">
-          ${(state.user.name || 'U').charAt(0).toUpperCase()}
+          ${escapeHtml((state.user.name || 'U').charAt(0).toUpperCase())}
         </div>
-        <div style="font-size: 17px; font-weight: 800; color: #0F172A;">${state.user.name}</div>
-        <div style="font-size: 13px; color: #64748B; margin-top: 2px;">${state.user.email}</div>
-        ${state.user.phone ? `<div style="font-size: 13px; color: #059669; font-weight: 700; margin-top: 4px;">📱 ${state.user.phone}</div>` : ''}
+        <div style="font-size: 17px; font-weight: 800; color: #0F172A;">${escapeHtml(state.user.name)}</div>
+        <div style="font-size: 13px; color: #64748B; margin-top: 2px;">${escapeHtml(state.user.email)}</div>
+        ${state.user.phone ? `<div style="font-size: 13px; color: #059669; font-weight: 700; margin-top: 4px;">📱 ${escapeHtml(state.user.phone)}</div>` : ''}
         <div style="display: inline-block; margin-top: 8px; background: #DCFCE7; color: #166534; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 12px;">
           ✓ Google Verified Account
         </div>
@@ -925,53 +1879,71 @@ function openGoogleLoginModal(reason = '') {
         <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;">
           ${!state.user.phone ? `
             <button onclick="openUserPhoneModal(); closeModal('googleLoginModal');" style="width: 100%; background: #059669; color: #fff; border: none; padding: 11px; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer;">
-              📱 செல்போன் எண் பதிவு செய்க
+              📱 ${isTa ? 'செல்போன் எண் பதிவு செய்க' : 'Add Mobile Number'}
             </button>
           ` : ''}
+          <button onclick="openChatListModal(); closeModal('googleLoginModal');" style="width: 100%; background: #F7F8F9; color: #002F34; border: 1.5px solid #D8DFE0; padding: 10px; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer;">
+            💬 ${isTa ? 'எனது உரையாடல்கள் (My Chats)' : 'My Chats'}
+          </button>
           <button onclick="openPostAdModal(); closeModal('googleLoginModal');" style="width: 100%; background: #002f34; color: #FFFFFF; border: none; padding: 11px; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer;">
-            ➕ புதிய விளம்பரம் போடுங்க (Post Free Ad)
+            ➕ ${isTa ? 'புதிய விளம்பரம் போடுங்க (Post Free Ad)' : 'Post a Free Ad (+ SELL)'}
           </button>
           <button onclick="handleSignOutWeb()" style="width: 100%; background: #FEE2E2; color: #991B1B; border: 1px solid #FECACA; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;">
-            🚪 கணக்கிலிருந்து வெளியேறு (Sign Out)
+            🚪 ${isTa ? 'கணக்கிலிருந்து வெளியேறு (Sign Out)' : 'Sign Out'}
           </button>
         </div>
+        ${appInstallHtml}
       </div>
     `;
   } else {
-    // Sign In View with One-Click Google
+    // OLX-Inspired Professional Sign In View
     const bannerHtml = reason === 'contact_unlock' ? `
-      <div style="background: linear-gradient(135deg, #ECFDF5 0%, #EFF6FF 100%); border: 1.5px solid #10B981; border-radius: 10px; padding: 12px; margin-bottom: 16px; text-align: left;">
-        <div style="font-size: 13px; font-weight: 800; color: #065F46; display: flex; align-items: center; gap: 6px;">
-          <span>🎁</span> இலவச 3 தொடர்புகளைப் பெற உள்நுழைக!
+      <div style="background: #FFF9E6; border: 1.5px solid #FFCE32; border-radius: 6px; padding: 11px 12px; margin-bottom: 16px; text-align: left;">
+        <div style="font-size: 13px; font-weight: 800; color: #002F34; display: flex; align-items: center; gap: 6px;">
+          <span>🎁</span> ${isTa ? 'இலவச 3 தொடர்புகளைப் பெற உள்நுழைக!' : 'Sign in to unlock 3 FREE seller contacts!'}
         </div>
-        <div style="font-size: 11.5px; color: #374151; margin-top: 4px; line-height: 1.4;">
-          சொத்து உரிமையாளரின் தொடர்பு எண்ணை இலவசமாகப் பார்க்க, முதலில் உங்கள் <b>Gmail</b> மூலம் உள்நுழையவும்.
+        <div style="font-size: 11.5px; color: #406367; margin-top: 3px; line-height: 1.4;">
+          ${isTa ? 'விற்பனையாளரின் தொடர்பு எண்ணை இலவசமாகப் பார்க்க உங்கள் <b>Gmail</b> மூலம் உள்நுழையவும்.' : 'Sign in with <b>Google</b> to view seller phone numbers and WhatsApp directly.'}
         </div>
       </div>
     ` : '';
 
     body.innerHTML = `
-      <div style="text-align: center;">
+      <div style="text-align: center; padding: 4px 4px 8px;">
         ${bannerHtml}
-        <div style="margin-bottom: 16px;">
-          <div style="font-size: 15px; font-weight: 800; color: #1E293B;">Google (Gmail) கணக்கு மூலம் உள்நுழைக</div>
-          <div style="font-size: 12px; color: #64748B; margin-top: 4px;">Sign in with Google to view free owner contacts</div>
+        <div style="width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 14px; background: #EFF1F3; display: flex; align-items: center; justify-content: center; border: 1px solid #D8DFE0;">
+          <img src="assets/images/app_logo.png" alt="mithraads.com" style="width: 46px; height: 46px; object-fit: contain;">
+        </div>
+        <div style="font-size: 17px; font-weight: 800; color: #002F34; margin-bottom: 4px;">
+          ${isTa ? 'mithraads.com உங்களை வரவேற்கிறது' : 'Welcome to mithraads.com'}
+        </div>
+        <div style="font-size: 12.5px; color: #406367; margin-bottom: 18px; line-height: 1.45;">
+          ${isTa ? 'கார், பைக், மொபைல், சொத்து, வேலைவாய்ப்பு — 100% இலவச OLX சந்தை' : 'Buy & Sell Cars, Bikes, Mobiles, Electronics, Properties & Jobs'}
         </div>
 
-        <!-- Official Google Sign In Button -->
-        <button onclick="triggerFirebaseGoogleSignIn()" style="width: 100%; background: #FFFFFF; border: 1.5px solid #CBD5E1; padding: 12px 16px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); transition: all 0.2s;">
-          <svg style="width: 22px; height: 22px;" viewBox="0 0 24 24">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; text-align: left;">
+          <div style="background: #F7F8F9; border: 1px solid #E5E9EA; border-radius: 4px; padding: 8px 10px; font-size: 11.5px; color: #002F34; font-weight: 700;">✓ ${isTa ? '100% இலவச விளம்பரம்' : '100% Free Posting'}</div>
+          <div style="background: #F7F8F9; border: 1px solid #E5E9EA; border-radius: 4px; padding: 8px 10px; font-size: 11.5px; color: #002F34; font-weight: 700;">💬 ${isTa ? 'நேரடி Buyer-Seller Chat' : 'Direct Buyer Chat'}</div>
+        </div>
+
+        <!-- Official OLX-Style Bold Outlined Google Sign In Button -->
+        <button onclick="triggerFirebaseGoogleSignIn()" style="width: 100%; height: 48px; background: #FFFFFF; border: 2px solid #002F34; padding: 0 16px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px; transition: background 0.15s;">
+          <svg style="width: 20px; height: 20px;" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
             <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
             <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
             <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
           </svg>
-          <span style="font-size: 14.5px; font-weight: 800; color: #1F2937;">Continue with Google (Gmail)</span>
+          <span style="font-size: 14.5px; font-weight: 800; color: #002F34;">Continue with Google</span>
         </button>
 
-        <div style="font-size: 11px; color: #94A3B8; margin-top: 16px; line-height: 1.4;">
-          பாதுகாப்பான Firebase & Google உள்நுழைவு. முதல் 3 தொடர்புகள் இலவசம்.
+        <div style="font-size: 11px; color: #6C8385; margin-top: 14px; line-height: 1.45;">
+          ${isTa
+            ? 'தொடர்வதன் மூலம் <a href="terms.html" style="color: #002F34; font-weight: 700;">விதிமுறைகள்</a> மற்றும் <a href="privacy.html" style="color: #002F34; font-weight: 700;">தனியுரிமைக் கொள்கையை</a> ஏற்கிறீர்கள்.'
+            : 'By continuing, you agree to <a href="terms.html" style="color: #002F34; font-weight: 700;">Terms</a> & <a href="privacy.html" style="color: #002F34; font-weight: 700;">Privacy Policy</a>.'
+          }
         </div>
+        ${appInstallHtml}
       </div>
     `;
   }
@@ -979,16 +1951,15 @@ function openGoogleLoginModal(reason = '') {
   modal.classList.add('active');
 }
 
-// --- Firebase Web Configuration ---
+// --- Firebase Web Configuration (astroeleven-417fb) ---
 const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyDubzcYrOL3LKI7Umh103KBfG4sErZ8T3c",
-  authDomain: "tenkasi-dreams.firebaseapp.com",
-  projectId: "tenkasi-dreams",
-  storageBucket: "tenkasi-dreams.firebasestorage.app",
-  messagingSenderId: "472022657503",
-  appId: "1:472022657503:web:4f16967efafb8c19a63c6a",
-  measurementId: "G-MDTX84WDD7"
+  apiKey: "AIzaSyCqFJN_ZNMMVhrwkRUvf9ORXhadOW-s6wM",
+  authDomain: "astroeleven-417fb.firebaseapp.com",
+  projectId: "astroeleven-417fb",
+  storageBucket: "astroeleven-417fb.firebasestorage.app",
+  messagingSenderId: "448982578251"
 };
+const GOOGLE_WEB_CLIENT_ID = "448982578251-8ue53gfoieqr5ut3tp9u4sp697iij4kn.apps.googleusercontent.com";
 
 // Initialize Firebase
 try {
@@ -999,47 +1970,99 @@ try {
   console.warn('Firebase init error:', e);
 }
 
-function triggerFirebaseGoogleSignIn() {
+function signInFirebaseWithGoogleIdToken(idToken) {
+  if (!idToken) return;
   if (typeof firebase !== 'undefined' && firebase.auth) {
     const auth = firebase.auth();
-    const provider = new firebase.auth.GoogleAuthProvider();
-    provider.addScope('email');
-    provider.addScope('profile');
-
-    auth.signInWithPopup(provider)
+    const credential = firebase.auth.GoogleAuthProvider.credential(idToken);
+    auth.signInWithCredential(credential)
       .then((result) => {
         const user = result.user;
-        console.log('Firebase Google Sign-In Success:', user.displayName, user.email);
         handleGoogleSignInWeb(user.email, user.displayName, user.phoneNumber, user.photoURL);
       })
       .catch((error) => {
-        console.warn('Firebase popup sign-in notice:', error.code, error.message);
-        if (error.code === 'auth/popup-closed-by-user') {
-          return;
-        }
-        if (error.code === 'auth/unauthorized-domain') {
-          const fallback = confirm(
-            '⚠️ Firebase அங்கீகரிப்பு அறிவிப்பு:\n\n' +
-            'உங்கள் டொமைன் (tenkasidreams.com) இன்னும் Firebase Console-ல் "Authorized domains" பட்டியலில் சேர்க்கப்படவில்லை.\n\n' +
-            'இதை சரிசெய்ய:\n' +
-            'Firebase Console -> Authentication -> Settings -> Authorized domains -> Add "tenkasidreams.com"\n\n' +
-            'தற்போது நீங்கள் சோதனை செய்ய உங்கள் Gmail முகவரியை நேரடியாக உள்ளிட்டு உள்நுழைய விரும்புகிறீர்களா?'
-          );
-          if (fallback) {
-            const emailInput = prompt('உங்கள் Gmail முகவரியை உள்ளிடவும் (எ.கா: yourname@gmail.com):', 'user@gmail.com');
-            if (emailInput && emailInput.includes('@')) {
-              const namePart = emailInput.split('@')[0];
-              const formattedName = namePart.charAt(0).toUpperCase() + namePart.slice(1);
-              handleGoogleSignInWeb(emailInput.trim(), formattedName, '', '');
-            }
-          }
-          return;
-        }
+        console.warn('Firebase credential sign-in error:', error.code, error.message);
         alert('Google உள்நுழைவில் பிழை: ' + (error.message || 'தயவுசெய்து மீண்டும் முயற்சிக்கவும்.'));
       });
   } else {
     alert('Firebase Authentication ஏற்றப்படவில்லை. பக்கத்தை ரீலோட் செய்யவும்.');
   }
+}
+
+function handleGoogleRedirectHash() {
+  const hash = window.location.hash || '';
+  if (!hash.includes('id_token=')) return;
+
+  const params = new URLSearchParams(hash.substring(1));
+  const idToken = params.get('id_token');
+  const returnedState = params.get('state') || '';
+  const expectedState = sessionStorage.getItem('google_oauth_state') || '';
+  const pendingPropId = sessionStorage.getItem('google_pending_unlock');
+
+  sessionStorage.removeItem('google_oauth_state');
+  sessionStorage.removeItem('google_pending_unlock');
+  history.replaceState(null, document.title, window.location.pathname + window.location.search);
+
+  if (expectedState && returnedState !== expectedState) {
+    console.warn('OAuth state mismatch');
+    return;
+  }
+  if (pendingPropId) {
+    state.pendingUnlockPropId = pendingPropId;
+  }
+  if (idToken) {
+    signInFirebaseWithGoogleIdToken(idToken);
+  }
+}
+
+function initGoogleOneTap() {
+  if (state.user && state.user.isLoggedIn) return;
+  const tryInit = (retries = 10) => {
+    if (typeof google !== 'undefined' && google.accounts && google.accounts.id) {
+      try {
+        google.accounts.id.initialize({
+          client_id: GOOGLE_WEB_CLIENT_ID,
+          callback: (resp) => {
+            if (resp && resp.credential) {
+              signInFirebaseWithGoogleIdToken(resp.credential);
+            }
+          },
+          auto_select: false,
+          cancel_on_tap_outside: true,
+          itp_support: true,
+          use_fedcm_for_prompt: true
+        });
+        google.accounts.id.prompt();
+      } catch (e) {
+        console.warn('Google One Tap init note:', e);
+      }
+    } else if (retries > 0) {
+      setTimeout(() => tryInit(retries - 1), 400);
+    }
+  };
+  tryInit();
+}
+
+function triggerFirebaseGoogleSignIn() {
+  // Same-window smooth OAuth redirect (no new popup window)
+  const oauthState = Math.random().toString(36).substring(2) + Date.now().toString(36);
+  const nonce = Math.random().toString(36).substring(2) + Math.random().toString(36).substring(2);
+  sessionStorage.setItem('google_oauth_state', oauthState);
+  if (state.pendingUnlockPropId) {
+    sessionStorage.setItem('google_pending_unlock', state.pendingUnlockPropId);
+  }
+
+  const redirectUri = window.location.origin;
+  const params = new URLSearchParams({
+    client_id: GOOGLE_WEB_CLIENT_ID,
+    redirect_uri: redirectUri,
+    response_type: 'id_token',
+    scope: 'openid email profile',
+    state: oauthState,
+    nonce: nonce,
+    prompt: 'select_account'
+  });
+  window.location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + params.toString());
 }
 
 function syncUserToFirestoreWeb(user) {
@@ -1057,6 +2080,9 @@ function syncUserToFirestoreWeb(user) {
 }
 
 function handleSignOutWeb() {
+  if (typeof google !== 'undefined' && google.accounts && google.accounts.id) {
+    try { google.accounts.id.disableAutoSelect(); } catch (_) {}
+  }
   if (typeof firebase !== 'undefined' && firebase.auth) {
     try { firebase.auth().signOut(); } catch (_) {}
   }
@@ -1149,15 +2175,35 @@ function handleUserPhoneSubmit(event) {
   }
 }
 
-function handleSignOutWeb() {
-  state.user = null;
-  localStorage.removeItem('tenkasi_user');
-  updateUserAuthUI();
-  closeModal('googleLoginModal');
-  alert('கணக்கிலிருந்து வெற்றிகரமாக வெளியேறிவிட்டீர்கள் (Signed out successfully).');
-}
-
 // --- 8. Monetization, 3-Contact Free Limit & Razorpay Paywall ---
+
+async function fetchSiteBranding() {
+  try {
+    const res = await fetch('api/app_config.php?t=' + Date.now());
+    const data = await res.json();
+    if (!data || !data.success || !data.config) return;
+    const cfg = data.config;
+
+    const normalizeUrl = (u) => {
+      if (!u) return '';
+      return u.startsWith('../') ? u.replace(/^\.\.\//, '') : u;
+    };
+
+    const bannerUrl = normalizeUrl(cfg.hero_banner_url);
+    const bannerEl = document.getElementById('heroBannerImg');
+    if (bannerEl && bannerUrl) {
+      bannerEl.src = bannerUrl;
+      bannerEl.style.display = 'block';
+    }
+
+    const logoUrl = normalizeUrl(cfg.app_logo_url);
+    const logoEl = document.getElementById('headerLogoImg');
+    if (logoEl && logoUrl) {
+      logoEl.src = logoUrl;
+      logoEl.style.display = 'block';
+    }
+  } catch (_) {}
+}
 
 async function fetchPaymentConfig() {
   try {
@@ -1177,7 +2223,7 @@ async function fetchPaymentConfig() {
         effectivePrice: Number(data.effectivePrice || (data.offerActive ? data.offerPrice : data.unlockPrice) || 30),
         effectiveContactsCount: Number(data.effectiveContactsCount || 1),
         currency: data.currency || '₹',
-        companyName: data.companyName || 'Tenkasi Dreams'
+        companyName: data.companyName || 'mithraads.com'
       };
     }
   } catch (err) {
@@ -1307,7 +2353,7 @@ function promptContactUnlockPay(propId) {
   const count = state.paymentConfig.effectiveContactsCount || 1;
   const offerBanner = state.paymentConfig.offerBannerText || '🎉 சிறப்பு ஆஃபர்!';
   const upiId = state.paymentConfig.upiId || '9894174944@upi';
-  const upiPayUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent('Tenkasi Dreams')}&am=${price}&cu=INR&tn=${encodeURIComponent('Contact Unlock ' + prop.id)}`;
+  const upiPayUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent('mithraads.com')}&am=${price}&cu=INR&tn=${encodeURIComponent('Contact Unlock ' + prop.id)}`;
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiPayUri)}`;
 
   body.innerHTML = `
@@ -1471,12 +2517,12 @@ async function triggerRazorpayCheckout(propId) {
       key: keyId,
       amount: orderData.amount,
       currency: orderData.currency || 'INR',
-      name: 'தென்காசி கனவுகள்',
+      name: 'mithraads.com',
       description: `உரிமையாளர் தொடர்பு எண் - ${prop.title.substring(0, 30)}`,
       order_id: orderData.order_id,
       prefill: {
         name: state.user?.name || 'Customer',
-        email: state.user?.email || 'customer@tenkasidreams.com',
+        email: state.user?.email || 'customer@mithraads.com',
         contact: state.user?.phone || '9894174944'
       },
       notes: {
@@ -1779,6 +2825,487 @@ function showAdminMessageToast(msg) {
 
 // Start heartbeat
 initWebHeartbeat();
+
+// ==========================================================
+// OLX 2-Step Sell Wizard & Multi-Photo Upload
+// ==========================================================
+const OLX_SELL_FORM_CONFIG = {
+  vehicles: {
+    brandLabel: 'Brand / Model (உதா: Swift VXi / Classic 350)',
+    fuelOptions: ['Petrol', 'Diesel', 'CNG & Hybrids', 'Electric'],
+    sampleTitle: 'Maruti Swift VXi 2021 - Excellent Condition'
+  },
+  electronics: {
+    brandLabel: 'Brand & Model (உதா: iPhone 15 / Dell XPS)',
+    specLabel: 'Storage / Key Specs (உதா: 128 GB / 55" 4K)',
+    warrantyOptions: ['Under Warranty', 'Out of Warranty', 'Brand New Sealed'],
+    sampleTitle: 'Apple iPhone 14 128GB - Mint Condition with Box'
+  },
+  jobs: {
+    brandLabel: 'Company / Shop Name',
+    specLabel: 'Role & Qualification (உதா: Tally / Driving License)',
+    shiftOptions: ['Full Time', 'Part Time', 'Work From Home', 'Contract'],
+    sampleTitle: 'Hiring: Accountant & Billing Executive (Full Time)'
+  },
+  general: {
+    brandLabel: 'Brand / Item Name / Breed',
+    specLabel: 'Size / Age / Key Highlights',
+    sampleTitle: 'Solid Teak Wood 6-Seater Sofa Set for Sale'
+  }
+};
+
+function renderSellCategoryPicker() {
+  const grid = document.getElementById('sellCategoryPickerGrid');
+  if (!grid) return;
+  const isTa = state.lang === 'ta';
+  grid.innerHTML = CATEGORIES.map(cat => `
+    <div class="sell-cat-tile" onclick="selectSellCategory('${cat.id}')">
+      <div class="sell-cat-left">
+        <div class="sell-cat-icon">${cat.icon}</div>
+        <div>
+          <div style="font-size:13.5px; font-weight:800; color:#002F34;">${escapeHtml(isTa ? cat.nameTa : cat.nameEn)}</div>
+          <div style="font-size:11px; color:#6C8385;">${escapeHtml(cat.nameEn)}</div>
+        </div>
+      </div>
+      <span style="color:#6C8385; font-size:16px; font-weight:800;">›</span>
+    </div>
+  `).join('');
+}
+
+function showSellStep1() {
+  const s1 = document.getElementById('sellStep1');
+  const s2 = document.getElementById('sellStep2');
+  if (s1) s1.style.display = 'block';
+  if (s2) s2.style.display = 'none';
+}
+
+function selectSellCategory(catId, propertySubType = null) {
+  const catObj = CATEGORIES.find(c => c.id === catId) || CATEGORIES[0];
+  const s1 = document.getElementById('sellStep1');
+  const s2 = document.getElementById('sellStep2');
+  const mainInput = document.getElementById('olxMainCategoryInput');
+  const catLabel = document.getElementById('sellSelectedCatLabel');
+  const genFields = document.getElementById('olxGeneralCategoryFields');
+  const propForm = document.getElementById('olxPropertiesSubForm');
+  const titleInput = document.getElementById('postAdTitleInput');
+  const priceLabel = document.getElementById('postAdPriceLabel');
+  const priceInput = document.getElementById('postAdPriceInput');
+
+  if (s1) s1.style.display = 'none';
+  if (s2) s2.style.display = 'block';
+  if (mainInput) mainInput.value = catObj.id;
+  if (catLabel) catLabel.textContent = `${catObj.icon} ${catObj.nameEn} (${catObj.nameTa})`;
+
+  if (catObj.id === 'properties') {
+    if (genFields) genFields.style.display = 'none';
+    if (propForm) propForm.style.display = 'block';
+    const propSelect = document.getElementById('postPropertyTypeSelect');
+    const chosen = propertySubType || 'House';
+    if (propSelect) propSelect.value = chosen;
+    handlePropertyTypeChange(chosen);
+  } else {
+    if (propForm) propForm.style.display = 'none';
+    if (genFields) {
+      genFields.style.display = 'block';
+      renderSellCategoryFields(catObj);
+    }
+    const isJob = catObj.id === 'jobs';
+    if (priceLabel) priceLabel.textContent = isJob ? 'மாத சம்பளம் ₹ (Monthly Salary)*' : 'விலை ₹ (Price)*';
+    if (priceInput) priceInput.placeholder = isJob ? 'உதா: 20000' : 'உதா: 45000';
+    if (titleInput) {
+      titleInput.value = '';
+      if (catObj.id === 'cars') titleInput.placeholder = 'உதா: Maruti Swift VXi 2021 • 28,000 km';
+      else if (catObj.id === 'bikes') titleInput.placeholder = 'உதா: Royal Enfield Classic 350 / Honda Activa';
+      else if (catObj.id === 'mobiles') titleInput.placeholder = 'உதா: Apple iPhone 15 128GB / Samsung Galaxy S23';
+      else if (catObj.id === 'jobs') titleInput.placeholder = 'உதா: Office Accountant / Delivery Executive Wanted';
+      else titleInput.placeholder = `உதா: ${catObj.nameEn} - ${(catObj.subcategories && catObj.subcategories[0]) || ''}`;
+    }
+  }
+}
+
+function renderSellCategoryFields(catObj) {
+  const container = document.getElementById('olxGeneralCategoryFields');
+  if (!container) return;
+
+  const isVehicle = ['cars', 'bikes', 'commercial'].includes(catObj.id);
+  const isElec = ['mobiles', 'electronics'].includes(catObj.id);
+  const isJob = catObj.id === 'jobs';
+
+  const subOpts = (catObj.subcategories || [catObj.nameEn]).map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+  const cfg = isVehicle ? OLX_SELL_FORM_CONFIG.vehicles : (isElec ? OLX_SELL_FORM_CONFIG.electronics : (isJob ? OLX_SELL_FORM_CONFIG.jobs : OLX_SELL_FORM_CONFIG.general));
+  const condOptions = isJob
+    ? ['Fresher & Experienced', 'Fresher', '1 - 3 Years Exp', '3+ Years Exp']
+    : ['Like New', 'Good', 'Brand New', 'Fair'];
+
+  let dynamicHtml = `
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;" class="post-form-row">
+      <div>
+        <label style="font-size:12px; font-weight:800; color:#002F34;">உட்பிரிவு (Sub-Category)*</label>
+        <select name="sellSubCategory" required>${subOpts}</select>
+      </div>
+      <div>
+        <label style="font-size:12px; font-weight:800; color:#002F34;">${isJob ? 'அனுபவம் (Experience)' : 'பொருளின் நிலை (Condition)'}</label>
+        <select name="sellCondition">${condOptions.map(o => `<option value="${o}">${o}</option>`).join('')}</select>
+      </div>
+    </div>
+    <div class="post-form-row" style="margin-bottom:10px;">
+      <label style="font-size:12px; font-weight:800; color:#002F34;">${cfg.brandLabel}</label>
+      <input type="text" name="sellBrand" placeholder="${cfg.brandLabel}">
+    </div>
+  `;
+
+  if (isVehicle) {
+    dynamicHtml += `
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;" class="post-form-row">
+        <div>
+          <label style="font-size:12px; font-weight:800; color:#002F34;">Year</label>
+          <input type="number" name="sellYear" min="1990" max="2027" placeholder="2021">
+        </div>
+        <div>
+          <label style="font-size:12px; font-weight:800; color:#002F34;">KM Driven</label>
+          <input type="number" name="sellKm" min="0" placeholder="25000">
+        </div>
+        <div>
+          <label style="font-size:12px; font-weight:800; color:#002F34;">Fuel</label>
+          <select name="sellFuel">${cfg.fuelOptions.map(f => `<option value="${f}">${f}</option>`).join('')}</select>
+        </div>
+      </div>
+    `;
+  } else {
+    const selectOpts = isElec ? cfg.warrantyOptions : (isJob ? cfg.shiftOptions : []);
+    dynamicHtml += `
+      <div style="display:grid; grid-template-columns:${selectOpts.length ? '1fr 1fr' : '1fr'}; gap:10px;" class="post-form-row">
+        <div>
+          <label style="font-size:12px; font-weight:800; color:#002F34;">${cfg.specLabel}</label>
+          <input type="text" name="sellSpecNote" placeholder="${cfg.specLabel}">
+        </div>
+        ${selectOpts.length ? `
+          <div>
+            <label style="font-size:12px; font-weight:800; color:#002F34;">${isJob ? 'Shift / Type' : 'Warranty'}</label>
+            <select name="sellFuel">${selectOpts.map(o => `<option value="${o}">${o}</option>`).join('')}</select>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  container.innerHTML = dynamicHtml;
+}
+
+function compressImageToDataUrl(file, maxWidth = 960, quality = 0.8) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleSellPhotosSelected(input) {
+  const files = Array.from(input.files || []);
+  if (!files.length) return;
+  for (const file of files) {
+    if (state.sellUploadedPhotos.length >= 4) break;
+    try {
+      const dataUrl = await compressImageToDataUrl(file);
+      state.sellUploadedPhotos.push(dataUrl);
+    } catch (e) {}
+  }
+  input.value = '';
+  renderSellPhotoPreviews();
+}
+
+function removeSellPhoto(idx) {
+  state.sellUploadedPhotos.splice(idx, 1);
+  renderSellPhotoPreviews();
+}
+
+function renderSellPhotoPreviews() {
+  const container = document.getElementById('sellPhotoPreviews');
+  if (!container) return;
+  container.innerHTML = state.sellUploadedPhotos.map((src, i) => `
+    <div class="olx-photo-thumb">
+      <img src="${src}" alt="Upload ${i + 1}">
+      <button type="button" onclick="removeSellPhoto(${i})" style="position:absolute; top:2px; right:2px; background:rgba(0,0,0,0.75); color:#fff; border:none; border-radius:50%; width:18px; height:18px; font-size:11px; line-height:1; cursor:pointer;">✕</button>
+    </div>
+  `).join('');
+}
+
+// ==========================================================
+// OLX Real-Time Buyer-Seller Chat Engine (api/chat.php)
+// ==========================================================
+function getChatParticipant() {
+  if (state.user && (state.user.phone || state.user.email)) {
+    return {
+      name: state.user.name || 'Buyer',
+      phone: state.user.phone || state.user.email || '',
+      email: state.user.email || ''
+    };
+  }
+  const saved = JSON.parse(localStorage.getItem('mithra_chat_profile') || 'null');
+  return saved && saved.phone ? saved : null;
+}
+
+function saveGuestChatProfile(event, pendingPropId = null) {
+  event.preventDefault();
+  const form = event.target;
+  const name = (form.chatGuestName.value || '').trim();
+  const phone = (form.chatGuestPhone.value || '').trim();
+  if (!name || !phone) return;
+  localStorage.setItem('mithra_chat_profile', JSON.stringify({ name, phone }));
+  if (pendingPropId) openChatWithSeller(pendingPropId);
+  else openChatListModal();
+}
+
+function renderChatProfileGate(body, pendingPropId = null) {
+  body.innerHTML = `
+    <div style="text-align:center; padding:8px 4px 14px;">
+      <div style="font-size:36px; margin-bottom:6px;">💬</div>
+      <div style="font-size:15px; font-weight:800; color:#002F34; margin-bottom:4px;">உரையாட உங்கள் விவரத்தை உள்ளிடவும்</div>
+      <div style="font-size:12px; color:#6C8385;">Enter your name and mobile number to start chatting directly with sellers on mithraads.com</div>
+    </div>
+    <form onsubmit="saveGuestChatProfile(event, ${pendingPropId ? `'${pendingPropId}'` : 'null'})">
+      <div class="post-form-row">
+        <label>உங்கள் பெயர் (Your Name)*</label>
+        <input type="text" name="chatGuestName" required placeholder="உதா: கார்த்திக்">
+      </div>
+      <div class="post-form-row">
+        <label>மொபைல் எண் (Mobile Number)*</label>
+        <input type="tel" name="chatGuestPhone" required placeholder="உதா: +91 98765 43210">
+      </div>
+      <button type="submit" class="post-submit-btn">💬 உரையாடலைத் தொடங்கு (Start Chat)</button>
+    </form>
+  `;
+}
+
+async function openChatListModal() {
+  const modal = document.getElementById('olxChatModal');
+  const titleEl = document.getElementById('olxChatModalTitle');
+  const body = document.getElementById('olxChatModalBody');
+  if (!modal || !body) return;
+
+  if (titleEl) titleEl.textContent = '💬 உங்கள் உரையாடல்கள் (My Chats)';
+  modal.classList.add('active');
+
+  const me = getChatParticipant();
+  if (!me) {
+    renderChatProfileGate(body, null);
+    return;
+  }
+
+  body.innerHTML = `<div style="text-align:center; padding:32px; color:#6C8385; font-weight:700;">⏳ உரையாடல்கள் ஏற்றப்படுகின்றன...</div>`;
+  try {
+    const qs = `action=conversations&user_phone=${encodeURIComponent(me.phone)}&user_email=${encodeURIComponent(me.email || '')}`;
+    const res = await fetch(`api/chat.php?${qs}`);
+    const data = await res.json();
+    const convs = Array.isArray(data.conversations) ? data.conversations : [];
+    if (convs.length === 0) {
+      body.innerHTML = `
+        <div style="text-align:center; padding:32px 12px;">
+          <div style="font-size:40px; margin-bottom:8px;">💬</div>
+          <div style="font-size:14.5px; font-weight:800; color:#002F34; margin-bottom:4px;">இன்னும் உரையாடல்கள் இல்லை</div>
+          <div style="font-size:12.5px; color:#6C8385;">ஏதேனும் ஒரு விளம்பரத்தைத் திறந்து "Chat with Seller" என்பதை அழுத்தவும்.</div>
+        </div>
+      `;
+      return;
+    }
+
+    body.innerHTML = convs.map(c => `
+      <div class="olx-chat-conv-item" onclick="loadOlxConversation('${c.id}', '${escapeHtml(c.property_title || '').replace(/'/g, "\\'")}', '${escapeHtml(c.seller_name || 'Seller').replace(/'/g, "\\'")}', '${c.property_id || ''}', '${escapeHtml(c.seller_phone || '')}')">
+        <div style="width:42px; height:42px; border-radius:50%; background:#002F34; color:#FFCE32; display:flex; align-items:center; justify-content:center; font-weight:900; flex-shrink:0;">
+          ${escapeHtml((c.seller_name || 'S').charAt(0).toUpperCase())}
+        </div>
+        <div style="flex:1; min-width:0;">
+          <div style="display:flex; justify-content:space-between; gap:8px;">
+            <strong style="font-size:13.5px; color:#002F34; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(c.property_title || 'Listing')}</strong>
+            <span style="font-size:11px; color:#6C8385; flex-shrink:0;">${formatCardDate(c.last_message_time)}</span>
+          </div>
+          <div style="font-size:12px; color:#475569; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(c.last_message || 'Tap to view chat')}</div>
+        </div>
+      </div>
+    `).join('');
+  } catch (err) {
+    body.innerHTML = `<div style="padding:20px; color:#DC2626; font-weight:700;">Failed to load chats.</div>`;
+  }
+}
+
+async function openChatWithSeller(propId) {
+  closeModal('propertyDetailModal');
+  const prop = state.properties.find(p => p.id == propId);
+  if (!prop) return;
+
+  const modal = document.getElementById('olxChatModal');
+  const titleEl = document.getElementById('olxChatModalTitle');
+  const body = document.getElementById('olxChatModalBody');
+  if (!modal || !body) return;
+
+  const sellerName = prop.agent?.name || prop.sellerName || 'Seller';
+  const sellerPhone = prop.agent?.phone || '+919894174944';
+  if (titleEl) titleEl.textContent = `💬 ${sellerName}`;
+  modal.classList.add('active');
+
+  const me = getChatParticipant();
+  if (!me) {
+    renderChatProfileGate(body, propId);
+    return;
+  }
+
+  state.activeChatProp = {
+    id: prop.id,
+    title: prop.title,
+    price: formatPrice(prop.price, isMonthlyListing(prop)),
+    img: getPropertyImage(prop),
+    sellerName,
+    sellerPhone
+  };
+
+  await loadOlxConversation(null, prop.title, sellerName, prop.id, sellerPhone);
+}
+
+async function loadOlxConversation(convId, propTitle, sellerName, propId, sellerPhone) {
+  const modal = document.getElementById('olxChatModal');
+  const titleEl = document.getElementById('olxChatModalTitle');
+  const body = document.getElementById('olxChatModalBody');
+  if (!modal || !body) return;
+
+  const me = getChatParticipant();
+  if (!me) {
+    renderChatProfileGate(body, propId || null);
+    return;
+  }
+
+  state.activeChatConvId = convId || null;
+  if (!state.activeChatProp || state.activeChatProp.id != propId) {
+    const matched = state.properties.find(p => p.id == propId);
+    state.activeChatProp = {
+      id: propId || '',
+      title: propTitle || (matched ? matched.title : 'Listing'),
+      price: matched ? formatPrice(matched.price, isMonthlyListing(matched)) : '',
+      img: matched ? getPropertyImage(matched) : '/assets/images/olx_car.jpg',
+      sellerName: sellerName || 'Seller',
+      sellerPhone: sellerPhone || '+919894174944'
+    };
+  }
+  if (titleEl) titleEl.textContent = `💬 ${state.activeChatProp.sellerName}`;
+
+  body.innerHTML = `<div style="text-align:center; padding:32px; color:#6C8385; font-weight:700;">⏳ Loading chat...</div>`;
+  try {
+    const qs = convId
+      ? `action=messages&conversation_id=${encodeURIComponent(convId)}`
+      : `action=messages&property_id=${encodeURIComponent(state.activeChatProp.id)}&buyer_phone=${encodeURIComponent(me.phone)}`;
+    const res = await fetch(`api/chat.php?${qs}`);
+    const data = await res.json();
+    if (data.conversation_id) state.activeChatConvId = data.conversation_id;
+    renderOlxChatThread(body, Array.isArray(data.messages) ? data.messages : [], me);
+  } catch (err) {
+    renderOlxChatThread(body, [], me);
+  }
+}
+
+function renderOlxChatThread(body, messages, me) {
+  const pInfo = state.activeChatProp || {};
+  const quickReplies = [
+    'Is it still available?',
+    'What is your final price?',
+    'Where can I inspect it?'
+  ];
+
+  body.innerHTML = `
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#F7F8F9; border:1px solid #D8DFE0; border-radius:6px; padding:10px; margin-bottom:10px;">
+      <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+        <img src="${pInfo.img || '/assets/images/olx_car.jpg'}" style="width:46px; height:46px; object-fit:cover; border-radius:4px; flex-shrink:0;">
+        <div style="min-width:0;">
+          <div style="font-size:13px; font-weight:800; color:#002F34; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(pInfo.title || '')}</div>
+          ${pInfo.price ? `<div style="font-size:12.5px; font-weight:800; color:#059669;">${escapeHtml(pInfo.price)}</div>` : ''}
+        </div>
+      </div>
+      <button type="button" class="lang-btn" onclick="openChatListModal()">All Chats</button>
+    </div>
+
+    <div class="olx-chat-messages-box" id="olxChatMessagesBox">
+      ${messages.length === 0
+        ? `<div style="text-align:center; color:#6C8385; font-size:12.5px; margin:auto 0;">விற்பனையாளரிடம் கேள்வி கேளுங்கள் — உங்கள் செய்தி உடனே அனுப்பப்படும்.</div>`
+        : messages.map(m => {
+            const isMine = (m.sender_phone && me.phone && m.sender_phone === me.phone) || m.sender_role === 'buyer';
+            return `
+              <div class="olx-chat-bubble ${isMine ? 'mine' : 'theirs'}">
+                <div>${escapeHtml(m.message || '')}</div>
+                <div style="font-size:10px; opacity:0.7; margin-top:3px; text-align:right;">${escapeHtml(m.sender_name || '')}</div>
+              </div>
+            `;
+          }).join('')
+      }
+    </div>
+
+    <div style="display:flex; gap:6px; overflow-x:auto; padding:8px 0;">
+      ${quickReplies.map(qr => `<button type="button" class="subcat-chip" style="padding:5px 10px; font-size:11.5px;" onclick="document.getElementById('olxChatInput').value='${qr}'">${qr}</button>`).join('')}
+    </div>
+
+    <form onsubmit="sendOlxChatMessage(event)" style="display:flex; gap:8px; margin-top:4px;">
+      <input type="text" id="olxChatInput" required placeholder="Type a message..." style="flex:1; padding:10px 12px; border:1.5px solid #D8DFE0; border-radius:4px; font-size:13.5px;">
+      <button type="submit" style="background:#002F34; color:#FFCE32; border:none; border-radius:4px; padding:0 16px; font-weight:800; cursor:pointer;">Send ➤</button>
+    </form>
+  `;
+
+  const box = document.getElementById('olxChatMessagesBox');
+  if (box) box.scrollTop = box.scrollHeight;
+}
+
+async function sendOlxChatMessage(event) {
+  event.preventDefault();
+  const input = document.getElementById('olxChatInput');
+  const text = input ? input.value.trim() : '';
+  if (!text) return;
+
+  const me = getChatParticipant();
+  const pInfo = state.activeChatProp || {};
+  if (!me) return;
+
+  input.disabled = true;
+  try {
+    const res = await fetch('api/chat.php?action=send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        conversation_id: state.activeChatConvId,
+        property_id: pInfo.id || '',
+        property_title: pInfo.title || '',
+        buyer_name: me.name,
+        buyer_phone: me.phone,
+        seller_name: pInfo.sellerName || 'Seller',
+        seller_phone: pInfo.sellerPhone || '',
+        sender_phone: me.phone,
+        sender_name: me.name,
+        sender_role: 'buyer',
+        message: text
+      })
+    });
+    const data = await res.json();
+    if (data.success) {
+      if (data.conversation_id) state.activeChatConvId = data.conversation_id;
+      await loadOlxConversation(state.activeChatConvId, pInfo.title, pInfo.sellerName, pInfo.id, pInfo.sellerPhone);
+    } else {
+      alert(data.error || 'Failed to send message');
+      input.disabled = false;
+    }
+  } catch (err) {
+    alert('Failed to send message');
+    input.disabled = false;
+  }
+}
 
 
 

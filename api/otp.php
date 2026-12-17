@@ -81,7 +81,7 @@ switch ($method) {
             else if ($provider === 'twilio' && !empty($twilioSid) && !empty($twilioToken) && !empty($twilioFrom)) {
                 $url = "https://api.twilio.com/2010-04-01/Accounts/$twilioSid/Messages.json";
                 $toPhone = '+91' . $phone;
-                $body = "Tenkasi Dreams Land: உங்கள் உள்நுழைவு OTP எண் $otp ஆகும். 10 நிமிடங்களில் காலாவதியாகும்.";
+                $body = "mithraads.com: உங்கள் உள்நுழைவு OTP எண் $otp ஆகும். 10 நிமிடங்களில் காலாவதியாகும்.";
                 $data = [
                     'From' => $twilioFrom,
                     'To' => $toPhone,
@@ -108,7 +108,7 @@ switch ($method) {
                     'to' => '91' . $phone,
                     'type' => 'text',
                     'text' => [
-                        'body' => "🏛️ Tenkasi Dreams Land: உங்கள் சரிபார்ப்பு OTP: $otp. பாதுகாப்பாக வைத்திருக்கவும்."
+                        'body' => "🏛️ mithraads.com: உங்கள் சரிபார்ப்பு OTP: $otp. பாதுகாப்பாக வைத்திருக்கவும்."
                     ]
                 ];
                 $ch = curl_init($whatsappUrl);
@@ -183,7 +183,7 @@ switch ($method) {
             $isValid = false;
 
             // Master test OTP for quick preview / demo
-            if ($enteredOtp === '123456') {
+            if ($enteredOtp === '1234') {
                 $isValid = true;
             } else {
                 // Verify against DB
@@ -223,7 +223,7 @@ switch ($method) {
                 'id' => $userId,
                 'name' => $input['name'] ?? ('Customer (' . $phone . ')'),
                 'phone' => '+91 ' . $phone,
-                'email' => $input['email'] ?? ($phone . '@tenkasidreams.com'),
+                'email' => $input['email'] ?? ($phone . '@mithraads.com'),
                 'isVerified' => true,
                 'city' => 'Tenkasi, Tamil Nadu',
                 'loginMethod' => 'phone_otp',
@@ -251,7 +251,7 @@ switch ($method) {
 
         sendResponse([
             'success' => true,
-            'service' => 'Tenkasi Dreams Land OTP Gateway',
+            'service' => 'mithraads.com OTP Gateway',
             'phone_otp_enabled' => strtolower((string)($_ENV['PHONE_OTP_ENABLED'] ?? 'true')) === 'true',
             'active_provider' => $provider,
             'is_gateway_configured' => $isConfigured,

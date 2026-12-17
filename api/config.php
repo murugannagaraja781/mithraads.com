@@ -68,16 +68,16 @@ define('SUPER_ADMIN_USER', $_ENV['SUPER_ADMIN_USER'] ?? 'admin3');
 define('SUPER_ADMIN_PASS', $_ENV['SUPER_ADMIN_PASS'] ?? '000003');
 
 // White-Label Branding Constants
-define('APP_NAME', $_ENV['APP_NAME'] ?? 'Tenkasi Dreams Land');
-define('APP_TAGLINE', $_ENV['APP_TAGLINE'] ?? 'தென்காசி கனவுகள் - ரியல் எஸ்டேட் நிர்வாகம்');
+define('APP_NAME', $_ENV['APP_NAME'] ?? 'mithraads.com');
+define('APP_TAGLINE', $_ENV['APP_TAGLINE'] ?? 'mithraads.com - ரியல் எஸ்டேட் நிர்வாகம்');
 define('APP_LOGO_EMOJI', $_ENV['APP_LOGO_EMOJI'] ?? '🏛️');
 define('APP_LOGO_URL', $_ENV['APP_LOGO_URL'] ?? '');
 define('APP_FAVICON_URL', $_ENV['APP_FAVICON_URL'] ?? '');
 define('HERO_BANNER_URL', $_ENV['HERO_BANNER_URL'] ?? '');
 define('PRIMARY_COLOR', $_ENV['PRIMARY_COLOR'] ?? '#10B981');
 define('ACCENT_COLOR', $_ENV['ACCENT_COLOR'] ?? '#F59E0B');
-define('COMPANY_NAME', $_ENV['COMPANY_NAME'] ?? 'Tenkasi Dreams Real Estate Group');
-define('FOOTER_COPYRIGHT', $_ENV['FOOTER_COPYRIGHT'] ?? '© 2026 Tenkasi Dreams Land. All Rights Reserved.');
+define('COMPANY_NAME', $_ENV['COMPANY_NAME'] ?? 'mithraads.com');
+define('FOOTER_COPYRIGHT', $_ENV['FOOTER_COPYRIGHT'] ?? '© 2026 mithraads.com. All Rights Reserved.');
 
 // Contact & Support Details
 define('ADMIN_NAME', $_ENV['ADMIN_NAME'] ?? 'Murugan Nagarajan');

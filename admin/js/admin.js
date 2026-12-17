@@ -1,5 +1,5 @@
 /**
- * Tenkasi Dreams Land - Super Admin Web Application Controller
+ * mithraads.com - Super Admin Web Application Controller
  * Global Credentials: User: admin3 | Pass: 000003
  * Full White-Label & .ENV Branding Suite
  */
@@ -165,19 +165,23 @@ function renderStats(stats) {
 
   // Category counts
   if (stats.categories) {
-    setTxt('catCountHouse', stats.categories.House);
-    setTxt('catCountLand', stats.categories.Land);
-    setTxt('catCountFarmland', stats.categories.Farmland);
-    setTxt('catCountShop', stats.categories.Shop);
-    setTxt('catCountApartment', stats.categories.Apartment);
-    setTxt('catCountRental', stats.categories.Rental);
+    const keys = [
+      'House', 'Land', 'Farmland', 'Shop', 'Apartment', 'Rental',
+      'Cars', 'Bikes', 'Mobiles', 'Electronics', 'Jobs', 'Furniture',
+      'Commercial', 'Fashion', 'Hobbies', 'Pets', 'Services'
+    ];
+    keys.forEach(k => setTxt('catCount' + k, stats.categories[k]));
   }
 }
 
 function calculateLocalStats() {
   const total = AppState.properties.length;
   let active = 0, pending = 0, sold = 0, views = 0;
-  const cats = { House: 0, Land: 0, Farmland: 0, Shop: 0, Apartment: 0, Rental: 0 };
+  const cats = {
+    House: 0, Land: 0, Farmland: 0, Shop: 0, Apartment: 0, Rental: 0,
+    Cars: 0, Bikes: 0, Mobiles: 0, Electronics: 0, Jobs: 0, Furniture: 0,
+    Commercial: 0, Fashion: 0, Hobbies: 0, Pets: 0, Services: 0
+  };
 
   AppState.properties.forEach(p => {
     if (p.status === 'active') active++;
@@ -186,10 +190,21 @@ function calculateLocalStats() {
     views += (p.views || 0);
 
     const type = (p.propertyType || '').toLowerCase();
-    if (type.includes('house') || type.includes('villa')) cats.House++;
-    else if (type.includes('land') || type.includes('plot')) cats.Land++;
+    if (type === 'cars' || type === 'car') cats.Cars++;
+    else if (type.includes('bike') || type.includes('scooter') || type.includes('motorcycle')) cats.Bikes++;
+    else if (type.includes('mobile') || type.includes('phone') || type.includes('tablet')) cats.Mobiles++;
+    else if (type.includes('job')) cats.Jobs++;
+    else if (type.includes('electronic') || type.includes('appliance')) cats.Electronics++;
+    else if (type.includes('commercial vehicle') || type.includes('pickup') || type.includes('truck')) cats.Commercial++;
+    else if (type.includes('furniture')) cats.Furniture++;
+    else if (type.includes('fashion')) cats.Fashion++;
+    else if (type.includes('book') || type.includes('sport') || type.includes('hobbi')) cats.Hobbies++;
+    else if (type.includes('pet')) cats.Pets++;
+    else if (type.includes('service')) cats.Services++;
     else if (type.includes('farm') || type.includes('thottam')) cats.Farmland++;
-    else if (type.includes('shop') || type.includes('commercial')) cats.Shop++;
+    else if (type.includes('house') || type.includes('villa')) cats.House++;
+    else if (type.includes('land') || type.includes('plot')) cats.Land++;
+    else if (type.includes('shop') || type === 'commercial' || type.includes('office')) cats.Shop++;
     else if (type.includes('apartment') || type.includes('flat')) cats.Apartment++;
     else if (p.isRental || type.includes('rental') || type.includes('lease')) cats.Rental++;
     else cats.House++;
@@ -204,6 +219,30 @@ function calculateLocalStats() {
     buyerRequirementsTotal: AppState.requirements ? AppState.requirements.length : 0,
     categories: cats
   });
+}
+
+function matchesAdminCategory(p, cat) {
+  if (!cat || cat === 'all') return true;
+  const type = (p.propertyType || '').toLowerCase();
+  const c = cat.toLowerCase();
+  if (c === 'cars' || c === 'car') return type === 'cars' || type === 'car';
+  if (c === 'bikes') return type.includes('bike') || type.includes('scooter') || type.includes('motorcycle') || type.includes('cycle');
+  if (c === 'mobiles') return type.includes('mobile') || type.includes('phone') || type.includes('tablet');
+  if (c === 'electronics') return type.includes('electronic') || type.includes('appliance') || type.includes('laptop') || type.includes('tv');
+  if (c === 'commercial' || c === 'commercial vehicles') return type.includes('commercial vehicle') || type.includes('truck') || type.includes('pickup');
+  if (c === 'furniture') return type.includes('furniture');
+  if (c === 'fashion') return type.includes('fashion');
+  if (c === 'hobbies' || c === 'books & sports') return type.includes('book') || type.includes('sport') || type.includes('hobbi');
+  if (c === 'pets') return type.includes('pet');
+  if (c === 'services') return type.includes('service');
+  if (c === 'jobs') return type.includes('job');
+  if (c === 'house') return type.includes('house') || type.includes('villa');
+  if (c === 'land') return type.includes('land') || type.includes('plot');
+  if (c === 'farmland') return type.includes('farm') || type.includes('thottam');
+  if (c === 'shop') return !type.includes('commercial vehicle') && (type.includes('shop') || type === 'commercial' || type.includes('office'));
+  if (c === 'apartment') return type.includes('apartment') || type.includes('flat');
+  if (c === 'rental') return p.isRental || type.includes('rental') || type.includes('lease');
+  return type.includes(c);
 }
 
 /* ==================== PROPERTY MANAGEMENT ==================== */
@@ -231,17 +270,7 @@ function renderPropertiesTable() {
   let filtered = AppState.properties;
 
   if (AppState.activeCategory !== 'all') {
-    const cat = AppState.activeCategory.toLowerCase();
-    filtered = filtered.filter(p => {
-      const type = (p.propertyType || '').toLowerCase();
-      if (cat === 'house') return type.includes('house') || type.includes('villa');
-      if (cat === 'land') return type.includes('land') || type.includes('plot');
-      if (cat === 'farmland') return type.includes('farm') || type.includes('thottam');
-      if (cat === 'shop') return type.includes('shop') || type.includes('commercial') || type.includes('office');
-      if (cat === 'apartment') return type.includes('apartment') || type.includes('flat');
-      if (cat === 'rental') return p.isRental || type.includes('rental') || type.includes('lease');
-      return type.includes(cat);
-    });
+    filtered = filtered.filter(p => matchesAdminCategory(p, AppState.activeCategory));
   }
 
   if (AppState.activeStatus !== 'all') {
@@ -555,6 +584,7 @@ function openEditPropertyModal(id) {
 
   handleCategoryChange(p.propertyType || 'House');
 
+  if (document.getElementById('propRentalSubType')) document.getElementById('propRentalSubType').value = p.rentalSubType || '';
   if (document.getElementById('propBedrooms')) document.getElementById('propBedrooms').value = p.bedrooms || '';
   if (document.getElementById('propBathrooms')) document.getElementById('propBathrooms').value = p.bathrooms || '';
   if (document.getElementById('propFurnishing')) document.getElementById('propFurnishing').value = p.furnishingStatus || 'Unfurnished';
@@ -578,6 +608,39 @@ function handleCategoryChange(category) {
   if (!container) return;
 
   const cat = (category || '').toLowerCase();
+  const isRealEstate = !cat.includes('commercial vehicle') && (['house', 'villa', 'land', 'plot', 'farm', 'thottam', 'apartment', 'flat', 'rental', 'lease', 'shop', 'office'].some(k => cat.includes(k)) || cat === 'commercial');
+
+  const areaInput = document.getElementById('propAreaSqFt');
+  if (areaInput) {
+    areaInput.required = isRealEstate;
+    if (!isRealEstate && !areaInput.value) areaInput.value = '0';
+  }
+
+  if (!isRealEstate) {
+    container.innerHTML = `
+      <div style="font-weight:700; color:var(--accent-gold); margin-bottom:12px;">${getCategoryIcon(category)} OLX வகை விவரங்கள் (${escapeHtml(category)})</div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="form-label">உட்பிரிவு / மாடல் (Sub-Category / Brand)</label>
+          <input type="text" id="propRentalSubType" class="form-control" placeholder="எ.கா: Maruti Suzuki / Apple iPhone / Full Time">
+        </div>
+        <div class="form-group">
+          <label class="form-label">நிலை / தகுதி (Condition / Experience)</label>
+          <select id="propFurnishing" class="form-control">
+            <option value="Like New">Like New</option>
+            <option value="Good">Good</option>
+            <option value="Brand New">Brand New</option>
+            <option value="Fair">Fair</option>
+            <option value="Fresher & Experienced">Fresher & Experienced (Jobs)</option>
+          </select>
+        </div>
+      </div>
+      <div style="font-size:12px; color:var(--text-muted); margin-top:6px;">
+        💡 Year, KM, Storage, Shift போன்ற சிறப்பம்சங்களை கீழே <b>முக்கிய அடையாளம் / Specs (Landmark)</b> பெட்டியில் உள்ளிடவும்.
+      </div>
+    `;
+    return;
+  }
 
   if (cat.includes('shop') || cat.includes('commercial') || cat.includes('office')) {
     container.innerHTML = `
@@ -767,6 +830,7 @@ async function handlePropertySubmit(e) {
     customImageBase64: adminUploadedImages.length > 0 ? adminUploadedImages[0] : null,
   };
 
+  if (document.getElementById('propRentalSubType')) payload.rentalSubType = document.getElementById('propRentalSubType').value.trim();
   if (document.getElementById('propBedrooms')) payload.bedrooms = parseInt(document.getElementById('propBedrooms').value) || null;
   if (document.getElementById('propBathrooms')) payload.bathrooms = parseInt(document.getElementById('propBathrooms').value) || null;
   if (document.getElementById('propFurnishing')) payload.furnishingStatus = document.getElementById('propFurnishing').value;
@@ -1062,7 +1126,7 @@ function initRealtimeAdminStream() {
         fetchNotifications();
 
         if ('Notification' in window && Notification.permission === 'granted') {
-          new Notification('🚨 தென்காசி கனவுகள் - புதிய விளம்பரம்!', {
+          new Notification('🚨 mithraads.com - புதிய விளம்பரம்!', {
             body: `"${title}"${price} சரிபார்த்து அப்ரூவல் வழங்கவும்`,
             icon: '../assets/images/logo.png'
           });
@@ -1316,7 +1380,7 @@ function renderPendingApprovalsSection() {
             <div class="seller-contact-actions">
               ${cleanPhone ? `
                 <a href="tel:${cleanPhone}" class="btn-contact-quick btn-quick-call">📞 அழைக்க</a>
-                <a href="https://wa.me/91${cleanPhone}?text=${encodeURIComponent('வணக்கம், தென்காசி கனவுகள் மூலம் நீங்கள் பதிவிட்ட ' + p.title + ' விளம்பரம் தொடர்பாக அழைக்கிறோம்.')}" target="_blank" class="btn-contact-quick btn-quick-wa">💬 WhatsApp</a>
+                <a href="https://wa.me/91${cleanPhone}?text=${encodeURIComponent('வணக்கம், mithraads.com மூலம் நீங்கள் பதிவிட்ட ' + p.title + ' விளம்பரம் தொடர்பாக அழைக்கிறோம்.')}" target="_blank" class="btn-contact-quick btn-quick-wa">💬 WhatsApp</a>
               ` : ''}
             </div>
           </div>
@@ -1637,7 +1701,7 @@ function openPropertyInspectModal(id) {
       <div style="display:flex; gap:10px;">
         ${cleanPhone ? `
           <a href="tel:${cleanPhone}" class="btn btn-emerald" style="padding:6px 14px; font-size:12px; text-decoration:none;">📞 உடனே அழைக்க</a>
-          <a href="https://wa.me/91${cleanPhone}?text=${encodeURIComponent('வணக்கம் ' + sellerName + ', தென்காசி கனவுகள் தளம் மூலம் நீங்கள் பதிவிட்ட ' + p.title + ' விளம்பரம் தொடர்பாக தொடர்பு கொள்கிறோம்.')}" target="_blank" class="btn" style="background:#25d366; color:#fff; padding:6px 14px; font-size:12px; text-decoration:none;">💬 WhatsApp</a>
+          <a href="https://wa.me/91${cleanPhone}?text=${encodeURIComponent('வணக்கம் ' + sellerName + ', mithraads.com தளம் மூலம் நீங்கள் பதிவிட்ட ' + p.title + ' விளம்பரம் தொடர்பாக தொடர்பு கொள்கிறோம்.')}" target="_blank" class="btn" style="background:#25d366; color:#fff; padding:6px 14px; font-size:12px; text-decoration:none;">💬 WhatsApp</a>
         ` : ''}
       </div>
     </div>
@@ -1867,8 +1931,8 @@ async function fetchEnvConfig() {
 function applyWhiteLabelBranding(cfg) {
   if (!cfg) return;
 
-  const appName = cfg.APP_NAME || 'Tenkasi Dreams Land';
-  const appTagline = cfg.APP_TAGLINE || 'தென்காசி கனவுகள் - ரியல் எஸ்டேட் நிர்வாகம்';
+  const appName = cfg.APP_NAME || 'mithraads.com';
+  const appTagline = cfg.APP_TAGLINE || 'mithraads.com - ரியல் எஸ்டேட் நிர்வாகம்';
   const emoji = cfg.APP_LOGO_EMOJI || '🏛️';
   const logoUrl = cfg.APP_LOGO_URL;
 
@@ -1944,6 +2008,7 @@ function populateEnvForm(cfg) {
   setVal('env_APP_LOGO_EMOJI', cfg.APP_LOGO_EMOJI || '🏛️');
   setVal('env_APP_LOGO_URL', cfg.APP_LOGO_URL);
   setVal('env_HERO_BANNER_URL', cfg.HERO_BANNER_URL);
+  updateBannerPreview(cfg.HERO_BANNER_URL);
   setVal('env_PRIMARY_COLOR', cfg.PRIMARY_COLOR || '#10B981');
   setVal('env_PRIMARY_COLOR_PICKER', cfg.PRIMARY_COLOR || '#10B981');
   setVal('env_ACCENT_COLOR', cfg.ACCENT_COLOR || '#F59E0B');
@@ -2006,6 +2071,20 @@ function toggleEnvEditorView(mode) {
   }
 }
 
+function updateBannerPreview(url) {
+  const img = document.getElementById('heroBannerPreviewImg');
+  if (!img) return;
+  const clean = (url || '').trim();
+  img.src = clean || '../assets/images/hero_banner.png?t=' + Date.now();
+}
+
+function resetHeroBannerToDefault() {
+  const input = document.getElementById('env_HERO_BANNER_URL');
+  if (input) input.value = '';
+  updateBannerPreview('');
+  saveEnvForm();
+}
+
 async function handleBrandImageUpload(fileInput, type) {
   if (!fileInput.files || !fileInput.files[0]) return;
   const file = fileInput.files[0];
@@ -2029,6 +2108,7 @@ async function handleBrandImageUpload(fileInput, type) {
           document.getElementById('env_APP_LOGO_URL').value = data.url;
         } else if (type === 'banner') {
           document.getElementById('env_HERO_BANNER_URL').value = data.url;
+          updateBannerPreview(data.url);
         }
         await fetchEnvConfig();
       } else {
@@ -2588,15 +2668,16 @@ function formatDateTime(dateStr) {
 
 function formatTamilPrice(price, type) {
   if (!price || price === 0) return 'விலை விவரம் கேட்கவும்';
-  const isMonthly = (type || '').toLowerCase().includes('rental');
+  const lowType = (type || '').toLowerCase();
+  const isMonthly = lowType.includes('rental') || lowType.includes('lease') || lowType.includes('job');
   const symbol = AppState.envConfig && AppState.envConfig.CURRENCY_SYMBOL ? AppState.envConfig.CURRENCY_SYMBOL : '₹';
-  
+
   if (price >= 10000000) {
     return symbol + (price / 10000000).toFixed(2) + ' கோடி' + (isMonthly ? '/மாதம்' : '');
   } else if (price >= 100000) {
     return symbol + (price / 100000).toFixed(2) + ' லட்சம்' + (isMonthly ? '/மாதம்' : '');
   } else {
-    return symbol + price.toLocaleString('en-IN') + (isMonthly ? '/மாதம்' : '');
+    return symbol + Number(price).toLocaleString('en-IN') + (isMonthly ? '/மாதம்' : '');
   }
 }
 
@@ -2619,15 +2700,30 @@ function formatIndianCurrency(amount) {
   return symbol + Math.round(amount).toLocaleString('en-IN');
 }
 
+const ADMIN_CATEGORY_ICONS = [
+  { keys: ['commercial vehicle', 'truck', 'pickup', 'auto', 'tractor', 'spare'], icon: '🚚' },
+  { keys: ['bike', 'scooter', 'motorcycle', 'cycle'], icon: '🏍️' },
+  { keys: ['car'], icon: '🚗' },
+  { keys: ['mobile', 'phone', 'tablet'], icon: '📱' },
+  { keys: ['electronic', 'appliance', 'laptop', 'tv', 'fridge', 'camera'], icon: '💻' },
+  { keys: ['job', 'hiring'], icon: '💼' },
+  { keys: ['furniture', 'sofa', 'bed'], icon: '🛋️' },
+  { keys: ['fashion', 'watch', 'shoe'], icon: '⌚' },
+  { keys: ['book', 'sport', 'hobbi', 'gym', 'guitar'], icon: '🎸' },
+  { keys: ['pet', 'dog', 'bird', 'fish'], icon: '🐾' },
+  { keys: ['service', 'repair'], icon: '🛠️' },
+  { keys: ['house', 'villa'], icon: '🏡' },
+  { keys: ['land', 'plot'], icon: '📐' },
+  { keys: ['farm', 'thottam'], icon: '🌴' },
+  { keys: ['shop', 'commercial', 'office'], icon: '🏪' },
+  { keys: ['apartment', 'flat'], icon: '🏢' },
+  { keys: ['rental', 'lease'], icon: '🔑' }
+];
+
 function getCategoryIcon(type) {
   const t = (type || '').toLowerCase();
-  if (t.includes('house') || t.includes('villa')) return '🏡';
-  if (t.includes('land') || t.includes('plot')) return '📐';
-  if (t.includes('farm') || t.includes('thottam')) return '🌴';
-  if (t.includes('shop') || t.includes('commercial') || t.includes('office')) return '🏪';
-  if (t.includes('apartment') || t.includes('flat')) return '🏢';
-  if (t.includes('rental') || t.includes('lease')) return '🔑';
-  return '🏠';
+  const match = ADMIN_CATEGORY_ICONS.find(item => item.keys.some(k => t.includes(k)));
+  return match ? match.icon : '🛒';
 }
 
 function escapeHtml(str) {
@@ -3352,7 +3448,7 @@ function renderActivitiesTable(list) {
           <div style="display:flex; gap:6px; flex-wrap:nowrap;">
             ${cleanUserPhone ? `
               <a href="tel:${cleanUserPhone}" class="btn btn-secondary" style="padding:4px 8px; font-size:11px;" title="Call Buyer">📞</a>
-              <a href="https://wa.me/91${cleanUserPhone}?text=${encodeURIComponent('வணக்கம் ' + uName + ', தென்காசி கனவுகள் மூலம் நீங்கள் பார்த்த ' + propTitle + ' தொடர்பாக அழைக்கிறோம்.')}" target="_blank" class="btn btn-emerald" style="padding:4px 8px; font-size:11px;" title="WhatsApp Buyer">💬</a>
+              <a href="https://wa.me/91${cleanUserPhone}?text=${encodeURIComponent('வணக்கம் ' + uName + ', mithraads.com மூலம் நீங்கள் பார்த்த ' + propTitle + ' தொடர்பாக அழைக்கிறோம்.')}" target="_blank" class="btn btn-emerald" style="padding:4px 8px; font-size:11px;" title="WhatsApp Buyer">💬</a>
             ` : '-'}
           </div>
         </td>
@@ -3516,7 +3612,7 @@ function renderLiveUsersTable() {
             </button>
             ${cleanPhone ? `
               <a href="tel:${cleanPhone}" class="btn btn-secondary" style="padding:5px 8px; font-size:11.5px;" title="நேரடி அழைப்பு">📞</a>
-              <a href="https://wa.me/91${cleanPhone}?text=${encodeURIComponent('வணக்கம் ' + (u.user_name || '') + ', தென்காசி கனவுகள் தளத்திலிருந்து தொடர்பு கொள்கிறோம்.')}" target="_blank" class="btn btn-emerald" style="padding:5px 8px; font-size:11.5px;" title="WhatsApp செய்தி">💬</a>
+              <a href="https://wa.me/91${cleanPhone}?text=${encodeURIComponent('வணக்கம் ' + (u.user_name || '') + ', mithraads.com தளத்திலிருந்து தொடர்பு கொள்கிறோம்.')}" target="_blank" class="btn btn-emerald" style="padding:5px 8px; font-size:11.5px;" title="WhatsApp செய்தி">💬</a>
             ` : ''}
           </div>
         </td>
@@ -3671,8 +3767,8 @@ function closeApkDownloadModal() {
 
 function copyApkDownloadLink(type) {
   const url = type === 'admin' 
-    ? 'https://ads.navanagari.com/AdsAdmin.apk' 
-    : 'https://ads.navanagari.com/Ads.apk';
+    ? 'https://mithraads.com/AdsAdmin.apk' 
+    : 'https://mithraads.com/Ads.apk';
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(url).then(() => {
       showToast('APK நேரடி பதிவிறக்க இணைப்பு நகலெடுக்கப்பட்டது! (Link copied)', 'success');

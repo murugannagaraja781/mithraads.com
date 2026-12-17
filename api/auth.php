@@ -28,7 +28,7 @@ if ($method === 'POST') {
                 'id' => 'admin_super_1',
                 'username' => SUPER_ADMIN_USER,
                 'role' => 'Super Admin',
-                'name' => 'Tenkasi Dreams Administrator',
+                'name' => 'mithraads.com Administrator',
                 'avatar' => 'admin_avatar',
                 'permissions' => ['all', 'manage_properties', 'verify_ads', 'manage_requirements', 'view_analytics', 'delete_ads']
             ]
@@ -51,7 +51,7 @@ if ($method === 'POST') {
             'user' => [
                 'username' => SUPER_ADMIN_USER,
                 'role' => 'Super Admin',
-                'name' => 'Tenkasi Dreams Administrator'
+                'name' => 'mithraads.com Administrator'
             ]
         ], 200);
     } else {

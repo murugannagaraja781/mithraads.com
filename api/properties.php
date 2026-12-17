@@ -22,7 +22,7 @@ function getPropertiesData() {
                             $decoded = base64_decode($cleanBase64);
                             $filename = 'prop_' . preg_replace('/[^a-zA-Z0-9_-]/', '', $r['id'] ?? 'unknown') . '_img.jpg';
                             @file_put_contents($uploadDir . '/' . $filename, $decoded);
-                            $serverHost = $_SERVER['HTTP_HOST'] ?? 'ads.navanagari.com';
+                            $serverHost = $_SERVER['HTTP_HOST'] ?? 'mithraads.com';
                             $publicUrl = 'https://' . $serverHost . '/api/uploads/props/' . $filename;
                             $rawImageUrls = [$publicUrl];
                             try {
@@ -43,7 +43,7 @@ function getPropertiesData() {
                                 $decoded = base64_decode($cleanBase64);
                                 $filename = 'prop_' . preg_replace('/[^a-zA-Z0-9_-]/', '', $r['id'] ?? 'unknown') . '_' . $idx . '.jpg';
                                 @file_put_contents($uploadDir . '/' . $filename, $decoded);
-                                $serverHost = $_SERVER['HTTP_HOST'] ?? 'ads.navanagari.com';
+                                $serverHost = $_SERVER['HTTP_HOST'] ?? 'mithraads.com';
                                 $publicUrl = 'https://' . $serverHost . '/api/uploads/props/' . $filename;
                                 $updatedArray[] = $publicUrl;
                                 $hasBase64 = true;
@@ -149,7 +149,10 @@ function savePropertyToDb($prop) {
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON DUPLICATE KEY UPDATE 
                 `title`=VALUES(`title`), `description`=VALUES(`description`), `price`=VALUES(`price`),
-                `location`=VALUES(`location`), `status`=VALUES(`status`), `isVerified`=VALUES(`isVerified`),
+                `location`=VALUES(`location`), `propertyType`=VALUES(`propertyType`), `landmark`=VALUES(`landmark`),
+                `landFeatures`=VALUES(`landFeatures`), `rentalSubType`=VALUES(`rentalSubType`),
+                `furnishingStatus`=VALUES(`furnishingStatus`), `approvalType`=VALUES(`approvalType`),
+                `imageUrls`=VALUES(`imageUrls`), `status`=VALUES(`status`), `isVerified`=VALUES(`isVerified`),
                 `isFeatured`=VALUES(`isFeatured`), `isPremium`=VALUES(`isPremium`), `views`=VALUES(`views`), `enquiries`=VALUES(`enquiries`)";
         
         $stmt = $pdo->prepare($sql);
@@ -203,7 +206,7 @@ function savePropertyToDb($prop) {
             $agent['name'] ?? $prop['sellerName'] ?? 'Direct Owner',
             $agent['agencyName'] ?? 'நேரடி உரிமையாளர் (Direct Owner)',
             $agent['phone'] ?? $prop['sellerPhone'] ?? '',
-            $agent['email'] ?? $prop['sellerEmail'] ?? 'user@tenkasidreams.com',
+            $agent['email'] ?? $prop['sellerEmail'] ?? 'user@mithraads.com',
             $prop['postedDate'] ?? date('Y-m-d H:i:s'),
             $prop['status'] ?? 'active',
             !empty($prop['isFavorite']) ? 1 : 0,
@@ -310,7 +313,7 @@ function processPropertyImage($input, $propertyId) {
     if (!file_exists($uploadDir)) {
         @mkdir($uploadDir, 0777, true);
     }
-    $serverHost = $_SERVER['HTTP_HOST'] ?? 'ads.navanagari.com';
+    $serverHost = $_SERVER['HTTP_HOST'] ?? 'mithraads.com';
     $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? 'https' : 'https';
     $cleanId = preg_replace('/[^a-zA-Z0-9_-]/', '', $propertyId);
 
@@ -396,15 +399,35 @@ switch ($method) {
         // Search & Filter
         $filtered = $properties;
 
-        // Category filter
+        // Category filter (Supports all 12 OLX categories + Real Estate sub-categories)
         if (!empty($_GET['category']) && $_GET['category'] !== 'all') {
-            $cat = strtolower($_GET['category']);
+            $cat = strtolower(trim($_GET['category']));
             $filtered = array_filter($filtered, function ($p) use ($cat) {
                 $type = strtolower($p['propertyType'] ?? '');
+                if ($cat === 'properties' || $cat === 'property') {
+                    return str_contains($type, 'house') || str_contains($type, 'villa') ||
+                           str_contains($type, 'land') || str_contains($type, 'plot') ||
+                           str_contains($type, 'farm') || str_contains($type, 'thottam') ||
+                           str_contains($type, 'shop') || str_contains($type, 'office') ||
+                           str_contains($type, 'apartment') || str_contains($type, 'flat') ||
+                           str_contains($type, 'rental') || str_contains($type, 'lease') ||
+                           str_contains($type, 'propert') || ($type === 'commercial');
+                }
+                if ($cat === 'cars' || $cat === 'car') return $type === 'cars' || $type === 'car';
+                if ($cat === 'bikes' || $cat === 'bike') return str_contains($type, 'bike') || str_contains($type, 'scooter') || str_contains($type, 'motorcycle') || str_contains($type, 'cycle');
+                if ($cat === 'mobiles' || $cat === 'mobile') return str_contains($type, 'mobile') || str_contains($type, 'phone') || str_contains($type, 'tablet');
+                if ($cat === 'electronics') return str_contains($type, 'electronic') || str_contains($type, 'appliance') || str_contains($type, 'laptop') || str_contains($type, 'tv');
+                if ($cat === 'commercial' || $cat === 'commercial vehicles') return str_contains($type, 'commercial vehicle') || str_contains($type, 'truck') || str_contains($type, 'pickup') || str_contains($type, 'tractor');
+                if ($cat === 'furniture') return str_contains($type, 'furniture') || str_contains($type, 'sofa');
+                if ($cat === 'fashion') return str_contains($type, 'fashion');
+                if ($cat === 'hobbies' || $cat === 'books' || $cat === 'books & sports') return str_contains($type, 'book') || str_contains($type, 'sport') || str_contains($type, 'hobbi');
+                if ($cat === 'pets' || $cat === 'pet') return str_contains($type, 'pet');
+                if ($cat === 'services' || $cat === 'service') return str_contains($type, 'service');
+                if ($cat === 'jobs' || $cat === 'job') return str_contains($type, 'job');
                 if ($cat === 'house' || $cat === 'villa') return str_contains($type, 'house') || str_contains($type, 'villa');
                 if ($cat === 'land' || $cat === 'plot' || $cat === 'plots') return $type === 'land' || str_contains($type, 'land') || str_contains($type, 'plot');
                 if ($cat === 'farmland' || $cat === 'thottam' || $cat === 'farm land') return str_contains($type, 'farm') || str_contains($type, 'thottam');
-                if ($cat === 'shop' || $cat === 'commercial') return str_contains($type, 'shop') || str_contains($type, 'commercial') || str_contains($type, 'office');
+                if ($cat === 'shop') return str_contains($type, 'shop') || $type === 'commercial' || str_contains($type, 'office');
                 if ($cat === 'apartment' || $cat === 'flat') return str_contains($type, 'apartment') || str_contains($type, 'flat');
                 if ($cat === 'rental' || $cat === 'lease') return ($p['isRental'] ?? false) || str_contains($type, 'rental') || str_contains($type, 'lease');
                 return str_contains($type, $cat);
@@ -472,6 +495,8 @@ switch ($method) {
                        str_contains(strtolower($p['location'] ?? ''), $q) ||
                        str_contains(strtolower($p['city'] ?? ''), $q) ||
                        str_contains(strtolower($p['description'] ?? ''), $q) ||
+                       str_contains(strtolower($p['landmark'] ?? ''), $q) ||
+                       str_contains(strtolower($p['rentalSubType'] ?? ''), $q) ||
                        str_contains(strtolower($p['propertyType'] ?? ''), $q);
             });
         }
@@ -493,7 +518,7 @@ switch ($method) {
         if (empty($_GET['id'])) {
             $uploadDir = __DIR__ . '/uploads/props';
             if (!file_exists($uploadDir)) @mkdir($uploadDir, 0777, true);
-            $serverHost = $_SERVER['HTTP_HOST'] ?? 'ads.navanagari.com';
+            $serverHost = $_SERVER['HTTP_HOST'] ?? 'mithraads.com';
 
             foreach ($pagedList as &$item) {
                 unset($item['customImageBase64']);
@@ -647,8 +672,7 @@ switch ($method) {
         $isUserPosted = $isUserSubmission ? true : (bool)($input['isUserPosted'] ?? false);
 
         $posterType = trim($input['posterType'] ?? ($fromAdmin ? 'Super Admin' : 'Direct Owner'));
-        $isOwner = (stripos($posterType, 'Owner') !== false);
-        $isPremium = isset($input['isPremium']) ? (bool)$input['isPremium'] : ($isOwner ? true : false);
+        $isPremium = isset($input['isPremium']) ? (bool)$input['isPremium'] : false;
 
         // Process property image (Base64 -> Public File URL)
         $imgResult = processPropertyImage($input, $newId);
@@ -710,9 +734,9 @@ switch ($method) {
             'agent' => [
                 'id' => $isUserSubmission ? ('user_' . time()) : 'admin_agent',
                 'name' => $sellerName,
-                'agencyName' => $isUserSubmission ? 'நேரடி உரிமையாளர் (Direct Owner)' : 'Tenkasi Dreams Land',
+                'agencyName' => $isUserSubmission ? 'நேரடி உரிமையாளர் (Direct Owner)' : 'mithraads.com',
                 'phone' => $sellerPhone,
-                'email' => !empty($sellerEmail) ? $sellerEmail : ($fromAdmin ? 'tenkasidreams@gmail.com' : 'user@tenkasidreams.com')
+                'email' => !empty($sellerEmail) ? $sellerEmail : ($fromAdmin ? 'tenkasidreams@gmail.com' : 'user@mithraads.com')
             ],
             'postedDate' => date('c'),
             'status' => $status,

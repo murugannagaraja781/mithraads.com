@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MithraAds" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#002F34</item>
+        <item name="colorPrimaryDark">#002F34</item>
+        <item name="colorAccent">#23E5DB</item>
+        <item name="android:statusBarColor">#002F34</item>
+        <item name="android:windowBackground">#FFFFFF</item>
+    </style>
+</resources>

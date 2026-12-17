@@ -1,0 +1,25 @@
+{
+  "name": "mithraads.com — Buy & Sell Marketplace",
+  "short_name": "mithraads",
+  "description": "Buy & Sell Cars, Bikes, Mobiles, Electronics, Properties, Furniture & Jobs across Tamil Nadu.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#002F34",
+  "icons": [
+    {
+      "src": "/assets/images/icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/images/icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

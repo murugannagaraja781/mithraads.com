@@ -75,6 +75,10 @@ function saveEnvFile($path, $v) {
     file_put_contents($path, $content);
 }
 
+if (basename($_SERVER['SCRIPT_FILENAME'] ?? $_SERVER['PHP_SELF'] ?? '') !== 'env.php') {
+    return;
+}
+
 switch ($method) {
     case 'GET':
         $envData = loadEnvFile($envPath);
@@ -164,7 +168,7 @@ switch ($method) {
                     $filename = $type . '_' . time() . '.' . $ext;
                     $targetPath = UPLOADS_DIR . '/' . $filename;
                     if (move_uploaded_file($file['tmp_name'], $targetPath)) {
-                        $relativeUrl = '../api/uploads/' . $filename;
+                        $relativeUrl = '/api/uploads/' . $filename;
                         
                         // Auto-update .env with new image URL
                         $current = loadEnvFile($envPath);
@@ -190,7 +194,7 @@ switch ($method) {
                     $data = base64_decode($data);
                     $filename = $type . '_' . time() . '.' . $ext;
                     file_put_contents(UPLOADS_DIR . '/' . $filename, $data);
-                    $relativeUrl = '../api/uploads/' . $filename;
+                    $relativeUrl = '/api/uploads/' . $filename;
 
                     $current = loadEnvFile($envPath);
                     if ($type === 'logo') $current['APP_LOGO_URL'] = $relativeUrl;
