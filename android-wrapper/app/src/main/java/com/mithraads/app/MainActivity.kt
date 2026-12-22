@@ -85,6 +85,14 @@ class MainActivity : AppCompatActivity() {
         CookieManager.getInstance().setAcceptCookie(true)
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true)
 
+        val prefs = getSharedPreferences("mithra_app_prefs", MODE_PRIVATE)
+        val isEnglishMigrated = prefs.getBoolean("english_default_v21_done", false)
+        val isUserFlavor = !BuildConfig.APPLICATION_ID.endsWith(".admin")
+
+        if (!isEnglishMigrated) {
+            webView.clearCache(true)
+        }
+
         webView.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
@@ -96,6 +104,7 @@ class MainActivity : AppCompatActivity() {
             useWideViewPort = true
             javaScriptCanOpenWindowsAutomatically = true
             setSupportMultipleWindows(true)
+            cacheMode = WebSettings.LOAD_DEFAULT
             mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
             // Strip "; wv" so Google Sign-In works smoothly inside Android WebView
             userAgentString = userAgentString.replace("; wv", "")
@@ -115,6 +124,9 @@ class MainActivity : AppCompatActivity() {
             override fun onPageFinished(view: WebView?, url: String?) {
                 swipeRefresh.isRefreshing = false
                 progressBar.visibility = View.GONE
+                if (!prefs.getBoolean("english_default_v21_done", false) && !url.isNullOrBlank() && url.startsWith("https://mithraads.com")) {
+                    prefs.edit().putBoolean("english_default_v21_done", true).apply()
+                }
                 super.onPageFinished(view, url)
             }
 
@@ -228,7 +240,13 @@ class MainActivity : AppCompatActivity() {
         })
 
         if (savedInstanceState == null) {
-            webView.loadUrl(BuildConfig.START_URL)
+            val initialUrl = if (!isEnglishMigrated && isUserFlavor) {
+                val sep = if (BuildConfig.START_URL.contains("?")) "&" else "?"
+                "${BuildConfig.START_URL}${sep}lang=en"
+            } else {
+                BuildConfig.START_URL
+            }
+            webView.loadUrl(initialUrl)
         } else {
             webView.restoreState(savedInstanceState)
         }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mithraads-olx-v1';
+const CACHE_NAME = 'mithraads-v3';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

@@ -1,7 +1,7 @@
 <?php
 /**
- * mithraads.com - Full OLX All-Category Classifieds Seeder
- * Seeds realistic OLX listings across Cars, Bikes, Mobiles, Electronics, Furniture,
+ * mithraads.com - Full Marketplace All-Category Classifieds Seeder
+ * Seeds realistic classified listings across Cars, Bikes, Mobiles, Electronics, Furniture,
  * Commercial Vehicles, Jobs, Fashion, Books/Sports, Pets, and Services.
  */
 
@@ -12,7 +12,7 @@ require_once __DIR__ . '/config.php';
 
 $pdo = getDbConnection();
 
-$olxAds = [
+$marketplaceAds = [
     [
         'id' => 'olx_car_swift_01',
         'title' => 'Maruti Suzuki Swift VXi 2021 - Well Maintained Single Owner',
@@ -27,11 +27,11 @@ $olxAds = [
         'approvalType' => '1st Owner • TN76',
         'landFeatures' => ['Brand: Maruti Suzuki', 'Model Year: 2021', 'KM Driven: 38,000 km', 'Fuel: Petrol', 'Transmission: Manual', 'Owners: 1st Owner'],
         'posterType' => 'Direct Owner',
-        'contactPhone' => '+91 98941 74944',
-        'sellerName' => 'கார்த்திக் ராஜா (Karthik)',
-        'sellerPhone' => '+91 98941 74944',
+        'contactPhone' => '+91 99421 01990',
+        'sellerName' => 'Karthik Raja',
+        'sellerPhone' => '+91 99421 01990',
         'imageKeys' => ['olx_car'],
-        'imageUrls' => ['/assets/images/olx_car.jpg'],
+        'imageUrls' => ['/assets/images/cat_car.jpg'],
         'status' => 'active',
         'isVerified' => true,
         'isFeatured' => true,
@@ -54,11 +54,11 @@ $olxAds = [
         'approvalType' => '1st Owner • Sunroof',
         'landFeatures' => ['Brand: Hyundai', 'Model Year: 2020', 'KM Driven: 52,000 km', 'Fuel: Diesel', 'Transmission: Manual', 'Owners: 1st Owner'],
         'posterType' => 'Direct Owner',
-        'contactPhone' => '+91 98941 74944',
-        'sellerName' => 'அருண் பிரசாத் (Arun)',
-        'sellerPhone' => '+91 98941 74944',
+        'contactPhone' => '+91 99421 01990',
+        'sellerName' => 'Arun Prasad',
+        'sellerPhone' => '+91 99421 01990',
         'imageKeys' => ['olx_car'],
-        'imageUrls' => ['/assets/images/olx_car.jpg'],
+        'imageUrls' => ['/assets/images/cat_car.jpg'],
         'status' => 'active',
         'isVerified' => true,
         'isFeatured' => false,
@@ -81,11 +81,11 @@ $olxAds = [
         'approvalType' => 'Bill & Box Available',
         'landFeatures' => ['Brand: Apple iPhone', 'Storage: 256 GB', 'Battery Health: 92%', 'Condition: Like New', 'Accessories: Original Box & Bill'],
         'posterType' => 'Direct Owner',
-        'contactPhone' => '+91 98941 74944',
-        'sellerName' => 'தினேஷ் குமார் (Dinesh)',
-        'sellerPhone' => '+91 98941 74944',
+        'contactPhone' => '+91 99421 01990',
+        'sellerName' => 'Dinesh Kumar',
+        'sellerPhone' => '+91 99421 01990',
         'imageKeys' => ['olx_mobile'],
-        'imageUrls' => ['/assets/images/olx_mobile.jpg'],
+        'imageUrls' => ['/assets/images/cat_mobile.jpg'],
         'status' => 'active',
         'isVerified' => true,
         'isFeatured' => true,
@@ -108,11 +108,11 @@ $olxAds = [
         'approvalType' => '5G Unlocked',
         'landFeatures' => ['Brand: Samsung', 'RAM: 12 GB', 'Storage: 256 GB', 'Condition: Like New', 'Condition Note: With S-Pen & Cover'],
         'posterType' => 'Direct Owner',
-        'contactPhone' => '+91 98941 74944',
-        'sellerName' => 'பிரவீன் (Praveen)',
-        'sellerPhone' => '+91 98941 74944',
+        'contactPhone' => '+91 99421 01990',
+        'sellerName' => 'Praveen',
+        'sellerPhone' => '+91 99421 01990',
         'imageKeys' => ['olx_mobile'],
-        'imageUrls' => ['/assets/images/olx_mobile.jpg'],
+        'imageUrls' => ['/assets/images/cat_mobile.jpg'],
         'status' => 'active',
         'isVerified' => true,
         'isFeatured' => false,
@@ -135,11 +135,11 @@ $olxAds = [
         'approvalType' => '1st Owner • Dual ABS',
         'landFeatures' => ['Brand: Royal Enfield', 'Model Year: 2022', 'KM Driven: 14,500 km', 'Type: Motorcycles', 'ABS: Dual Channel ABS'],
         'posterType' => 'Direct Owner',
-        'contactPhone' => '+91 98941 74944',
-        'sellerName' => 'செந்தில் குமார் (Senthil)',
-        'sellerPhone' => '+91 98941 74944',
+        'contactPhone' => '+91 99421 01990',
+        'sellerName' => 'Senthil Kumar',
+        'sellerPhone' => '+91 99421 01990',
         'imageKeys' => ['olx_bike'],
-        'imageUrls' => ['/assets/images/olx_bike.jpg'],
+        'imageUrls' => ['/assets/images/cat_bike.jpg'],
         'status' => 'active',
         'isVerified' => true,
         'isFeatured' => true,
@@ -162,11 +162,11 @@ $olxAds = [
         'approvalType' => 'Original Charger & Bill',
         'landFeatures' => ['Category: Laptops & TV', 'Processor: Apple M2', 'Memory: 16GB / 256GB SSD', 'Condition: Barely Used'],
         'posterType' => 'Direct Owner',
-        'contactPhone' => '+91 98941 74944',
-        'sellerName' => 'விக்னேஷ் (Vignesh)',
-        'sellerPhone' => '+91 98941 74944',
+        'contactPhone' => '+91 99421 01990',
+        'sellerName' => 'Vignesh',
+        'sellerPhone' => '+91 99421 01990',
         'imageKeys' => ['olx_electronics'],
-        'imageUrls' => ['/assets/images/olx_electronics.jpg'],
+        'imageUrls' => ['/assets/images/cat_electronics.jpg'],
         'status' => 'active',
         'isVerified' => true,
         'isFeatured' => true,
@@ -189,11 +189,11 @@ $olxAds = [
         'approvalType' => 'Home Pickup Ready',
         'landFeatures' => ['Material: Pure Teak Wood', 'Seating: 5 Seater L-Shape', 'Includes: Center Teak Table', 'Condition: 8 Months Old'],
         'posterType' => 'Direct Owner',
-        'contactPhone' => '+91 98941 74944',
-        'sellerName' => 'லட்சுமி நாராயணன்',
-        'sellerPhone' => '+91 98941 74944',
+        'contactPhone' => '+91 99421 01990',
+        'sellerName' => 'Lakshmi Narayanan',
+        'sellerPhone' => '+91 99421 01990',
         'imageKeys' => ['olx_furniture'],
-        'imageUrls' => ['/assets/images/olx_furniture.jpg'],
+        'imageUrls' => ['/assets/images/cat_furniture.jpg'],
         'status' => 'active',
         'isVerified' => true,
         'isFeatured' => false,
@@ -216,11 +216,11 @@ $olxAds = [
         'approvalType' => 'FC & Insurance Valid',
         'landFeatures' => ['Vehicle: Tata Ace Gold', 'Year: 2021', 'Fuel: Diesel', 'Permits: All TN Permit + Active FC'],
         'posterType' => 'Direct Owner',
-        'contactPhone' => '+91 98941 74944',
-        'sellerName' => 'மணி Transport',
-        'sellerPhone' => '+91 98941 74944',
+        'contactPhone' => '+91 99421 01990',
+        'sellerName' => 'Mani Transport',
+        'sellerPhone' => '+91 99421 01990',
         'imageKeys' => ['olx_commercial'],
-        'imageUrls' => ['/assets/images/olx_commercial.jpg'],
+        'imageUrls' => ['/assets/images/cat_commercial.jpg'],
         'status' => 'active',
         'isVerified' => true,
         'isFeatured' => false,
@@ -243,11 +243,11 @@ $olxAds = [
         'approvalType' => 'Direct Company Hiring',
         'landFeatures' => ['Salary: ₹15,000 - ₹18,000 / Monthly', 'Job Type: Full-Time', 'Shift: Day Shift', 'Experience: 0-2 Years'],
         'posterType' => 'Employer',
-        'contactPhone' => '+91 98941 74944',
+        'contactPhone' => '+91 99421 01990',
         'sellerName' => 'Mithra Business Solutions',
-        'sellerPhone' => '+91 98941 74944',
+        'sellerPhone' => '+91 99421 01990',
         'imageKeys' => ['olx_jobs'],
-        'imageUrls' => ['/assets/images/olx_jobs.jpg'],
+        'imageUrls' => ['/assets/images/cat_jobs.jpg'],
         'status' => 'active',
         'isVerified' => true,
         'isFeatured' => false,
@@ -270,11 +270,11 @@ $olxAds = [
         'approvalType' => 'Original Box Pack',
         'landFeatures' => ['Category: Men Fashion', 'Watch: Stainless Steel Navy Dial', 'Shoes: Size UK 9 White Leather', 'Condition: Unused'],
         'posterType' => 'Direct Owner',
-        'contactPhone' => '+91 98941 74944',
-        'sellerName' => 'அஜய் (Ajay)',
-        'sellerPhone' => '+91 98941 74944',
+        'contactPhone' => '+91 99421 01990',
+        'sellerName' => 'Ajay',
+        'sellerPhone' => '+91 99421 01990',
         'imageKeys' => ['olx_fashion'],
-        'imageUrls' => ['/assets/images/olx_fashion.jpg'],
+        'imageUrls' => ['/assets/images/cat_fashion.jpg'],
         'status' => 'active',
         'isVerified' => true,
         'isFeatured' => false,
@@ -297,11 +297,11 @@ $olxAds = [
         'approvalType' => 'Free Padded Bag Included',
         'landFeatures' => ['Type: Musical & Fitness', 'Guitar: Acoustic 6-String', 'Weights: 20kg Adjustable Dumbbells', 'Condition: Excellent'],
         'posterType' => 'Direct Owner',
-        'contactPhone' => '+91 98941 74944',
-        'sellerName' => 'ஹரிஷ் (Harish)',
-        'sellerPhone' => '+91 98941 74944',
+        'contactPhone' => '+91 99421 01990',
+        'sellerName' => 'Harish',
+        'sellerPhone' => '+91 99421 01990',
         'imageKeys' => ['olx_hobbies'],
-        'imageUrls' => ['/assets/images/olx_hobbies.jpg'],
+        'imageUrls' => ['/assets/images/cat_hobbies.jpg'],
         'status' => 'active',
         'isVerified' => true,
         'isFeatured' => false,
@@ -324,11 +324,11 @@ $olxAds = [
         'approvalType' => 'Vet Card Available',
         'landFeatures' => ['Breed: Golden Retriever', 'Age: 60 Days', 'Health: 1st Vaccine + Dewormed', 'Nature: Friendly Home Raised'],
         'posterType' => 'Direct Owner',
-        'contactPhone' => '+91 98941 74944',
-        'sellerName' => 'ராஜேஷ் (Rajesh)',
-        'sellerPhone' => '+91 98941 74944',
+        'contactPhone' => '+91 99421 01990',
+        'sellerName' => 'Rajesh',
+        'sellerPhone' => '+91 99421 01990',
         'imageKeys' => ['olx_pets'],
-        'imageUrls' => ['/assets/images/olx_pets.jpg'],
+        'imageUrls' => ['/assets/images/cat_pets.jpg'],
         'status' => 'active',
         'isVerified' => true,
         'isFeatured' => false,
@@ -351,11 +351,11 @@ $olxAds = [
         'approvalType' => 'Verified Technician',
         'landFeatures' => ['Service: AC, Fridge, Electrical', 'Visit Fee: ₹499 Inspection/Clean', 'Coverage: Tenkasi, Surandai, Courtallam', 'Availability: 7 Days (8AM–8PM)'],
         'posterType' => 'Service Provider',
-        'contactPhone' => '+91 98941 74944',
-        'sellerName' => 'கூல் டெக் சர்வீசஸ் (CoolTech)',
-        'sellerPhone' => '+91 98941 74944',
+        'contactPhone' => '+91 99421 01990',
+        'sellerName' => 'CoolTech Services',
+        'sellerPhone' => '+91 99421 01990',
         'imageKeys' => ['olx_services'],
-        'imageUrls' => ['/assets/images/olx_services.jpg'],
+        'imageUrls' => ['/assets/images/cat_services.jpg'],
         'status' => 'active',
         'isVerified' => true,
         'isFeatured' => false,
@@ -369,7 +369,7 @@ $olxAds = [
 $savedToDb = 0;
 $dbErrors = [];
 
-function upsertOlxListingToDb($p, $pdo) {
+function upsertMarketplaceListingToDb($p, $pdo) {
     $agent = $p['agent'] ?? [];
     $sql = "INSERT INTO `properties` 
         (`id`, `title`, `description`, `price`, `location`, `city`, `propertyType`, `areaSqFt`, `superBuiltUpSqFt`, `carpetAreaSqFt`, `bedrooms`, `bathrooms`, `furnishingStatus`, `facing`, `floor`, `maintenanceMonthly`, `landmark`, `posterType`, `landUnit`, `landUnitValue`, `landFeatures`, `approvalType`, `isBankLoanAvailable`, `isPriceNegotiable`, `waterSource`, `hasLift`, `hasTrees`, `treesDetails`, `hasIncome`, `incomeDetails`, `isLease`, `rentalSubType`, `advanceAmount`, `commercialAreaType`, `hasTable`, `hasFan`, `hasWaterSupply`, `hasShutter`, `powerPhase`, `contactPhone`, `sellerName`, `sellerPhone`, `imageKeys`, `imageUrls`, `amenities`, `agent_id`, `agent_name`, `agent_agencyName`, `agent_phone`, `agent_email`, `postedDate`, `status`, `isFavorite`, `isVerified`, `isFeatured`, `isUserPosted`, `isPremium`, `views`, `enquiries`)
@@ -380,6 +380,10 @@ function upsertOlxListingToDb($p, $pdo) {
             `landmark`=VALUES(`landmark`), `rentalSubType`=VALUES(`rentalSubType`),
             `furnishingStatus`=VALUES(`furnishingStatus`), `approvalType`=VALUES(`approvalType`),
             `landFeatures`=VALUES(`landFeatures`), `imageUrls`=VALUES(`imageUrls`),
+            `sellerName`=VALUES(`sellerName`), `agent_name`=VALUES(`agent_name`),
+            `agent_agencyName`=VALUES(`agent_agencyName`),
+            `contactPhone`=VALUES(`contactPhone`), `sellerPhone`=VALUES(`sellerPhone`),
+            `agent_phone`=VALUES(`agent_phone`), `agent_email`=VALUES(`agent_email`),
             `status`=VALUES(`status`), `isVerified`=VALUES(`isVerified`),
             `isFeatured`=VALUES(`isFeatured`), `isPremium`=VALUES(`isPremium`), `postedDate`=VALUES(`postedDate`)";
 
@@ -424,17 +428,17 @@ function upsertOlxListingToDb($p, $pdo) {
         0,
         0,
         '',
-        $p['contactPhone'] ?? '+91 98941 74944',
+        $p['contactPhone'] ?? '+91 99421 01990',
         $p['sellerName'] ?? 'Direct Owner',
-        $p['sellerPhone'] ?? '+91 98941 74944',
+        $p['sellerPhone'] ?? '+91 99421 01990',
         json_encode($p['imageKeys'] ?? [], JSON_UNESCAPED_UNICODE),
         json_encode($p['imageUrls'] ?? [], JSON_UNESCAPED_UNICODE),
         json_encode($p['landFeatures'] ?? [], JSON_UNESCAPED_UNICODE),
         $agent['id'] ?? 'admin_agent',
         $p['sellerName'] ?? 'Direct Owner',
         'mithraads.com Verified Seller',
-        $p['sellerPhone'] ?? '+91 98941 74944',
-        'tenkasidreams@gmail.com',
+        $p['sellerPhone'] ?? '+91 99421 01990',
+        'info@mithraads.com',
         $p['postedDate'] ?? date('Y-m-d H:i:s'),
         $p['status'] ?? 'active',
         0,
@@ -448,14 +452,23 @@ function upsertOlxListingToDb($p, $pdo) {
 }
 
 if ($pdo) {
-    foreach ($olxAds as $ad) {
+    foreach ($marketplaceAds as $ad) {
         try {
-            if (upsertOlxListingToDb($ad, $pdo)) {
+            if (upsertMarketplaceListingToDb($ad, $pdo)) {
                 $savedToDb++;
             }
         } catch (Exception $e) {
             $dbErrors[] = $ad['id'] . ': ' . $e->getMessage();
         }
+    }
+    try {
+        $pdo->prepare("UPDATE `properties` SET `imageUrls` = REPLACE(`imageUrls`, '/assets/images/olx_', '/assets/images/cat_') WHERE `imageUrls` LIKE '%/assets/images/olx_%'")->execute();
+        $pdo->prepare("UPDATE `properties` SET `contactPhone` = ? WHERE `contactPhone` LIKE '%98941%74944%'")->execute(['+91 99421 01990']);
+        $pdo->prepare("UPDATE `properties` SET `sellerPhone` = ? WHERE `sellerPhone` LIKE '%98941%74944%'")->execute(['+91 99421 01990']);
+        $pdo->prepare("UPDATE `properties` SET `agent_phone` = ? WHERE `agent_phone` LIKE '%98941%74944%'")->execute(['+91 99421 01990']);
+        $pdo->prepare("UPDATE `properties` SET `agent_email` = ? WHERE LOWER(`agent_email`) = 'tenkasidreams@gmail.com'")->execute(['info@mithraads.com']);
+    } catch (Exception $e) {
+        $dbErrors[] = 'contact_sync: ' . $e->getMessage();
     }
 } else {
     $dbErrors[] = 'Database connection is null';
@@ -465,9 +478,29 @@ $existingJson = readJsonStorage('properties.json');
 if (!is_array($existingJson)) $existingJson = [];
 $merged = [];
 foreach ($existingJson as $item) {
-    if (!empty($item['id'])) $merged[$item['id']] = $item;
+    if (!empty($item['id'])) {
+        foreach (['contactPhone', 'sellerPhone'] as $phoneField) {
+            if (!empty($item[$phoneField]) && preg_match('/98941\s*74944/', (string)$item[$phoneField])) {
+                $item[$phoneField] = '+91 99421 01990';
+            }
+        }
+        if (!empty($item['agent']) && is_array($item['agent'])) {
+            if (!empty($item['agent']['phone']) && preg_match('/98941\s*74944/', (string)$item['agent']['phone'])) {
+                $item['agent']['phone'] = '+91 99421 01990';
+            }
+            if (!empty($item['agent']['email']) && strtolower((string)$item['agent']['email']) === 'tenkasidreams@gmail.com') {
+                $item['agent']['email'] = 'info@mithraads.com';
+            }
+        }
+        if (!empty($item['imageUrls']) && is_array($item['imageUrls'])) {
+            $item['imageUrls'] = array_map(function ($u) {
+                return preg_replace('/\/assets\/images\/olx_([a-z]+)\./i', '/assets/images/cat_$1.', (string)$u);
+            }, $item['imageUrls']);
+        }
+        $merged[$item['id']] = $item;
+    }
 }
-foreach ($olxAds as $ad) {
+foreach ($marketplaceAds as $ad) {
     $merged[$ad['id']] = $ad;
 }
 $finalList = array_values($merged);
@@ -475,8 +508,8 @@ writeJsonStorage('properties.json', $finalList);
 
 echo json_encode([
     'success' => true,
-    'message' => 'Seeded full OLX multi-category classifieds into MySQL & JSON!',
-    'seeded_count' => count($olxAds),
+    'message' => 'Seeded full multi-category classifieds into MySQL & JSON!',
+    'seeded_count' => count($marketplaceAds),
     'saved_to_db' => $savedToDb,
     'total_json' => count($finalList),
     'db_errors' => $dbErrors

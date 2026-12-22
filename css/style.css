@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Tenkasi Dreams Land - OLX Style Responsive Web & Mobile Portal
-   Full Desktop OLX Portal + Seamless Mobile App Layout
+   Tenkasi Dreams Land - Marketplace Style Responsive Web & Mobile Portal
+   Full Desktop Marketplace Portal + Seamless Mobile App Layout
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@400;500;600;700;800;900&display=swap');
 
 :root {
-  /* Brand Colors - 100% OLX India Palette */
+  /* Brand Colors - 100% Marketplace India Palette */
   --primary: #002F34;
   --primary-blue: #3A77FF;
   --primary-light: #EBF1FF;
@@ -14,12 +14,12 @@
 
   --accent-gold: #FFCE32;
   --accent-teal: #23E5DB;
-  --olx-teal-dark: #00A49F;
-  --olx-yellow: #FFCE32;
-  --olx-navy: #002F34;
-  --olx-border: rgba(0, 47, 52, 0.2);
-  --olx-text-sec: #406367;
-  --olx-text-muted: #6C8385;
+  --mp-teal-dark: #00A49F;
+  --mp-yellow: #FFCE32;
+  --mp-navy: #002F34;
+  --mp-border: rgba(0, 47, 52, 0.2);
+  --mp-text-sec: #406367;
+  --mp-text-muted: #6C8385;
 
   --bg-page: #FFFFFF;
   --surface: #FFFFFF;
@@ -102,7 +102,7 @@ main,
 }
 
 /* ==========================================================================
-   1. OLX DESKTOP & MOBILE HEADER
+   1. Marketplace DESKTOP & MOBILE HEADER
    ========================================================================== */
 .site-header {
   background: #EFF1F3;
@@ -165,18 +165,18 @@ main,
 .brand-title {
   font-size: 16px;
   font-weight: 900;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   line-height: 1.15;
 }
 
 .brand-subtitle {
   font-size: 9px;
   font-weight: 800;
-  color: var(--olx-text-sec);
+  color: var(--mp-text-sec);
   letter-spacing: 0.6px;
 }
 
-/* Location Selector (OLX 48px Bordered on Desktop, Clean Pin Pill on Mobile) */
+/* Location Selector (Marketplace 48px Bordered on Desktop, Clean Pin Pill on Mobile) */
 .header-location-box {
   display: flex;
   align-items: center;
@@ -184,7 +184,7 @@ main,
   height: 46px;
   padding: 0 12px;
   background: #FFFFFF;
-  border: 2px solid var(--olx-navy);
+  border: 2px solid var(--mp-navy);
   border-radius: var(--radius-sm);
   cursor: pointer;
   flex-shrink: 0;
@@ -192,18 +192,18 @@ main,
   max-width: 210px;
   font-size: 14px;
   font-weight: 600;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   transition: border-color 0.2s, background 0.2s;
   overflow: hidden;
   white-space: nowrap;
 }
 
 .header-location-box:hover {
-  border-color: var(--olx-teal-dark);
+  border-color: var(--mp-teal-dark);
 }
 
 .header-location-box svg {
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   width: 18px;
   height: 18px;
   flex-shrink: 0;
@@ -220,7 +220,7 @@ main,
 
 .location-arrow {
   font-size: 12px;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   flex-shrink: 0;
   margin-left: 2px;
 }
@@ -239,7 +239,7 @@ main,
   display: flex;
   align-items: center;
   height: 46px;
-  border: 2px solid var(--olx-navy);
+  border: 2px solid var(--mp-navy);
   border-radius: 6px;
   background: #FFFFFF;
   overflow: hidden;
@@ -248,7 +248,7 @@ main,
 }
 
 .header-search-bar:focus-within {
-  border-color: var(--olx-teal-dark);
+  border-color: var(--mp-teal-dark);
 }
 
 .header-search-btn {
@@ -256,7 +256,7 @@ main,
   border: none;
   width: 40px;
   height: 100%;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -278,13 +278,13 @@ main,
   font-family: inherit;
   font-size: 14.5px;
   font-weight: 500;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   background: transparent;
   min-width: 0;
 }
 
 .header-search-input::placeholder {
-  color: var(--olx-text-muted);
+  color: var(--mp-text-muted);
 }
 
 .header-search-divider {
@@ -299,7 +299,7 @@ main,
   border: none;
   width: 40px;
   height: 100%;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -324,7 +324,7 @@ main,
   border-radius: 50%;
   border: none;
   background: transparent;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -370,7 +370,7 @@ main,
   font-size: 12px;
   font-weight: 800;
   background: #FFFFFF;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   border: 1px solid rgba(0, 47, 52, 0.25);
   border-radius: var(--radius-sm);
   cursor: pointer;
@@ -379,19 +379,19 @@ main,
 }
 
 .lang-btn:hover {
-  border-color: var(--olx-navy);
+  border-color: var(--mp-navy);
   background: #F7F8F9;
 }
 
-/* Google Login Header Button (Authentic OLX Underline Style) */
+/* Google Login Header Button (Authentic Marketplace Underline Style) */
 .google-login-btn {
   padding: 4px 2px;
   font-size: 14px;
   font-weight: 800;
   background: transparent;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   border: none;
-  border-bottom: 2px solid var(--olx-navy);
+  border-bottom: 2px solid var(--mp-navy);
   border-radius: 0;
   cursor: pointer;
   display: flex;
@@ -426,7 +426,7 @@ main,
   font-size: 12px;
   font-weight: 700;
   background: #FFFFFF;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   border: 1px solid rgba(0, 47, 52, 0.25);
   border-radius: var(--radius-sm);
   text-decoration: none;
@@ -438,17 +438,17 @@ main,
 }
 
 .admin-nav-btn:hover {
-  border-color: var(--olx-navy);
+  border-color: var(--mp-navy);
   background: #F7F8F9;
 }
 
-/* OLX Signature Tri-Color + SELL Pill Button */
-.btn-post-ad-olx {
+/* Marketplace Signature Tri-Color + SELL Pill Button */
+.btn-post-ad-mp {
   position: relative;
   background:
     linear-gradient(#FFFFFF, #FFFFFF) padding-box,
     conic-gradient(from 135deg, #3A77FF 0deg 120deg, #23E5DB 120deg 240deg, #FFCE32 240deg 360deg) border-box;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   font-size: 13.5px;
   font-weight: 900;
   padding: 0 18px;
@@ -466,12 +466,12 @@ main,
   white-space: nowrap;
 }
 
-.btn-post-ad-olx:hover {
+.btn-post-ad-mp:hover {
   box-shadow: 0 4px 12px rgba(0, 47, 52, 0.22);
   transform: translateY(-1px);
 }
 
-/* Responsive Mobile Header (100% Clean OLX App 2-Row Bar) */
+/* Responsive Mobile Header (100% Clean Marketplace App 2-Row Bar) */
 @media (max-width: 768px) {
   .container-xl {
     padding: 0 12px;
@@ -512,7 +512,7 @@ main,
     border-radius: 12px;
     background: #F7F8F9;
     border: 1px solid #CBD5E1;
-    color: var(--olx-navy);
+    color: var(--mp-navy);
     flex-shrink: 0;
   }
 
@@ -551,7 +551,7 @@ main,
 
   .header-search-bar {
     height: 42px;
-    border: 1.5px solid var(--olx-navy);
+    border: 1.5px solid var(--mp-navy);
     border-radius: 6px;
   }
 
@@ -586,12 +586,12 @@ main,
   }
 }
 
-.btn-post-ad-olx:active {
+.btn-post-ad-mp:active {
   transform: translateY(0);
 }
 
 /* ==========================================================================
-   2. CATEGORIES RIBBON BAR (OLX Style Desktop Navbar)
+   2. CATEGORIES RIBBON BAR (Marketplace Style Desktop Navbar)
    ========================================================================== */
 .categories-ribbon {
   background: #FFFFFF;
@@ -617,7 +617,7 @@ main,
 .ribbon-all-btn {
   font-size: 13.5px;
   font-weight: 800;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   display: flex;
   align-items: center;
   gap: 5px;
@@ -632,7 +632,7 @@ main,
 .ribbon-link {
   font-size: 13.5px;
   font-weight: 500;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   text-decoration: none;
   cursor: pointer;
   padding: 4px 6px;
@@ -644,7 +644,7 @@ main,
 }
 
 .ribbon-link:hover, .ribbon-link.active {
-  color: var(--olx-teal-dark);
+  color: var(--mp-teal-dark);
   font-weight: 700;
   background: #F2F9F9;
 }
@@ -654,7 +654,7 @@ main,
   font-weight: 800;
   padding: 2px 6px;
   border-radius: 3px;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
 }
 
 .ribbon-badge-purple {
@@ -668,7 +668,7 @@ main,
 }
 
 /* ==========================================================================
-   3. FULL-WIDTH OLX HERO BANNER SECTION
+   3. FULL-WIDTH Marketplace HERO BANNER SECTION
    ========================================================================== */
 .hero-showcase-section {
   padding: 16px 0 12px 0;
@@ -684,7 +684,7 @@ main,
   border-radius: var(--radius-sm);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
-  border: 1px solid var(--olx-border);
+  border: 1px solid var(--mp-border);
   position: relative;
   background: linear-gradient(90deg, #073138 0%, #073138 50%, #F1F9FA 50%, #F1F9FA 100%);
   cursor: pointer;
@@ -716,9 +716,9 @@ main,
   border-radius: var(--radius-sm);
   padding: 13px 15px;
   background: #FFFFFF;
-  color: var(--olx-navy);
-  border: 1px solid var(--olx-border);
-  border-left: 4px solid var(--olx-navy);
+  color: var(--mp-navy);
+  border: 1px solid var(--mp-border);
+  border-left: 4px solid var(--mp-navy);
   cursor: pointer;
   box-shadow: var(--shadow-sm);
   transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
@@ -731,7 +731,7 @@ main,
 .side-tool-card:hover {
   transform: translateY(-1px);
   box-shadow: var(--shadow-md);
-  border-color: var(--olx-teal-dark);
+  border-color: var(--mp-teal-dark);
 }
 
 .side-tool-card.card-buyer-demand {
@@ -784,8 +784,8 @@ main,
 }
 
 .badge-yellow {
-  background: var(--olx-yellow);
-  color: var(--olx-navy);
+  background: var(--mp-yellow);
+  color: var(--mp-navy);
 }
 
 .badge-white {
@@ -796,18 +796,18 @@ main,
 .side-tool-title {
   font-size: 14.5px;
   font-weight: 800;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   margin-bottom: 2px;
 }
 
 .side-tool-sub {
   font-size: 11.5px;
-  color: var(--olx-text-sec);
+  color: var(--mp-text-sec);
   font-weight: 500;
 }
 
 /* ==========================================================================
-   4. PHOTOGRAPHIC CATEGORIES BAR (OLX Crisp Category Grid)
+   4. PHOTOGRAPHIC CATEGORIES BAR (Marketplace Crisp Category Grid)
    ========================================================================== */
 .category-strip-section {
   padding: 10px 0 16px 0;
@@ -828,7 +828,7 @@ main,
 
 .cat-box {
   background: #FFFFFF;
-  border: 1px solid var(--olx-border);
+  border: 1px solid var(--mp-border);
   border-radius: var(--radius-sm);
   overflow: hidden;
   cursor: pointer;
@@ -841,13 +841,13 @@ main,
 }
 
 .cat-box:hover, .cat-box.active {
-  border-color: var(--olx-navy);
+  border-color: var(--mp-navy);
   box-shadow: var(--shadow-sm);
 }
 
 .cat-box.active {
   background: #F2F9F9;
-  border: 2px solid var(--olx-navy);
+  border: 2px solid var(--mp-navy);
 }
 
 .cat-box-img-wrap {
@@ -871,7 +871,7 @@ main,
 .cat-box-label {
   font-size: 11.5px;
   font-weight: 700;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   padding: 7px 4px;
   line-height: 1.25;
   width: 100%;
@@ -879,12 +879,12 @@ main,
 }
 
 .cat-box.active .cat-box-label {
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   font-weight: 800;
 }
 
 /* ==========================================================================
-   5. VERIFICATION TRUST BANNER (OLX Accent Strip)
+   5. VERIFICATION TRUST BANNER (Marketplace Accent Strip)
    ========================================================================== */
 .trust-banner-section {
   padding: 4px 0 18px 0;
@@ -892,7 +892,7 @@ main,
 
 .trust-banner-card {
   background: #F7F8F9;
-  border: 1px solid var(--olx-border);
+  border: 1px solid var(--mp-border);
   border-left: 5px solid var(--accent-teal);
   border-radius: var(--radius-sm);
   padding: 12px 18px;
@@ -914,7 +914,7 @@ main,
   height: 40px;
   border-radius: 6px;
   background: #FFFFFF;
-  border: 1px solid var(--olx-border);
+  border: 1px solid var(--mp-border);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -925,17 +925,17 @@ main,
 .trust-title {
   font-size: 14px;
   font-weight: 800;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
 }
 
 .trust-sub {
   font-size: 12px;
-  color: var(--olx-text-sec);
+  color: var(--mp-text-sec);
   font-weight: 500;
 }
 
 .trust-cta-btn {
-  background: var(--olx-navy);
+  background: var(--mp-navy);
   color: #FFFFFF;
   font-size: 12.5px;
   font-weight: 800;
@@ -952,7 +952,7 @@ main,
 }
 
 /* ==========================================================================
-   6. FEATURED PROPERTIES & LISTING CARDS (100% OLX CARD ANATOMY)
+   6. FEATURED PROPERTIES & LISTING CARDS (100% Marketplace CARD ANATOMY)
    ========================================================================== */
 .featured-showcase-section {
   padding: 16px 0 22px 0;
@@ -970,7 +970,7 @@ main,
 .section-main-title {
   font-size: 20px;
   font-weight: 700;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -983,7 +983,7 @@ main,
 }
 
 .section-main-title svg {
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   width: 20px;
   height: 20px;
 }
@@ -1008,10 +1008,10 @@ main,
   }
 }
 
-/* Card Styling - Authentic OLX Card */
-.olx-property-card {
+/* Card Styling - Authentic Marketplace Card */
+.mp-property-card {
   background: #FFFFFF;
-  border: 1px solid var(--olx-border);
+  border: 1px solid var(--mp-border);
   border-radius: 4px;
   overflow: hidden;
   cursor: pointer;
@@ -1019,18 +1019,20 @@ main,
   flex-direction: column;
   position: relative;
   min-width: 0;
+  text-decoration: none;
+  color: inherit;
   transition: box-shadow 0.2s, border-color 0.2s;
 }
 
-.olx-property-card:hover {
-  border-color: var(--olx-navy);
+.mp-property-card:hover {
+  border-color: var(--mp-navy);
   box-shadow: var(--shadow-md);
 }
 
-/* Signature OLX Left Yellow Accent Bar on Featured/Premium Cards */
-.olx-property-card.is-featured-card .card-content-wrap,
-.olx-property-card.premium-card .card-content-wrap {
-  border-left: 5px solid var(--olx-yellow);
+/* Signature Marketplace Left Yellow Accent Bar on Featured/Premium Cards */
+.mp-property-card.is-featured-card .card-content-wrap,
+.mp-property-card.premium-card .card-content-wrap {
+  border-left: 5px solid var(--mp-yellow);
   padding-left: 9px;
 }
 
@@ -1058,13 +1060,13 @@ main,
   display: block;
 }
 
-/* Crisp OLX Top-Left FEATURED Badge Only */
+/* Crisp Marketplace Top-Left FEATURED Badge Only */
 .badge-hot-tag {
   position: absolute;
   top: 14px;
   left: 14px;
-  background: var(--olx-yellow);
-  color: var(--olx-navy);
+  background: var(--mp-yellow);
+  color: var(--mp-navy);
   font-size: 9.5px;
   font-weight: 800;
   padding: 2px 6px;
@@ -1074,7 +1076,7 @@ main,
   box-shadow: 0 1px 3px rgba(0,0,0,0.12);
 }
 
-/* Favorite Heart Circle (OLX Clean SVG Circle) */
+/* Favorite Heart Circle (Marketplace Clean SVG Circle) */
 .card-favorite-icon {
   position: absolute;
   top: 13px;
@@ -1089,7 +1091,7 @@ main,
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   transition: transform 0.15s;
 }
 
@@ -1106,7 +1108,7 @@ main,
   color: #E53935;
 }
 
-/* Card Body (Exact OLX 4-Line Hierarchy) */
+/* Card Body (Exact Marketplace 4-Line Hierarchy) */
 .card-content-wrap {
   padding: 10px 12px 12px 12px;
   display: flex;
@@ -1134,7 +1136,7 @@ main,
 .card-price-text {
   font-size: 19px;
   font-weight: 800;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   letter-spacing: -0.2px;
   white-space: nowrap;
 }
@@ -1146,7 +1148,7 @@ main,
 }
 
 .card-price-text.premium-price {
-  color: var(--olx-navy);
+  color: var(--mp-navy);
 }
 
 .card-inline-tag {
@@ -1173,7 +1175,7 @@ main,
 .card-specs-line {
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   margin-bottom: 3px;
   white-space: nowrap;
   overflow: hidden;
@@ -1182,7 +1184,7 @@ main,
 
 .card-title-text {
   font-size: 13.5px;
-  color: var(--olx-text-sec);
+  color: var(--mp-text-sec);
   line-height: 1.3;
   white-space: nowrap;
   overflow: hidden;
@@ -1198,7 +1200,7 @@ main,
   gap: 8px;
   font-size: 10px;
   font-weight: 600;
-  color: var(--olx-text-muted);
+  color: var(--mp-text-muted);
   text-transform: uppercase;
 }
 
@@ -1215,38 +1217,41 @@ main,
 }
 
 /* ==========================================================================
-   7. MAIN PROPERTY GRID FEED (4-Column OLX Grid)
+   7. MAIN PROPERTY GRID FEED (4-Column Marketplace Grid)
    ========================================================================== */
 .main-feed-section {
   padding: 10px 0 36px 0;
 }
 
-.feed-grid-4col {
+.feed-grid-4col,
+.properties-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
 @media (min-width: 768px) {
-  .feed-grid-4col {
+  .feed-grid-4col,
+  .properties-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
 }
 
 @media (min-width: 992px) {
-  .feed-grid-4col {
+  .feed-grid-4col,
+  .properties-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
   }
 }
 
 /* ==========================================================================
-   8. OLX DESKTOP FOOTER
+   8. Marketplace DESKTOP FOOTER
    ========================================================================== */
 .site-footer {
   background: #EBEEEF;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   margin-top: auto;
   border-top: 1px solid #D8DFE0;
 }
@@ -1267,7 +1272,7 @@ main,
 .footer-col-title {
   font-size: 13.5px;
   font-weight: 900;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   margin-bottom: 12px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -1281,7 +1286,7 @@ main,
 }
 
 .footer-links-list a {
-  color: var(--olx-text-sec);
+  color: var(--mp-text-sec);
   text-decoration: none;
   font-size: 12.5px;
   transition: color 0.2s;
@@ -1294,7 +1299,7 @@ main,
 }
 
 .footer-bottom-bar {
-  background: var(--olx-navy);
+  background: var(--mp-navy);
   color: #FFFFFF;
   padding: 14px 0;
   font-size: 12px;
@@ -1316,7 +1321,7 @@ main,
 
 @media (max-width: 768px) {
   .site-footer {
-    padding-bottom: 66px;
+    padding-bottom: calc(98px + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -1351,7 +1356,7 @@ main,
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  color: var(--olx-text-sec);
+  color: var(--mp-text-sec);
   font-size: 10px;
   font-weight: 700;
   cursor: pointer;
@@ -1361,7 +1366,7 @@ main,
 }
 
 .nav-item.active {
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   font-weight: 800;
 }
 
@@ -1377,7 +1382,7 @@ main,
   background:
     linear-gradient(#FFFFFF, #FFFFFF) padding-box,
     conic-gradient(from 135deg, #3A77FF 0deg 120deg, #23E5DB 120deg 240deg, #FFCE32 240deg 360deg) border-box;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1426,6 +1431,10 @@ main,
   transform: translateY(100%);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
+}
+
+.modal-overlay.active .modal-sheet {
+  transform: translateY(0);
 }
 
 @media (min-width: 768px) {
@@ -1730,7 +1739,7 @@ main,
 }
 
 /* ==========================================================================
-   11. FULL OLX CLONE COMPONENTS (MegaMenu, Filters, Chat, 2-Step Sell)
+   11. FULL Marketplace CLONE COMPONENTS (MegaMenu, Filters, Chat, 2-Step Sell)
    ========================================================================== */
 .header-chat-btn {
   width: 38px;
@@ -1738,7 +1747,7 @@ main,
   border-radius: 50%;
   border: none;
   background: transparent;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1774,7 +1783,7 @@ main,
   position: sticky;
 }
 
-.olx-mega-menu {
+.mp-mega-menu {
   display: none;
   position: absolute;
   left: 0;
@@ -1782,7 +1791,7 @@ main,
   top: 100%;
   background: #FFFFFF;
   border-top: 1px solid #EBEFEF;
-  border-bottom: 2px solid var(--olx-navy);
+  border-bottom: 2px solid var(--mp-navy);
   box-shadow: 0 12px 32px rgba(0, 47, 52, 0.16);
   z-index: 1050;
   padding: 20px 0 24px;
@@ -1790,7 +1799,7 @@ main,
   overflow-y: auto;
 }
 
-.olx-mega-menu.open {
+.mp-mega-menu.open {
   display: block;
 }
 
@@ -1809,7 +1818,7 @@ main,
 .mega-col-title {
   font-size: 13.5px;
   font-weight: 800;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   margin-bottom: 8px;
   display: flex;
   align-items: center;
@@ -1818,7 +1827,7 @@ main,
 }
 
 .mega-col-title:hover {
-  color: var(--olx-teal-dark);
+  color: var(--mp-teal-dark);
 }
 
 .mega-sub-list {
@@ -1830,18 +1839,18 @@ main,
 
 .mega-sub-list li a {
   font-size: 12.5px;
-  color: var(--olx-text-sec);
+  color: var(--mp-text-sec);
   cursor: pointer;
   text-decoration: none;
 }
 
 .mega-sub-list li a:hover {
-  color: var(--olx-teal-dark);
+  color: var(--mp-teal-dark);
   text-decoration: underline;
 }
 
 /* Filter & Sort Toolbar */
-.olx-filter-toolbar {
+.mp-filter-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1854,7 +1863,7 @@ main,
   margin-bottom: 16px;
 }
 
-.olx-subcat-chips {
+.mp-subcat-chips {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1866,7 +1875,7 @@ main,
   padding: 6px 12px;
   font-size: 12px;
   font-weight: 700;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   background: #FFFFFF;
   border: 1px solid rgba(0, 47, 52, 0.25);
   border-radius: 20px;
@@ -1875,12 +1884,12 @@ main,
 }
 
 .subcat-chip:hover, .subcat-chip.active {
-  background: var(--olx-navy);
+  background: var(--mp-navy);
   color: #FFFFFF;
-  border-color: var(--olx-navy);
+  border-color: var(--mp-navy);
 }
 
-.olx-filter-select {
+.mp-filter-select {
   height: 36px;
   padding: 0 10px;
   border: 1.5px solid rgba(0, 47, 52, 0.3);
@@ -1888,20 +1897,20 @@ main,
   font-family: inherit;
   font-size: 12.5px;
   font-weight: 700;
-  color: var(--olx-navy);
+  color: var(--mp-navy);
   background: #FFFFFF;
   cursor: pointer;
 }
 
-/* 2-Step OLX Sell Category Picker */
-.olx-sell-cat-grid {
+/* 2-Step Marketplace Sell Category Picker */
+.mp-sell-cat-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 8px;
 }
 
 @media (max-width: 480px) {
-  .olx-sell-cat-grid {
+  .mp-sell-cat-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -1919,7 +1928,7 @@ main,
 }
 
 .sell-cat-tile:hover {
-  border-color: var(--olx-navy);
+  border-color: var(--mp-navy);
   background: #F2F9F9;
 }
 
@@ -1941,7 +1950,7 @@ main,
   flex-shrink: 0;
 }
 
-.olx-photo-upload-box {
+.mp-photo-upload-box {
   border: 2px dashed rgba(0, 47, 52, 0.3);
   border-radius: 6px;
   padding: 14px;
@@ -1951,18 +1960,18 @@ main,
   transition: border-color 0.15s;
 }
 
-.olx-photo-upload-box:hover {
-  border-color: var(--olx-navy);
+.mp-photo-upload-box:hover {
+  border-color: var(--mp-navy);
 }
 
-.olx-photo-previews {
+.mp-photo-previews {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
   margin-top: 10px;
 }
 
-.olx-photo-thumb {
+.mp-photo-thumb {
   width: 68px;
   height: 68px;
   border-radius: 4px;
@@ -1971,14 +1980,14 @@ main,
   position: relative;
 }
 
-.olx-photo-thumb img {
+.mp-photo-thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/* OLX In-App Chat UI */
-.olx-chat-conv-item {
+/* Marketplace In-App Chat UI */
+.mp-chat-conv-item {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1988,11 +1997,11 @@ main,
   transition: background 0.15s;
 }
 
-.olx-chat-conv-item:hover {
+.mp-chat-conv-item:hover {
   background: #F7F8F9;
 }
 
-.olx-chat-messages-box {
+.mp-chat-messages-box {
   height: 290px;
   overflow-y: auto;
   background: #F2F4F5;
@@ -2005,7 +2014,7 @@ main,
   margin-bottom: 10px;
 }
 
-.olx-chat-bubble {
+.mp-chat-bubble {
   max-width: 78%;
   padding: 8px 12px;
   border-radius: 10px;
@@ -2013,17 +2022,466 @@ main,
   line-height: 1.4;
 }
 
-.olx-chat-bubble.mine {
+.mp-chat-bubble.mine {
   align-self: flex-end;
   background: #002F34;
   color: #FFFFFF;
   border-bottom-right-radius: 2px;
 }
 
-.olx-chat-bubble.theirs {
+.mp-chat-bubble.theirs {
   align-self: flex-start;
   background: #FFFFFF;
   color: #002F34;
   border: 1px solid #D8DFE0;
   border-bottom-left-radius: 2px;
+}
+
+/* ==========================================================================
+   12. DEDICATED SEO AD DETAIL PAGE & RELATED ADS SECTION (ad.php)
+   ========================================================================== */
+.ad-page-bg {
+  background: #F2F4F5;
+  min-height: 70vh;
+  padding: 16px 0 42px;
+}
+
+.ad-breadcrumb-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.ad-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FFFFFF;
+  border: 1px solid #D8DFE0;
+  color: var(--mp-navy);
+  font-size: 13px;
+  font-weight: 800;
+  padding: 7px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.ad-back-btn:hover {
+  background: #EBEFEF;
+  border-color: var(--mp-navy);
+}
+
+.ad-breadcrumb-trail {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--mp-text-sec);
+  font-weight: 600;
+}
+
+.ad-breadcrumb-trail a {
+  color: var(--mp-text-sec);
+  text-decoration: none;
+}
+
+.ad-breadcrumb-trail a:hover {
+  color: var(--mp-navy);
+  text-decoration: underline;
+}
+
+.ad-breadcrumb-current {
+  color: var(--mp-navy);
+  font-weight: 700;
+  max-width: 320px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ad-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.ad-card-box {
+  background: #FFFFFF;
+  border: 1px solid #D8DFE0;
+  border-radius: 4px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.ad-gallery-stage {
+  position: relative;
+  background: #001B1E;
+  border-radius: 4px;
+  overflow: hidden;
+  height: 430px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ad-gallery-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.ad-gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--mp-navy);
+  font-size: 20px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.28);
+  z-index: 2;
+}
+
+.ad-gallery-nav.prev { left: 12px; }
+.ad-gallery-nav.next { right: 12px; }
+
+.ad-gallery-counter {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: rgba(0, 47, 52, 0.85);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 14px;
+}
+
+.ad-gallery-top-actions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+.ad-circle-action {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.94);
+  border: none;
+  color: var(--mp-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.ad-circle-action.active {
+  color: #E53935;
+}
+
+.ad-thumbs-strip {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.ad-thumb-btn {
+  width: 74px;
+  height: 58px;
+  padding: 0;
+  border: 2px solid #D8DFE0;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #F7F8F9;
+  flex-shrink: 0;
+}
+
+.ad-thumb-btn.active {
+  border-color: var(--mp-navy);
+  box-shadow: 0 0 0 1px var(--mp-navy);
+}
+
+.ad-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ad-section-heading {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--mp-navy);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ad-description-text {
+  font-size: 14.5px;
+  color: #2D4A4E;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.ad-feature-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ad-feature-pill {
+  background: #F7F8F9;
+  border: 1px solid #D8DFE0;
+  color: var(--mp-navy);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 20px;
+}
+
+.ad-sticky-sidebar {
+  position: sticky;
+  top: 78px;
+}
+
+.ad-price-hero {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--mp-navy);
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.ad-h1-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: #2D4A4E;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.ad-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--mp-text-sec);
+  font-weight: 600;
+  padding-top: 10px;
+  border-top: 1px solid #EBEFEF;
+}
+
+.ad-chat-cta-btn {
+  width: 100%;
+  background: #002F34;
+  color: #FFFFFF;
+  border: 2px solid #002F34;
+  border-radius: 4px;
+  padding: 12px 16px;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  transition: background 0.15s;
+}
+
+.ad-chat-cta-btn:hover {
+  background: #00454C;
+}
+
+.ad-share-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.ad-share-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 4px;
+  border: 1px solid #D8DFE0;
+  background: #F7F8F9;
+  color: var(--mp-navy);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ad-safety-box {
+  background: #FFFDF5;
+  border: 1px solid #FDE68A;
+  border-radius: 4px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.ad-safety-box ul {
+  margin: 8px 0 0 18px;
+  font-size: 12.5px;
+  color: #406367;
+  line-height: 1.65;
+}
+
+.related-ads-section {
+  background: #FFFFFF;
+  border: 1px solid #D8DFE0;
+  border-radius: 4px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.related-ads-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.related-ads-header h2 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--mp-navy);
+  margin: 0;
+}
+
+.related-view-more {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--mp-navy);
+  text-decoration: none;
+  border-bottom: 2px solid var(--mp-navy);
+  padding-bottom: 2px;
+}
+
+.related-filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.related-filter-pill {
+  background: #F7F8F9;
+  color: var(--mp-navy);
+  border: 1px solid #D8DFE0;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.related-filter-pill:hover {
+  border-color: var(--mp-navy);
+  background: #EBEFEF;
+}
+
+.related-filter-pill.active {
+  background: var(--mp-navy);
+  color: #FFFFFF;
+  border-color: var(--mp-navy);
+}
+
+.related-match-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 14px;
+  background: rgba(0, 47, 52, 0.86);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 3px;
+  letter-spacing: 0.2px;
+}
+
+.ad-seo-context-box {
+  background: #F7F8F9;
+  border: 1px solid #E5E9EA;
+  border-radius: 4px;
+  padding: 14px 16px;
+  margin-top: 16px;
+  font-size: 12.5px;
+  color: var(--mp-text-sec);
+  line-height: 1.6;
+}
+
+@media (max-width: 960px) {
+  .ad-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .ad-sticky-sidebar {
+    position: static;
+  }
+  .ad-gallery-stage {
+    height: 300px;
+  }
+}
+
+@media (max-width: 576px) {
+  .ad-page-bg {
+    padding: 10px 0 88px;
+  }
+  .ad-card-box {
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .ad-gallery-stage {
+    height: 255px;
+  }
+  .ad-price-hero {
+    font-size: 26px;
+  }
+  .ad-h1-title {
+    font-size: 17px;
+  }
+  .related-ads-section {
+    padding: 14px;
+  }
+  .related-ads-header h2 {
+    font-size: 17px;
+  }
 }

@@ -3,6 +3,11 @@
     Header set Access-Control-Allow-Origin "*"
     Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
     Header set Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With"
+    <FilesMatch "(\.(html|htm|php)$|^sw\.js$)">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </FilesMatch>
 </IfModule>
 
 # Prevent directory listing
@@ -12,5 +17,4 @@ Options -Indexes
 DirectoryIndex index.php index.html
 
 # Force LiteSpeed LSPHP reload
-# Timestamp: 2026-09-20 11:28:00
-
+# Timestamp: 2026-12-22 12:25:00

@@ -64,8 +64,8 @@ switch ($method) {
                 'app_tagline' => $env['APP_TAGLINE'] ?? 'mithraads.com - ரியல் எஸ்டேட் நிர்வாகம்',
                 'app_logo_url' => $env['APP_LOGO_URL'] ?? '',
                 'hero_banner_url' => $env['HERO_BANNER_URL'] ?? '',
-                'admin_phone' => $env['ADMIN_PHONE'] ?? '+91 98941 74944',
-                'whatsapp_number' => $env['WHATSAPP_NUMBER'] ?? '+91 98941 74944',
+                'admin_phone' => $env['ADMIN_PHONE'] ?? '+91 99421 01990',
+                'whatsapp_number' => $env['WHATSAPP_NUMBER'] ?? '+91 99421 01990',
                 'primary_color' => $env['PRIMARY_COLOR'] ?? '#10B981',
                 'default_city' => $env['DEFAULT_CITY'] ?? 'Tenkasi'
             ]

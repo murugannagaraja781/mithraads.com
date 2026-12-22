@@ -14,24 +14,24 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=20261217_olx6">
+  <link rel="stylesheet" href="css/style.css?v=20261222_v20">
 </head>
 <body>
 
   <div class="site-wrapper">
 
-    <!-- 1. OLX DESKTOP & MOBILE HEADER -->
+    <!-- 1. Marketplace DESKTOP & MOBILE HEADER -->
     <header class="site-header">
       <div class="container-xl">
         <div class="header-main-row">
           
-          <!-- Row 1 (OLX Style): Brand Logo left + Clean Location & Lang right on Mobile -->
+          <!-- Row 1 (Marketplace Style): Brand Logo left + Clean Location & Lang right on Mobile -->
           <div class="header-top-mobile-group">
             <a href="index.html" class="header-brand">
               <img id="headerLogoImg" src="assets/images/app_logo.png" alt="mithraads.com Logo" class="header-logo-img" onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='flex';">
               <div id="brandFallback" class="brand-text-block" style="display: none;">
                 <span class="brand-title">mithraads.com</span>
-                <span class="brand-subtitle">OLX MARKETPLACE</span>
+                <span class="brand-subtitle">BUY &amp; SELL MARKETPLACE</span>
               </div>
             </a>
 
@@ -45,7 +45,7 @@
             </div>
           </div>
 
-          <!-- Row 2 (OLX Style): Rounded Search + Voice Mic + Favorites Heart + Bell/Chats -->
+          <!-- Row 2 (Marketplace Style): Rounded Search + Voice Mic + Favorites Heart + Bell/Chats -->
           <div class="header-search-group">
             <div class="header-search-bar">
               <button type="button" class="header-search-btn" onclick="document.getElementById('searchInput').focus()" title="Search" aria-label="Search">
@@ -85,7 +85,7 @@
               <span>📲</span>
               <span class="admin-btn-text">App APK</span>
             </a>
-            <button class="btn-post-ad-olx" onclick="openPostAdModal()">
+            <button class="btn-post-ad-mp" onclick="openPostAdModal()">
               <span style="font-size: 16px; line-height: 1;">+</span>
               <span data-i18n="post_ad_title">SELL</span>
             </button>
@@ -94,7 +94,7 @@
         </div>
       </div>
 
-      <!-- 2. OLX CATEGORIES RIBBON BAR + MEGA MENU -->
+      <!-- 2. Marketplace CATEGORIES RIBBON BAR + MEGA MENU -->
       <nav class="categories-ribbon">
         <div class="container-xl">
           <div class="categories-ribbon-inner">
@@ -115,10 +115,10 @@
         </div>
       </nav>
 
-      <!-- Expandable OLX All Categories Mega Menu -->
-      <div class="olx-mega-menu" id="olxMegaMenu">
+      <!-- Expandable Marketplace All Categories Mega Menu -->
+      <div class="mp-mega-menu" id="categoryMegaMenu">
         <div class="container-xl">
-          <div class="mega-menu-grid" id="olxMegaMenuGrid">
+          <div class="mega-menu-grid" id="categoryMegaMenuGrid">
             <!-- Populated via JS -->
           </div>
         </div>
@@ -128,7 +128,7 @@
     <!-- MAIN CONTENT AREA -->
     <main style="flex: 1; min-width: 0; width: 100%;">
       
-      <!-- 3. FULL-WIDTH OLX HERO BANNER SECTION -->
+      <!-- 3. FULL-WIDTH Marketplace HERO BANNER SECTION -->
       <section class="hero-showcase-section">
         <div class="container-xl">
           <div class="hero-desktop-grid">
@@ -139,7 +139,7 @@
         </div>
       </section>
 
-      <!-- 4. ALL OLX CATEGORIES STRIP (12 Categories) -->
+      <!-- 4. ALL Marketplace CATEGORIES STRIP (12 Categories) -->
       <section class="category-strip-section">
         <div class="container-xl">
           <div class="section-headline-row">
@@ -155,7 +155,7 @@
         </div>
       </section>
 
-      <!-- 5. OLX SELL FASTER TRUST BANNER -->
+      <!-- 5. Marketplace SELL FASTER TRUST BANNER -->
       <section class="trust-banner-section">
         <div class="container-xl">
           <div class="trust-banner-card">
@@ -171,7 +171,7 @@
         </div>
       </section>
 
-      <!-- 6. FEATURED ADS SECTION (4-COLUMN OLX GRID) -->
+      <!-- 6. FEATURED ADS SECTION (4-COLUMN Marketplace GRID) -->
       <section class="featured-showcase-section" id="featuredSection">
         <div class="container-xl">
           <div class="section-headline-row">
@@ -187,7 +187,7 @@
         </div>
       </section>
 
-      <!-- 7. FRESH RECOMMENDATIONS / MAIN OLX FEED (4-COLUMN GRID + FILTERS) -->
+      <!-- 7. FRESH RECOMMENDATIONS / MAIN Marketplace FEED (4-COLUMN GRID + FILTERS) -->
       <section class="main-feed-section">
         <div class="container-xl">
           <div class="section-headline-row">
@@ -195,18 +195,18 @@
             <div style="font-size: 13px; font-weight: 700; color: var(--text-secondary);" id="feedCount">Ads Available</div>
           </div>
 
-          <!-- OLX Filter & Sort Bar -->
-          <div class="olx-subcat-chips" id="subcategoryChipsRow" style="display: none;"></div>
-          <div class="olx-filter-toolbar">
+          <!-- Marketplace Filter & Sort Bar -->
+          <div class="mp-subcat-chips" id="subcategoryChipsRow" style="display: none;"></div>
+          <div class="mp-filter-toolbar">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <select id="priceFilterSelect" class="olx-filter-select" onchange="applyFeedFilters()">
+              <select id="priceFilterSelect" class="mp-filter-select" onchange="applyFeedFilters()">
                 <option value="all">💰 All Prices</option>
                 <option value="0-10000">Under ₹10,000</option>
                 <option value="10000-100000">₹10,000 - ₹1 Lakh</option>
                 <option value="100000-1000000">₹1 Lakh - ₹10 Lakh</option>
                 <option value="1000000-999999999">Above ₹10 Lakh</option>
               </select>
-              <select id="sortFilterSelect" class="olx-filter-select" onchange="applyFeedFilters()">
+              <select id="sortFilterSelect" class="mp-filter-select" onchange="applyFeedFilters()">
                 <option value="newest">🕒 Newest First</option>
                 <option value="price_asc">⬆️ Price: Low to High</option>
                 <option value="price_desc">⬇️ Price: High to Low</option>
@@ -226,60 +226,60 @@
 
     </main>
 
-    <!-- 8. OLX DESKTOP FOOTER -->
+    <!-- 8. Marketplace DESKTOP FOOTER -->
     <footer class="site-footer">
       <div class="container-xl">
         <div class="footer-top-grid">
           
           <!-- Col 1: Popular Locations -->
           <div>
-            <div class="footer-col-title">பிரபலமான இடங்கள் (Locations)</div>
+            <div class="footer-col-title" data-i18n="footer_loc_title">Popular Locations</div>
             <ul class="footer-links-list" id="footerLocationsList">
-              <li><a onclick="filterByLocation('Tenkasi')">தென்காசி (Tenkasi)</a></li>
-              <li><a onclick="filterByLocation('Courtallam')">குற்றாலம் (Courtallam)</a></li>
-              <li><a onclick="filterByLocation('Surandai')">சுரண்டை (Surandai)</a></li>
-              <li><a onclick="filterByLocation('Shenkottai')">செங்கோட்டை (Shenkottai)</a></li>
-              <li><a onclick="filterByLocation('Sankarankovil')">சங்கரன்கோவில் (Sankarankovil)</a></li>
-              <li><a onclick="filterByLocation('Tirunelveli')">திருநெல்வேலி (Tirunelveli)</a></li>
+              <li><a onclick="filterByLocation('Tenkasi')">Tenkasi</a></li>
+              <li><a onclick="filterByLocation('Courtallam')">Courtallam</a></li>
+              <li><a onclick="filterByLocation('Surandai')">Surandai</a></li>
+              <li><a onclick="filterByLocation('Shenkottai')">Shenkottai</a></li>
+              <li><a onclick="filterByLocation('Sankarankovil')">Sankarankovil</a></li>
+              <li><a onclick="filterByLocation('Tirunelveli')">Tirunelveli</a></li>
             </ul>
           </div>
 
-          <!-- Col 2: Top OLX Categories -->
+          <!-- Col 2: Top Marketplace Categories -->
           <div>
-            <div class="footer-col-title">பிரபல பிரிவுகள் (Trending Categories)</div>
+            <div class="footer-col-title" data-i18n="footer_cat_title">Trending Categories</div>
             <ul class="footer-links-list">
-              <li><a onclick="selectCategory('cars')">🚗 கார்கள் (Used Cars)</a></li>
-              <li><a onclick="selectCategory('mobiles')">📱 மொபைல்கள் (Mobiles & Tablets)</a></li>
-              <li><a onclick="selectCategory('bikes')">🏍️ பைக் & ஸ்கூட்டர் (Bikes & Scooters)</a></li>
-              <li><a onclick="selectCategory('properties')">🏠 வீடு, நிலம் & வாடகை (Properties)</a></li>
-              <li><a onclick="selectCategory('electronics')">💻 எலக்ட்ரானிக்ஸ் (Laptop, TV, AC)</a></li>
-              <li><a onclick="selectCategory('jobs')">💼 வேலைவாய்ப்பு (Local Jobs)</a></li>
+              <li><a onclick="selectFooterCategory('cars')">🚗 <span data-i18n="fcat_cars">Used Cars</span></a></li>
+              <li><a onclick="selectFooterCategory('mobiles')">📱 <span data-i18n="fcat_mobiles">Mobiles & Tablets</span></a></li>
+              <li><a onclick="selectFooterCategory('bikes')">🏍️ <span data-i18n="fcat_bikes">Bikes & Scooters</span></a></li>
+              <li><a onclick="selectFooterCategory('properties')">🏠 <span data-i18n="fcat_properties">Properties & Rentals</span></a></li>
+              <li><a onclick="selectFooterCategory('electronics')">💻 <span data-i18n="fcat_electronics">Electronics & Appliances</span></a></li>
+              <li><a onclick="selectFooterCategory('jobs')">💼 <span data-i18n="fcat_jobs">Jobs</span></a></li>
             </ul>
           </div>
 
           <!-- Col 3: Quick Services & Legal -->
           <div>
-            <div class="footer-col-title">சேவைகள் & சட்டம் (Tools & Policies)</div>
+            <div class="footer-col-title" data-i18n="footer_tools_title">Services & Legal</div>
             <ul class="footer-links-list">
-              <li><a onclick="openChatListModal()">💬 எனது உரையாடல்கள் (OLX Chat)</a></li>
-              <li><a onclick="openBuyerBoardModal()">📋 மக்களின் தேவை (Buyer Demands)</a></li>
-              <li><a onclick="openCalculatorModal()">📐 நில அளவை மாற்றி (Land Calculator)</a></li>
-              <li><a onclick="openLegalAdviceModal()">⚖️ லீகல் அட்வைஸ் (Legal Advice)</a></li>
-              <li><a href="terms.html">📜 விதிமுறைகள் (Terms)</a></li>
-              <li><a href="privacy.html">🔒 தனியுரிமைக் கொள்கை (Privacy)</a></li>
-              <li><a href="refund.html">💳 ரீஃபண்ட் கொள்கை (Refund)</a></li>
+              <li><a onclick="openChatListModal()">💬 <span data-i18n="ftool_chat">My Chats</span></a></li>
+              <li><a onclick="openBuyerBoardModal()">📋 <span data-i18n="ftool_demands">Buyer Demands</span></a></li>
+              <li><a onclick="openCalculatorModal()">📐 <span data-i18n="ftool_calc">Land Unit Calculator</span></a></li>
+              <li><a onclick="openLegalAdviceModal()">⚖️ <span data-i18n="ftool_legal">Legal Advice</span></a></li>
+              <li><a href="terms.html">📜 <span data-i18n="ftool_terms">Terms & Conditions</span></a></li>
+              <li><a href="privacy.html">🔒 <span data-i18n="ftool_privacy">Privacy Policy</span></a></li>
+              <li><a href="refund.html">💳 <span data-i18n="ftool_refund">Refund Policy</span></a></li>
             </ul>
           </div>
 
           <!-- Col 4: About & Contact -->
           <div>
             <div class="footer-col-title">mithraads.com (Buy & Sell)</div>
-            <p style="font-size: 12.5px; color: var(--olx-text-sec); line-height: 1.5; margin-bottom: 10px;">
-              கார், பைக், மொபைல், எலக்ட்ரானிக்ஸ், பர்னிச்சர், வீடு, நிலம், வேலைவாய்ப்பு என அனைத்தையும் அருகிலேயே வாங்க விற்க நம்பகமான OLX சந்தை.
+            <p style="font-size: 12.5px; color: var(--mp-text-sec); line-height: 1.5; margin-bottom: 10px;" data-i18n="footer_about_desc">
+              Trusted local classifieds marketplace to buy & sell Cars, Bikes, Mobiles, Electronics, Furniture, Properties & Jobs near you.
             </p>
-            <div style="font-size: 12px; font-weight: 700; color: var(--olx-navy);">📞 தொலைபேசி: <a href="tel:+919894174944" style="color: inherit; text-decoration: none;">+91 98941 74944</a></div>
-            <div style="font-size: 12px; font-weight: 700; color: #25D366; margin-top: 4px;">💬 WhatsApp: <a href="https://wa.me/919894174944" target="_blank" style="color: inherit; text-decoration: none;">+91 98941 74944</a></div>
-            <div style="font-size: 12px; font-weight: 700; color: #002f34; margin-top: 4px;">✉️ மின்னஞ்சல்: <a href="mailto:tenkasidreams@gmail.com" style="color: inherit; text-decoration: none;">tenkasidreams@gmail.com</a></div>
+            <div style="font-size: 12px; font-weight: 700; color: var(--mp-navy);">📞 Phone: <a href="tel:+919942101990" style="color: inherit; text-decoration: none;">+91 99421 01990</a></div>
+            <div style="font-size: 12px; font-weight: 700; color: #25D366; margin-top: 4px;">💬 WhatsApp: <a href="https://wa.me/919942101990" target="_blank" style="color: inherit; text-decoration: none;">+91 99421 01990</a></div>
+            <div style="font-size: 12px; font-weight: 700; color: #002f34; margin-top: 4px;">✉️ Email: <a href="mailto:info@mithraads.com" style="color: inherit; text-decoration: none;">info@mithraads.com</a></div>
           </div>
 
         </div>
@@ -301,7 +301,7 @@
       </div>
     </footer>
 
-    <!-- 9. MOBILE STICKY BOTTOM NAVIGATION BAR (Balanced 5-Item OLX App Nav) -->
+    <!-- 9. MOBILE STICKY BOTTOM NAVIGATION BAR (Balanced 5-Item Marketplace App Nav) -->
     <nav class="mobile-bottom-nav">
       <a href="index.html" class="nav-item active" onclick="showAllCategories()">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
@@ -328,11 +328,11 @@
 
   <!-- ================= INTERACTIVE MODALS ================= -->
 
-  <!-- 1. Property Details Modal -->
+  <!-- 1. Listing Details Modal -->
   <div class="modal-overlay" id="propertyDetailModal">
     <div class="modal-sheet">
       <div class="modal-header">
-        <div class="modal-title">சொத்து முழு விவரம் (Property Details)</div>
+        <div class="modal-title">Listing Details</div>
         <button class="modal-close-btn" onclick="closeModal('propertyDetailModal')">✕</button>
       </div>
       <div class="modal-body" id="propertyDetailBody">
@@ -345,33 +345,33 @@
   <div class="modal-overlay" id="calculatorModal">
     <div class="modal-sheet">
       <div class="modal-header">
-        <div class="modal-title">📐 நில அளவை மாற்றி (Land Unit Calculator)</div>
+        <div class="modal-title">📐 Land Unit Calculator</div>
         <button class="modal-close-btn" onclick="closeModal('calculatorModal')">✕</button>
       </div>
       <div class="modal-body">
         <div class="calc-input-group">
-          <label>நில அளவு மதிப்பு உள்ளிடவும் (Enter Land Value):</label>
+          <label>Enter Land Area Value:</label>
           <input type="number" id="calcInputVal" value="5" step="any">
         </div>
         <div class="calc-input-group">
-          <label>அளவை அலகு (Select Unit):</label>
+          <label>Select Unit:</label>
           <select id="calcInputUnit">
-            <option value="cent" selected>சென்ட் (Cent)</option>
-            <option value="kuzhi">குழி (Kuzhi)</option>
-            <option value="acre">ஏக்கர் (Acre)</option>
-            <option value="ground">கிரவுண்ட் (Ground)</option>
-            <option value="hectare">ஹெக்டேர் (Hectare)</option>
-            <option value="sqft">சதுர அடி (Sq.Ft)</option>
+            <option value="cent" selected>Cent</option>
+            <option value="kuzhi">Kuzhi</option>
+            <option value="acre">Acre</option>
+            <option value="ground">Ground</option>
+            <option value="hectare">Hectare</option>
+            <option value="sqft">Square Feet (Sq.Ft)</option>
           </select>
         </div>
 
         <table class="calc-results-table">
-          <tr><td>சென்ட் (Cent)</td><td id="resCent">5.00</td></tr>
-          <tr><td>குழி (Kuzhi)</td><td id="resKuzhi">15.13</td></tr>
-          <tr><td>ஏக்கர் (Acre)</td><td id="resAcre">0.0500</td></tr>
-          <tr><td>கிரவுண்ட் (Ground)</td><td id="resGround">0.91</td></tr>
-          <tr><td>ஹெக்டேர் (Hectare)</td><td id="resHectare">0.0202</td></tr>
-          <tr><td>சதுர அடி (Sq.Ft)</td><td id="resSqft">2,178.0</td></tr>
+          <tr><td>Cent</td><td id="resCent">5.00</td></tr>
+          <tr><td>Kuzhi</td><td id="resKuzhi">15.13</td></tr>
+          <tr><td>Acre</td><td id="resAcre">0.0500</td></tr>
+          <tr><td>Ground</td><td id="resGround">0.91</td></tr>
+          <tr><td>Hectare</td><td id="resHectare">0.0202</td></tr>
+          <tr><td>Square Feet (Sq.Ft)</td><td id="resSqft">2,178.0</td></tr>
         </table>
       </div>
     </div>
@@ -381,7 +381,7 @@
   <div class="modal-overlay" id="buyerBoardModal">
     <div class="modal-sheet">
       <div class="modal-header">
-        <div class="modal-title">📋 மக்களின் தேவை (Buyer Demands Board)</div>
+        <div class="modal-title">📋 Buyer Demands Board</div>
         <button class="modal-close-btn" onclick="closeModal('buyerBoardModal')">✕</button>
       </div>
       <div class="modal-body" id="buyerBoardList">
@@ -390,25 +390,25 @@
     </div>
   </div>
 
-  <!-- 4. OLX 2-Step Post Free Ad Modal -->
+  <!-- 4. Marketplace 2-Step Post Free Ad Modal -->
   <div class="modal-overlay" id="postAdModal">
     <div class="modal-sheet" style="max-width: 640px;">
       <div class="modal-header">
-        <div class="modal-title" id="postAdModalHeaderTitle">POST YOUR AD (100% இலவச விளம்பரம்)</div>
+        <div class="modal-title" id="postAdModalHeaderTitle">POST YOUR AD (100% Free Listing)</div>
         <button class="modal-close-btn" onclick="closeModal('postAdModal')">✕</button>
       </div>
       <div class="modal-body">
-        <!-- OLX STEP 1: CHOOSE CATEGORY -->
+        <!-- STEP 1: CHOOSE CATEGORY -->
         <div id="sellStep1">
           <div style="font-size: 13px; font-weight: 800; color: #002F34; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 10px;">
-            Step 1 of 2: Choose a Category (பிரிவைத் தேர்ந்தெடுக்கவும்)
+            Step 1 of 2: Choose a Category
           </div>
-          <div class="olx-sell-cat-grid" id="sellCategoryPickerGrid">
+          <div class="mp-sell-cat-grid" id="sellCategoryPickerGrid">
             <!-- Populated via JS -->
           </div>
         </div>
 
-        <!-- OLX STEP 2: AD DETAILS -->
+        <!-- Marketplace STEP 2: AD DETAILS -->
         <div id="sellStep2" style="display: none;">
           <div style="display: flex; align-items: center; justify-content: space-between; background: #F7F8F9; border: 1px solid #D8DFE0; border-radius: 4px; padding: 10px 12px; margin-bottom: 14px;">
             <div>
@@ -419,71 +419,71 @@
           </div>
 
           <form id="postAdForm" onsubmit="handlePostAdSubmit(event)">
-            <input type="hidden" name="olxMainCategory" id="olxMainCategoryInput" value="Cars">
+            <input type="hidden" name="mainCategory" id="mainCategoryInput" value="Cars">
 
             <!-- Non-Real Estate Category Specific Fields (Dynamic) -->
-            <div id="olxGeneralCategoryFields" style="display: none; background: #F7F8F9; border: 1px solid #D8DFE0; border-radius: 6px; padding: 14px; margin-bottom: 14px;"></div>
+            <div id="generalCategoryFields" style="display: none; background: #F7F8F9; border: 1px solid #D8DFE0; border-radius: 6px; padding: 14px; margin-bottom: 14px;"></div>
 
             <!-- Real Estate Category Wrapper (Preserved When Category = Properties) -->
-            <div id="olxPropertiesSubForm" style="display: none;">
+            <div id="propertiesSubForm" style="display: none;">
               <div class="post-form-row">
-                <label>யார் பதிவு செய்கிறீர்கள்? (Who is posting?)*</label>
+                <label>Who is posting?*</label>
                 <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;">
                   <label class="poster-type-pill" style="display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;">
                     <input type="radio" name="posterType" value="Owner" checked style="accent-color: #002f34;">
-                    <span>உரிமையாளர்</span>
+                    <span>Owner</span>
                   </label>
                   <label class="poster-type-pill" style="display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;">
                     <input type="radio" name="posterType" value="Promoter" style="accent-color: #002f34;">
-                    <span>புரோமோட்டர்</span>
+                    <span>Promoter</span>
                   </label>
                   <label class="poster-type-pill" style="display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;">
                     <input type="radio" name="posterType" value="Builder" style="accent-color: #002f34;">
-                    <span>பில்டர்</span>
+                    <span>Builder</span>
                   </label>
                   <label class="poster-type-pill" style="display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;">
                     <input type="radio" name="posterType" value="Agent" style="accent-color: #002f34;">
-                    <span>ஏஜென்ட்</span>
+                    <span>Agent</span>
                   </label>
                 </div>
               </div>
 
               <div class="post-form-row">
-                <label>சொத்து வகை (Property Sub-Category)*</label>
+                <label>Property Sub-Category*</label>
                 <select name="propertyType" id="postPropertyTypeSelect" onchange="handlePropertyTypeChange(this.value)" style="font-weight: 700;">
-                  <option value="House">🏡 வீடு / தனி வீடு / வில்லா (House & Villa)</option>
-                  <option value="Land">📐 நிலம் / மனை (Land / Plot)</option>
-                  <option value="Farmland">🌴 தோட்டம் / விவசாயம் (Farmland)</option>
-                  <option value="Shop">🏪 கடை / வணிகம் (Shop)</option>
-                  <option value="Apartment">🏢 அபார்ட்மெண்ட் (Apartment)</option>
-                  <option value="Rental">🔑 வாடகைக்கு / லீஸ் (Rental)</option>
+                  <option value="House">🏡 House / Independent Villa</option>
+                  <option value="Land">📐 Land / Residential Plot</option>
+                  <option value="Farmland">🌴 Farmland / Agricultural Land</option>
+                  <option value="Shop">🏪 Shop / Commercial</option>
+                  <option value="Apartment">🏢 Apartment / Flat</option>
+                  <option value="Rental">🔑 Rental / Lease</option>
                 </select>
               </div>
 
-          <!-- DEDICATED HOUSE (வீடு) SPECIFIC FIELDS ACCORDING TO HANDWRITTEN NOTE -->
+          <!-- DEDICATED HOUSE SPECIFIC FIELDS -->
           <div id="houseSpecificSection" style="background: #F0F9FF; border: 1.5px solid #BAE6FD; border-radius: 12px; padding: 14px; margin-bottom: 16px;">
             <div style="font-size: 13.5px; font-weight: 800; color: #0369A1; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
-              <span>🏡</span> வீடு சிறப்பம்சங்கள் (House Details)
+              <span>🏡</span> House Details
             </div>
 
             <div class="post-form-row" style="margin-bottom: 12px;">
-              <label style="color: #0369A1;">வீட்டின் வகை (House Sub-Category)*</label>
+              <label style="color: #0369A1;">House Sub-Category*</label>
               <select name="houseSubType" id="postHouseSubTypeSelect" style="border-color: #7DD3FC;">
-                <option value="தனி வீடு">தனி வீடு (Independent House / Villa)</option>
-                <option value="கெஸ்ட் House">கெஸ்ட் House (Guest House)</option>
-                <option value="பண்ணை வீடு">பண்ணை வீடு (Farm House)</option>
-                <option value="குடிசை வீடு">குடிசை வீடு (Hut / Kudisai)</option>
-                <option value="நத்தம் பட்டா வீடு">நத்தம் பட்டா வீடு (Natham Patta House)</option>
-                <option value="ஓட்டு வீடு">ஓட்டு வீடு (Tiled Roof House)</option>
-                <option value="Un-Approved வீடு">Un-Approved வீடு (Unapproved House)</option>
-                <option value="பஞ்சாயத்து / DTCP அப்ரூவல்">பஞ்சாயத்து / DTCP அப்ரூவல் வீடு (Approved House)</option>
-                <option value="Finance வீடு">Finance வீடு (Bank Finance / Loan House)</option>
+                <option value="Independent House / Villa">Independent House / Villa</option>
+                <option value="Guest House">Guest House</option>
+                <option value="Farm House">Farm House</option>
+                <option value="Hut / Traditional House">Hut / Traditional House</option>
+                <option value="Natham Patta House">Natham Patta House</option>
+                <option value="Tiled Roof House">Tiled Roof House</option>
+                <option value="Unapproved House">Unapproved House</option>
+                <option value="Panchayat / DTCP Approved House">Panchayat / DTCP Approved House</option>
+                <option value="Bank Finance / Loan House">Bank Finance / Loan House</option>
               </select>
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
               <div>
-                <label style="font-size: 12px; font-weight: 700; color: #0369A1;">படுக்கையறை (BHK)*</label>
+                <label style="font-size: 12px; font-weight: 700; color: #0369A1;">Bedrooms (BHK)*</label>
                 <select name="houseBhk" style="border-color: #7DD3FC; padding: 8px;">
                   <option value="1">1 BHK</option>
                   <option value="2" selected>2 BHK</option>
@@ -493,223 +493,223 @@
                 </select>
               </div>
               <div>
-                <label style="font-size: 12px; font-weight: 700; color: #0369A1;">கட்டிட அளவு (Built Sq.Ft)*</label>
+                <label style="font-size: 12px; font-weight: 700; color: #0369A1;">Built Area (Sq.Ft)*</label>
                 <input type="number" name="builtAreaSqFt" placeholder="1200" style="border-color: #7DD3FC; padding: 8px;">
               </div>
             </div>
 
             <div class="post-form-row" style="margin-bottom: 12px;">
-              <label style="color: #0369A1;">வீட்டு நிலை (House Status / Stage)*</label>
+              <label style="color: #0369A1;">House Status / Stage*</label>
               <select name="houseStatus" style="border-color: #7DD3FC;">
-                <option value="Complete (முழுமை பெற்றது)">✅ முழுமை பெற்றது (Complete / Ready to Move)</option>
-                <option value="Incomplete (கட்டுமானத்தில் உள்ளது)">🏗️ கட்டுமானத்தில் உள்ளது (Under Construction)</option>
-                <option value="Working (பராமரிப்பில் உள்ளது)">🛠️ பராமரிப்பில் உள்ளது (Working / Renovation)</option>
+                <option value="Complete / Ready to Move">✅ Complete / Ready to Move</option>
+                <option value="Under Construction">🏗️ Under Construction</option>
+                <option value="Under Renovation">🛠️ Under Renovation</option>
               </select>
             </div>
 
             <div class="post-form-row" style="margin-bottom: 12px;">
-              <label style="color: #0369A1;">முக்கிய வசதிகள் & இணைப்புகள்</label>
+              <label style="color: #0369A1;">Key Amenities &amp; Connections</label>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px;">
                 <label style="display: flex; align-items: center; gap: 6px;">
-                  <input type="checkbox" name="houseAmenities" value="போர்வெல்" checked style="accent-color: #0284C7;"> போர்வெல்
+                  <input type="checkbox" name="houseAmenities" value="Borewell" checked style="accent-color: #0284C7;"> Borewell
                 </label>
                 <label style="display: flex; align-items: center; gap: 6px;">
-                  <input type="checkbox" name="houseAmenities" value="வீட்டு நல்லி (குடிநீர் இணைப்பு)" checked style="accent-color: #0284C7;"> வீட்டு நல்லி (குடிநீர்)
+                  <input type="checkbox" name="houseAmenities" value="Drinking Water Tap" checked style="accent-color: #0284C7;"> Drinking Water Tap
                 </label>
                 <label style="display: flex; align-items: center; gap: 6px;">
-                  <input type="checkbox" name="houseAmenities" value="EB மின் இணைப்பு" checked style="accent-color: #0284C7;"> EB மின் இணைப்பு
+                  <input type="checkbox" name="houseAmenities" value="EB Power Connection" checked style="accent-color: #0284C7;"> EB Power Connection
                 </label>
                 <label style="display: flex; align-items: center; gap: 6px;">
-                  <input type="checkbox" name="houseAmenities" value="காம்பவுண்ட் சுவர்" checked style="accent-color: #0284C7;"> காம்பவுண்ட் சுவர்
+                  <input type="checkbox" name="houseAmenities" value="Compound Wall" checked style="accent-color: #0284C7;"> Compound Wall
                 </label>
               </div>
             </div>
 
             <div class="post-form-row">
-              <label style="color: #0369A1;">வீட்டு வாசல் திசை (Facing)</label>
+              <label style="color: #0369A1;">Facing Direction</label>
               <select name="facing" style="border-color: #7DD3FC;">
-                <option value="கிழக்கு (East)">கிழக்கு (East)</option>
-                <option value="வடக்கு (North)">வடக்கு (North)</option>
-                <option value="தெற்கு (South)">தெற்கு (South)</option>
-                <option value="மேற்கு (West)">மேற்கு (West)</option>
-                <option value="வடகிழக்கு (North-East)">வடகிழக்கு (North-East)</option>
-                <option value="தென்கிழக்கு (South-East)">தென்கிழக்கு (South-East)</option>
-                <option value="கார்னர் வீடு">கார்னர் வீடு (Corner House)</option>
+                <option value="East">East</option>
+                <option value="North">North</option>
+                <option value="South">South</option>
+                <option value="West">West</option>
+                <option value="North-East">North-East</option>
+                <option value="South-East">South-East</option>
+                <option value="Corner House">Corner House</option>
               </select>
             </div>
           </div>
 
-          <!-- DEDICATED LAND (நிலம் / மனை) SPECIFIC FIELDS ACCORDING TO HANDWRITTEN NOTE -->
+          <!-- DEDICATED LAND SPECIFIC FIELDS -->
           <div id="landSpecificSection" style="display: none; background: #F0FDF4; border: 1.5px solid #BBF7D0; border-radius: 12px; padding: 14px; margin-bottom: 16px;">
             <div style="font-size: 13.5px; font-weight: 800; color: #047857; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
-              <span>🌾</span> நிலம் / பிளாட் விவரங்கள் (Land & Plot Details)
+              <span>🌾</span> Land &amp; Plot Details
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
               <div>
-                <label style="font-size: 12px; font-weight: 700; color: #047857;">நில அளவு (Area Value)*</label>
+                <label style="font-size: 12px; font-weight: 700; color: #047857;">Area Value*</label>
                 <input type="number" step="any" name="landAreaValue" id="landAreaValueInput" placeholder="10" value="10" style="border-color: #86EFAC; padding: 8px;">
               </div>
               <div>
-                <label style="font-size: 12px; font-weight: 700; color: #047857;">அளவை அலகு (Unit)*</label>
+                <label style="font-size: 12px; font-weight: 700; color: #047857;">Unit*</label>
                 <select name="landUnit" id="landUnitSelect" style="border-color: #86EFAC; padding: 8px;">
-                  <option value="Cent" selected>சென்ட் (Cent)</option>
-                  <option value="Acre">ஏக்கர் (Acre)</option>
-                  <option value="Kuzhi">குழி (Kuzhi)</option>
-                  <option value="Sq.Ft">சதுர அடி (Sq.Ft)</option>
+                  <option value="Cent" selected>Cent</option>
+                  <option value="Acre">Acre</option>
+                  <option value="Kuzhi">Kuzhi</option>
+                  <option value="Sq.Ft">Sq.Ft</option>
                 </select>
               </div>
             </div>
 
             <div class="post-form-row" style="margin-bottom: 12px;">
-              <label style="color: #047857;">நில அங்கீகாரம் (Approval Status)*</label>
+              <label style="color: #047857;">Approval Status*</label>
               <select name="landApproval" style="border-color: #86EFAC;">
-                <option value="DTCP Approved">① DTCP Approved (DTCP அப்ரூவல் மனை)</option>
-                <option value="RERA Approved">② RERA Approved (RERA அப்ரூவல் மனை)</option>
-                <option value="Panchayat Approved">③ Panchayat Approved (பஞ்சாயத்து அப்ரூவல் மனை)</option>
-                <option value="Unapproved">④ UnApproval (அப்ரூவல் இல்லாதது / நத்தம் பட்டா இடம்)</option>
+                <option value="DTCP Approved">DTCP Approved Plot</option>
+                <option value="RERA Approved">RERA Approved Plot</option>
+                <option value="Panchayat Approved">Panchayat Approved Plot</option>
+                <option value="Unapproved">Unapproved / Natham Patta</option>
               </select>
             </div>
 
             <div class="post-form-row" style="margin-bottom: 12px;">
-              <label style="color: #047857;">வங்கி கடன் வசதி (Finance / Bank Loan)*</label>
+              <label style="color: #047857;">Bank Loan / Finance*</label>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
                 <label style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; border: 1.5px solid #86EFAC; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; background: #ECFDF5; color: #047857;">
                   <input type="radio" name="landFinance" value="Yes" checked style="accent-color: #047857;">
-                  <span>① இருக்கு (Loan OK)</span>
+                  <span>Available (Loan OK)</span>
                 </label>
                 <label style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; background: white; color: #475569;">
                   <input type="radio" name="landFinance" value="No" style="accent-color: #047857;">
-                  <span>② இல்லை (No Loan)</span>
+                  <span>No Loan</span>
                 </label>
               </div>
             </div>
 
             <div class="post-form-row" style="margin-bottom: 12px;">
-              <label style="color: #047857;">நில நிலை & முக்கிய வசதிகள் (Land Amenities)</label>
+              <label style="color: #047857;">Land Amenities</label>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px;">
                 <label style="display: flex; align-items: center; gap: 6px;">
-                  <input type="checkbox" name="landAmenities" value="போர்வெல்" checked style="accent-color: #047857;"> 💧 போர்வெல்
+                  <input type="checkbox" name="landAmenities" value="Borewell" checked style="accent-color: #047857;"> 💧 Borewell
                 </label>
                 <label style="display: flex; align-items: center; gap: 6px;">
-                  <input type="checkbox" name="landAmenities" value="EB மின் இணைப்பு" checked style="accent-color: #047857;"> ⚡ EB மின் இணைப்பு
+                  <input type="checkbox" name="landAmenities" value="EB Power" checked style="accent-color: #047857;"> ⚡ EB Power
                 </label>
                 <label style="display: flex; align-items: center; gap: 6px;">
-                  <input type="checkbox" name="landAmenities" value="தார் ரோடு வசதி" checked style="accent-color: #047857;"> 🛣️ தார் ரோடு வசதி
+                  <input type="checkbox" name="landAmenities" value="Tar Road Access" checked style="accent-color: #047857;"> 🛣️ Tar Road Access
                 </label>
                 <label style="display: flex; align-items: center; gap: 6px;">
-                  <input type="checkbox" name="landAmenities" value="கம்பி வேலி / காம்பவுண்ட்" checked style="accent-color: #047857;"> 🧱 கம்பி / முள்வேலி
+                  <input type="checkbox" name="landAmenities" value="Fencing / Wall" checked style="accent-color: #047857;"> 🧱 Fencing / Wall
                 </label>
                 <label style="display: flex; align-items: center; gap: 6px;">
-                  <input type="checkbox" name="landAmenities" value="கிணறு / குடிநீர் வசதி" style="accent-color: #047857;"> 🚰 கிணறு / குடிநீர்
+                  <input type="checkbox" name="landAmenities" value="Well / Water" style="accent-color: #047857;"> 🚰 Well / Water
                 </label>
                 <label style="display: flex; align-items: center; gap: 6px;">
-                  <input type="checkbox" name="landAmenities" value="நஞ்சை நிலம்" style="accent-color: #047857;"> 🌾 நஞ்சை நிலம்
+                  <input type="checkbox" name="landAmenities" value="Wetland (Nanjai)" style="accent-color: #047857;"> 🌾 Wetland (Nanjai)
                 </label>
               </div>
             </div>
 
             <div class="post-form-row">
-              <label style="color: #047857;">நிலம் பார்க்கும் திசை (Facing)</label>
+              <label style="color: #047857;">Facing</label>
               <select name="landFacing" style="border-color: #86EFAC;">
-                <option value="கிழக்கு (East)">கிழக்கு (East)</option>
-                <option value="வடக்கு (North)">வடக்கு (North)</option>
-                <option value="தெற்கு (South)">தெற்கு (South)</option>
-                <option value="மேற்கு (West)">மேற்கு (West)</option>
-                <option value="வடகிழக்கு (North-East)">வடகிழக்கு (North-East)</option>
-                <option value="தென்கிழக்கு (South-East)">தென்கிழக்கு (South-East)</option>
-                <option value="கார்னர் பிளாட் (Corner Plot)">கார்னர் பிளாட் (Corner Plot)</option>
+                <option value="East">East</option>
+                <option value="North">North</option>
+                <option value="South">South</option>
+                <option value="West">West</option>
+                <option value="North-East">North-East</option>
+                <option value="South-East">South-East</option>
+                <option value="Corner Plot">Corner Plot</option>
               </select>
             </div>
           </div>
 
-          <!-- DEDICATED FARMLAND (தோட்டம்) SPECIFIC FIELDS ACCORDING TO HANDWRITTEN NOTE -->
+          <!-- DEDICATED FARMLAND SPECIFIC FIELDS -->
           <div id="farmSpecificSection" style="display: none; background: #F0FDF4; border: 1.5px solid #86EFAC; border-radius: 12px; padding: 14px; margin-bottom: 16px;">
             <div style="font-size: 13.5px; font-weight: 800; color: #166534; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
-              <span>🌴</span> தோட்டம் & விவசாய நில விவரங்கள் (Farmland Details)
+              <span>🌴</span> Farmland Details
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
               <div>
-                <label style="font-size: 12px; font-weight: 700; color: #166534;">தோட்ட அளவு (Farm Area)*</label>
+                <label style="font-size: 12px; font-weight: 700; color: #166534;">Farm Area*</label>
                 <input type="number" step="any" name="farmAreaValue" id="farmAreaValueInput" placeholder="2" value="2" style="border-color: #86EFAC; padding: 8px;">
               </div>
               <div>
-                <label style="font-size: 12px; font-weight: 700; color: #166534;">அளவை அலகு (Unit)*</label>
+                <label style="font-size: 12px; font-weight: 700; color: #166534;">Unit*</label>
                 <select name="farmUnit" id="farmUnitSelect" style="border-color: #86EFAC; padding: 8px;">
-                  <option value="Acre" selected>ஏக்கர் (Acre)</option>
-                  <option value="Cent">சென்ட் (Cent)</option>
-                  <option value="Kuzhi">குழி (Kuzhi)</option>
-                  <option value="Sq.Ft">சதுர அடி (Sq.Ft)</option>
+                  <option value="Acre" selected>Acre</option>
+                  <option value="Cent">Cent</option>
+                  <option value="Kuzhi">Kuzhi</option>
+                  <option value="Sq.Ft">Sq.Ft</option>
                 </select>
               </div>
             </div>
 
             <div class="post-form-row" style="margin-bottom: 12px;">
-              <label style="color: #166534;">நீர் & மின்சார வசதி (Water & Free Agri EB)*</label>
+              <label style="color: #166534;">Water &amp; Agri Electricity*</label>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px;">
                 <label style="display: flex; align-items: center; gap: 6px;">
-                  <input type="checkbox" name="farmWaterEb" value="போர்வெல்" checked style="accent-color: #166534;"> 💧 போர்வெல் (Borewell)
+                  <input type="checkbox" name="farmWaterEb" value="Borewell" checked style="accent-color: #166534;"> 💧 Borewell
                 </label>
                 <label style="display: flex; align-items: center; gap: 6px;">
-                  <input type="checkbox" name="farmWaterEb" value="இலவச விவசாய EB" checked style="accent-color: #166534;"> ⚡ இலவச விவசாய EB (Free)
+                  <input type="checkbox" name="farmWaterEb" value="Free Agri EB" checked style="accent-color: #166534;"> ⚡ Free Agri EB
                 </label>
                 <label style="display: flex; align-items: center; gap: 6px;">
-                  <input type="checkbox" name="farmWaterEb" value="கிணறு" checked style="accent-color: #166534;"> 🚰 கிணறு (Open Well)
+                  <input type="checkbox" name="farmWaterEb" value="Open Well" checked style="accent-color: #166534;"> 🚰 Open Well
                 </label>
                 <label style="display: flex; align-items: center; gap: 6px;">
-                  <input type="checkbox" name="farmWaterEb" value="கமர்ஷியல் EB" style="accent-color: #166534;"> 💡 கமர்ஷியல் EB
+                  <input type="checkbox" name="farmWaterEb" value="Commercial EB" style="accent-color: #166534;"> 💡 Commercial EB
                 </label>
               </div>
             </div>
 
             <div class="post-form-row" style="margin-bottom: 12px;">
-              <label style="color: #166534;">தோட்டத்தில் மரங்கள் உள்ளதா? (Trees / Plantation)*</label>
+              <label style="color: #166534;">Trees / Plantation*</label>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px;">
                 <label style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 6px; border: 1.5px solid #86EFAC; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; background: #ECFDF5; color: #166534;">
                   <input type="radio" name="hasTrees" value="Yes" checked style="accent-color: #166534;">
-                  <span>ஆம் (மரங்கள் உண்டு)</span>
+                  <span>Yes (With Trees)</span>
                 </label>
                 <label style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 6px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; background: white; color: #475569;">
                   <input type="radio" name="hasTrees" value="No" style="accent-color: #166534;">
-                  <span>இல்லை (வெறும் நிலம்)</span>
+                  <span>No (Vacant Land)</span>
                 </label>
               </div>
-              <input type="text" name="treesDetail" placeholder="உதா: 120 தென்னை மரங்கள், 15 மாமரம், 5 தேக்கு" style="border-color: #86EFAC; padding: 8px; font-size: 12.5px;">
+              <input type="text" name="treesDetail" placeholder="e.g. 120 Coconut trees, 15 Mango, 5 Teak" style="border-color: #86EFAC; padding: 8px; font-size: 12.5px;">
             </div>
 
             <div class="post-form-row" style="margin-bottom: 12px;">
-              <label style="color: #166534;">மாத மகசூல் வருமானம் உள்ளதா? (Yield / Monthly Income)*</label>
+              <label style="color: #166534;">Yield / Monthly Income*</label>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px;">
                 <label style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 6px; border: 1.5px solid #86EFAC; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; background: #ECFDF5; color: #166534;">
                   <input type="radio" name="hasIncome" value="Yes" checked style="accent-color: #166534;">
-                  <span>ஆம் (வருமானம் உண்டு)</span>
+                  <span>Yes (Generating Income)</span>
                 </label>
                 <label style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 6px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; background: white; color: #475569;">
                   <input type="radio" name="hasIncome" value="No" style="accent-color: #166534;">
-                  <span>இல்லை</span>
+                  <span>No</span>
                 </label>
               </div>
-              <input type="text" name="incomeDetail" placeholder="உதா: மாதம் ₹45,000 தேங்காய் & பால் மகசூல்" style="border-color: #86EFAC; padding: 8px; font-size: 12.5px;">
+              <input type="text" name="incomeDetail" placeholder="e.g. ₹45,000/month coconut yield" style="border-color: #86EFAC; padding: 8px; font-size: 12.5px;">
             </div>
 
             <div class="post-form-row">
-              <label style="color: #166534;">தோட்டம் பார்க்கும் திசை (Facing)</label>
+              <label style="color: #166534;">Facing</label>
               <select name="farmFacing" style="border-color: #86EFAC;">
-                <option value="கிழக்கு (East)">கிழக்கு (East)</option>
-                <option value="வடக்கு (North)">வடக்கு (North)</option>
-                <option value="தெற்கு (South)">தெற்கு (South)</option>
-                <option value="மேற்கு (West)">மேற்கு (West)</option>
-                <option value="வடகிழக்கு (North-East)">வடகிழக்கு (North-East)</option>
-                <option value="தென்கிழக்கு (South-East)">தென்கிழக்கு (South-East)</option>
+                <option value="East">East</option>
+                <option value="North">North</option>
+                <option value="South">South</option>
+                <option value="West">West</option>
+                <option value="North-East">North-East</option>
+                <option value="South-East">South-East</option>
               </select>
             </div>
           </div>
 
-          <!-- DEDICATED APARTMENT (அபார்ட்மெண்ட்) SPECIFIC FIELDS ACCORDING TO HANDWRITTEN NOTE -->
+          <!-- DEDICATED APARTMENT SPECIFIC FIELDS -->
           <div id="apartmentSpecificSection" style="display: none; background: #EFF6FF; border: 1.5px solid #93C5FD; border-radius: 12px; padding: 14px; margin-bottom: 16px;">
             <div style="font-size: 13.5px; font-weight: 800; color: #1D4ED8; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
-              <span>🏢</span> அபார்ட்மெண்ட் விவரங்கள் (Apartment Details)
+              <span>🏢</span> Apartment Details
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px;">
@@ -734,160 +734,160 @@
             </div>
 
             <div class="post-form-row" style="margin-bottom: 12px;">
-              <label style="color: #1D4ED8;">லிஃப்ட் வசதி (Lift / Elevator)*</label>
+              <label style="color: #1D4ED8;">Lift / Elevator*</label>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
                 <label style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; border: 1.5px solid #93C5FD; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; background: #DBEAFE; color: #1D4ED8;">
                   <input type="radio" name="aptLift" value="Yes" checked style="accent-color: #1D4ED8;">
-                  <span>🛗 லிஃப்ட் உண்டு (Lift Available)</span>
+                  <span>🛗 Lift Available</span>
                 </label>
                 <label style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; background: white; color: #475569;">
                   <input type="radio" name="aptLift" value="No" style="accent-color: #1D4ED8;">
-                  <span>லிஃப்ட் இல்லை (No Lift)</span>
+                  <span>No Lift</span>
                 </label>
               </div>
             </div>
 
             <div class="post-form-row" style="margin-bottom: 12px;">
-              <label style="color: #1D4ED8;">அபார்ட்மெண்ட் அப்ரூவல் (Approval)*</label>
+              <label style="color: #1D4ED8;">Approval*</label>
               <select name="aptApproval" style="border-color: #93C5FD;">
-                <option value="CMDA / DTCP Approved">① CMDA / DTCP Approved</option>
-                <option value="RERA Approved">② RERA Approved</option>
-                <option value="Unapproved">③ UnApproved</option>
+                <option value="CMDA / DTCP Approved">CMDA / DTCP Approved</option>
+                <option value="RERA Approved">RERA Approved</option>
+                <option value="Unapproved">Unapproved</option>
               </select>
             </div>
 
             <div class="post-form-row" style="margin-bottom: 12px;">
-              <label style="color: #1D4ED8;">தண்ணீர் வசதி (Water Facility)*</label>
+              <label style="color: #1D4ED8;">Water Facility*</label>
               <select name="aptWater" style="border-color: #93C5FD;">
-                <option value="Bore + Govt Water (இரண்டும்)">💧 Bore Water + Government Water (இரண்டும்)</option>
-                <option value="Bore Water">💧 போர்வெல் மட்டும் (Bore Water)</option>
-                <option value="Government Water">🚰 நகராட்சி குடிநீர் மட்டும் (Govt Water)</option>
+                <option value="Bore + Govt Water">💧 Bore Water + Government Water</option>
+                <option value="Bore Water">💧 Bore Water Only</option>
+                <option value="Government Water">🚰 Government Water Only</option>
               </select>
             </div>
 
             <div class="post-form-row">
-              <label style="color: #1D4ED8;">மெயின் டோர் திசை (Facing)</label>
+              <label style="color: #1D4ED8;">Main Door Facing</label>
               <select name="aptFacing" style="border-color: #93C5FD;">
-                <option value="கிழக்கு (East)">கிழக்கு (East)</option>
-                <option value="வடக்கு (North)">வடக்கு (North)</option>
-                <option value="தெற்கு (South)">தெற்கு (South)</option>
-                <option value="மேற்கு (West)">மேற்கு (West)</option>
-                <option value="வடகிழக்கு (North-East)">வடகிழக்கு (North-East)</option>
+                <option value="East">East</option>
+                <option value="North">North</option>
+                <option value="South">South</option>
+                <option value="West">West</option>
+                <option value="North-East">North-East</option>
               </select>
             </div>
           </div>
 
-          <!-- DEDICATED RENTAL (வாடகை சொத்து) SPECIFIC FIELDS ACCORDING TO HANDWRITTEN NOTE -->
+          <!-- DEDICATED RENTAL SPECIFIC FIELDS -->
           <div id="rentalSpecificSection" style="display: none; background: #FFF7ED; border: 1.5px solid #FDBA74; border-radius: 12px; padding: 14px; margin-bottom: 16px;">
             <div style="font-size: 13.5px; font-weight: 800; color: #C2410C; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
-              <span>🔑</span> வாடகை சொத்து விவரங்கள் (Rental & Lease Details)
+              <span>🔑</span> Rental &amp; Lease Details
             </div>
 
             <div class="post-form-row" style="margin-bottom: 12px;">
-              <label style="color: #C2410C;">வாடகை சொத்து வகை (Sub-Category from Boxes)*</label>
+              <label style="color: #C2410C;">Rental Property Type*</label>
               <select name="rentalSubType" id="postRentalSubTypeSelect" style="border-color: #FDBA74; font-weight: 700;">
-                <option value="வீடு (House)">🏡 வீடு (House for Rent)</option>
-                <option value="கடை (Shop)">🏪 கடை (Shop for Rent)</option>
-                <option value="Complex (வணிக வளாகம்)">🏢 Complex (Commercial Complex)</option>
-                <option value="காலி இடம் (Vacant Land)">📐 காலி இடம் (Vacant Land for Lease)</option>
-                <option value="தோட்டம் (குத்தகைக்கு)">🌴 தோட்டம் (குத்தகைக்கு - Farmland Lease)</option>
-                <option value="Business (வணிக இடம்)">🏭 Business (Industrial / Commercial Space)</option>
-                <option value="அலுவலகம் (Office)">💼 அலுவலகம் (Office Space)</option>
+                <option value="House">🏡 House for Rent</option>
+                <option value="Shop">🏪 Shop for Rent</option>
+                <option value="Commercial Complex">🏢 Commercial Complex</option>
+                <option value="Vacant Land">📐 Vacant Land for Lease</option>
+                <option value="Farmland Lease">🌴 Farmland Lease</option>
+                <option value="Industrial / Commercial Space">🏭 Industrial / Commercial Space</option>
+                <option value="Office Space">💼 Office Space</option>
               </select>
             </div>
 
             <div class="post-form-row" style="margin-bottom: 12px;">
-              <label style="color: #C2410C;">வாடகை முறை (Rent or Lease)*</label>
+              <label style="color: #C2410C;">Plan Type (Rent or Lease)*</label>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
                 <label style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; border: 1.5px solid #FDBA74; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; background: #FFEDD5; color: #C2410C;">
                   <input type="radio" name="rentalPlanType" value="Rent" checked style="accent-color: #C2410C;">
-                  <span>மாத வாடகை (Monthly Rent)</span>
+                  <span>Monthly Rent</span>
                 </label>
                 <label style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; background: white; color: #475569;">
                   <input type="radio" name="rentalPlanType" value="Lease" style="accent-color: #C2410C;">
-                  <span>முழு லீஸ் (Full Lease / ஒத்தி)</span>
+                  <span>Full Lease</span>
                 </label>
               </div>
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
               <div>
-                <label style="font-size: 12px; font-weight: 700; color: #C2410C;">அட்வான்ஸ் முன்பணம் ₹ (Advance)*</label>
+                <label style="font-size: 12px; font-weight: 700; color: #C2410C;">Advance Amount ₹*</label>
                 <input type="number" name="rentalAdvance" placeholder="50000" value="50000" style="border-color: #FDBA74; padding: 8px;">
               </div>
               <div>
-                <label style="font-size: 12px; font-weight: 700; color: #C2410C;">மாத வாடகை / லீஸ் தொகை ₹*</label>
+                <label style="font-size: 12px; font-weight: 700; color: #C2410C;">Monthly Rent / Lease ₹*</label>
                 <input type="number" name="rentalMonthlyAmount" placeholder="8500" value="8500" style="border-color: #FDBA74; padding: 8px;">
               </div>
             </div>
           </div>
 
           <div class="post-form-row">
-            <label>நில அளவு மதிப்பு & அலகு (Land Area)</label>
+            <label>Land Area &amp; Unit</label>
             <div style="display: flex; gap: 8px;">
               <input type="number" name="landUnitValue" placeholder="3" style="width: 50%;">
               <select name="landUnit" style="width: 50%;">
-                <option value="Cent">சென்ட் (Cent)</option>
-                <option value="Sq.Ft">ச.அடி (Sq.Ft)</option>
-                <option value="Kuzhi">குழி (Kuzhi)</option>
-                <option value="Acre">ஏக்கர் (Acre)</option>
+                <option value="Cent">Cent</option>
+                <option value="Sq.Ft">Sq.Ft</option>
+                <option value="Kuzhi">Kuzhi</option>
+                <option value="Acre">Acre</option>
               </select>
             </div>
           </div>
-            </div><!-- End #olxPropertiesSubForm -->
+            </div><!-- End #propertiesSubForm -->
 
           <div class="post-form-row">
-            <label>விளம்பரத் தலைப்பு (Ad Title)*</label>
-            <input type="text" name="title" id="postAdTitleInput" required placeholder="உதா: Maruti Swift VXi 2021 / Apple iPhone 14 / 2 BHK House">
+            <label>Ad Title*</label>
+            <input type="text" name="title" id="postAdTitleInput" required placeholder="e.g. Maruti Swift VXi 2021 / Apple iPhone 14 / 2 BHK House">
           </div>
 
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;" class="post-form-row">
             <div>
-              <label id="postAdPriceLabel">விலை ₹ (Price)*</label>
-              <input type="number" name="price" id="postAdPriceInput" required placeholder="உதா: 45000">
+              <label id="postAdPriceLabel">Price ₹*</label>
+              <input type="number" name="price" id="postAdPriceInput" required placeholder="e.g. 45000">
             </div>
             <div>
-              <label>விலை முறை</label>
+              <label>Price Type</label>
               <select name="priceType">
-                <option value="Negotiable">பேசிக்கலாம் (Negotiable)</option>
-                <option value="Fixed">நிலையானது (Fixed)</option>
+                <option value="Negotiable">Negotiable</option>
+                <option value="Fixed">Fixed</option>
               </select>
             </div>
           </div>
 
           <div class="post-form-row">
-            <label>புகைப்படங்கள் சேர்க்கவும் (Upload Photos - Up to 4)</label>
-            <div class="olx-photo-upload-box" onclick="document.getElementById('sellPhotoFiles').click()">
+            <label>Upload Photos (Up to 4)</label>
+            <div class="mp-photo-upload-box" onclick="document.getElementById('sellPhotoFiles').click()">
               <div style="font-size: 22px; margin-bottom: 4px;">📷</div>
-              <div style="font-size: 13px; font-weight: 800; color: #002F34;">படங்களைத் தேர்ந்தெடுக்க கிளிக் செய்யவும் (Add Photos)</div>
-              <div style="font-size: 11px; color: #6C8385; margin-top: 2px;">JPG / PNG / WebP — நேராக உங்கள் போன்/கணினியிலிருந்து பதிவேற்றலாம்</div>
+              <div style="font-size: 13px; font-weight: 800; color: #002F34;">Click to Add Photos</div>
+              <div style="font-size: 11px; color: #6C8385; margin-top: 2px;">JPG / PNG / WebP — Upload directly from phone or computer</div>
               <input type="file" id="sellPhotoFiles" accept="image/*" multiple style="display: none;" onchange="handleSellPhotosSelected(this)">
             </div>
-            <div class="olx-photo-previews" id="sellPhotoPreviews"></div>
-            <input type="url" name="imageUrl" placeholder="அல்லது Image URL (விருப்பத்தேர்வு: https://...)" style="margin-top: 8px;">
+            <div class="mp-photo-previews" id="sellPhotoPreviews"></div>
+            <input type="url" name="imageUrl" placeholder="Or Image URL (optional: https://...)" style="margin-top: 8px;">
           </div>
 
           <div class="post-form-row">
-            <label>இடம் / ஊர் (Location)*</label>
+            <label>Location / City*</label>
             <div style="display: flex; gap: 8px;">
-              <input type="text" name="location" id="postAdLocationInput" required placeholder="உதா: தென்காசி, திருநெல்வேலி, சென்னை" style="flex: 1;">
+              <input type="text" name="location" id="postAdLocationInput" required placeholder="e.g. Tenkasi, Tirunelveli, Chennai" style="flex: 1;">
               <button type="button" id="postAdGpsBtn" onclick="fillPostAdGpsLocation()" style="padding: 0 12px; background: #EFF6FF; color: #1D4ED8; border: 1.5px solid #93C5FD; border-radius: 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;">📍 GPS</button>
             </div>
           </div>
 
           <div class="post-form-row">
-            <label>பெயர் & செல்போன் எண் (Seller Contact)*</label>
+            <label>Seller Name &amp; Mobile Number*</label>
             <div style="display: flex; gap: 8px;">
-              <input type="text" name="sellerName" required placeholder="உங்கள் பெயர்" style="width: 50%;">
-              <input type="tel" name="sellerPhone" required placeholder="98941 74944" style="width: 50%;">
+              <input type="text" name="sellerName" required placeholder="Your Name" style="width: 50%;">
+              <input type="tel" name="sellerPhone" required placeholder="99421 01990" style="width: 50%;">
             </div>
           </div>
 
           <div class="post-form-row">
-            <label>முழு விவரம் (Description)</label>
-            <textarea name="description" id="postAdDescInput" placeholder="பொருளின் நிலை, சிறப்புகள், மாடல், உத்தரவாதம் போன்ற முழு விவரங்களை உள்ளிடவும்..."></textarea>
+            <label>Description</label>
+            <textarea name="description" id="postAdDescInput" placeholder="Describe condition, features, model year, warranty, or key highlights..."></textarea>
           </div>
-          <button type="submit" class="post-submit-btn" id="submitPostAdBtn">✨ 100% இலவசமாக விளம்பரம் பதிவிடு (Post Now)</button>
+          <button type="submit" class="post-submit-btn" id="submitPostAdBtn">✨ Post Ad for Free</button>
         </form>
         </div><!-- End #sellStep2 -->
       </div>
@@ -899,12 +899,12 @@
     <div class="modal-sheet" style="max-width: 480px; text-align: center;">
       <div style="padding: 24px 16px;">
         <div style="font-size: 54px; margin-bottom: 12px;">🎉</div>
-        <h3 style="font-size: 20px; font-weight: 800; color: #065F46; margin-bottom: 8px;">100% இலவச விளம்பரம் சமர்ப்பிக்கப்பட்டது!</h3>
+        <h3 style="font-size: 20px; font-weight: 800; color: #065F46; margin-bottom: 8px;">Free Ad Submitted Successfully!</h3>
         <p style="font-size: 14px; color: #475569; line-height: 1.6; margin-bottom: 20px;">
-          உங்கள் விளம்பரம் வெற்றிகரமாக <strong>சூப்பர் அட்மின் ஒப்புதலுக்காக (Super Admin Approval)</strong> அனுப்பப்பட்டுள்ளது.<br><br>
-          போலி விளம்பரங்களைத் தடுத்து தரமான பட்டியலை உறுதி செய்ய, நிர்வாகி சரிபார்த்து சில நிமிடங்களில் <strong>ஒப்புதல் (Approval)</strong> அளித்தவுடன் உங்கள் சொத்து முகப்புப் பக்கத்தில் நேரலையாக அனைவருக்கும் தெரியும்!
+          Your listing has been sent for <strong>Super Admin Approval</strong>.<br><br>
+          To keep our marketplace trusted and spam-free, our team will verify and approve your ad within minutes so it appears live on the homepage!
         </p>
-        <button class="post-submit-btn" onclick="closeModal('postAdSuccessModal')" style="width: 100%; max-width: 220px; margin: 0 auto; display: inline-block;">சரி, மகிழ்ச்சி! (Done)</button>
+        <button class="post-submit-btn" onclick="closeModal('postAdSuccessModal')" style="width: 100%; max-width: 220px; margin: 0 auto; display: inline-block;">Done</button>
       </div>
     </div>
   </div>
@@ -913,7 +913,7 @@
   <div class="modal-overlay" id="googleLoginModal">
     <div class="modal-sheet" style="max-width: 440px;">
       <div class="modal-header">
-        <div class="modal-title">Google Login / உள்நுழைக</div>
+        <div class="modal-title">Sign In / My Account</div>
         <button class="modal-close-btn" onclick="closeModal('googleLoginModal')">✕</button>
       </div>
       <div class="modal-body" id="googleLoginBody">
@@ -922,34 +922,34 @@
     </div>
   </div>
 
-  <!-- 5.1 Primary Mobile Number Collection Modal (No OTP Needed) -->
+  <!-- 5.1 Primary Mobile Number Collection Modal -->
   <div class="modal-overlay" id="userPhoneModal">
     <div class="modal-sheet" style="max-width: 440px; padding: 0; overflow: hidden; border-radius: 16px;">
       <div style="background: linear-gradient(135deg, #002f34 0%, #004d40 100%); color: #fff; padding: 20px 24px; position: relative;">
         <button class="modal-close-btn" style="position: absolute; right: 16px; top: 16px; color: #fff; background: rgba(255,255,255,0.15); border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-size: 14px;" onclick="closeModal('userPhoneModal')">✕</button>
         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
           <span style="font-size: 22px;">📱</span>
-          <div style="font-size: 17px; font-weight: 800;">செல்போன் எண் பதிவு</div>
+          <div style="font-size: 17px; font-weight: 800;">Add Mobile Number</div>
         </div>
-        <div style="font-size: 12px; color: #E0F2FE;">இலவச 3 தொடர்புகளைப் பெற உங்கள் மொபைல் எண்ணை உள்ளிடவும்</div>
+        <div style="font-size: 12px; color: #E0F2FE;">Enter your mobile number to unlock 3 free seller contacts</div>
       </div>
       <div class="modal-body" style="padding: 22px 24px;">
         <form onsubmit="handleUserPhoneSubmit(event)">
           <div style="font-size: 13px; color: #475569; margin-bottom: 14px; line-height: 1.5;">
-            வணக்கம் <b id="userPhoneModalName" style="color: #0F172A;">பயனரே</b>! உங்கள் Gmail கணக்கு (<span id="userPhoneModalEmail" style="color:#0284C7; font-weight:700;"></span>) வெற்றிகரமாக இணைக்கப்பட்டுள்ளது.
+            Welcome <b id="userPhoneModalName" style="color: #0F172A;">User</b>! Your Gmail account (<span id="userPhoneModalEmail" style="color:#0284C7; font-weight:700;"></span>) is linked.
           </div>
           <div style="margin-bottom: 16px;">
-            <label style="display: block; font-size: 12.5px; font-weight: 700; color: #1E293B; margin-bottom: 6px;">உங்கள் 10 இலக்க செல்போன் எண் *</label>
+            <label style="display: block; font-size: 12.5px; font-weight: 700; color: #1E293B; margin-bottom: 6px;">10-Digit Mobile Number *</label>
             <div style="display: flex; gap: 8px;">
               <span style="padding: 11px 12px; background: #F1F5F9; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 14px; font-weight: 700; color: #1E293B;">+91</span>
-              <input type="tel" id="primaryUserPhoneInput" required maxlength="10" placeholder="உதா: 98941 74944" style="flex: 1; padding: 11px 14px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 15px; font-weight: 600;">
+              <input type="tel" id="primaryUserPhoneInput" required maxlength="10" placeholder="e.g. 99421 01990" style="flex: 1; padding: 11px 14px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 15px; font-weight: 600;">
             </div>
             <div style="font-size: 11.5px; color: #059669; font-weight: 700; margin-top: 6px; display: flex; align-items: center; gap: 4px;">
-              <span>✓</span> OTP தேவையில்லை - ஒருமுறை உள்ளிட்டால் போதுமானது!
+              <span>✓</span> No OTP required - save once and continue!
             </div>
           </div>
           <button type="submit" style="width: 100%; background: #002f34; color: #fff; border: none; padding: 13px; border-radius: 8px; font-size: 14.5px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(0,47,52,0.25);">
-            🔓 சேமித்து இலவச தொடர்பை பார்க்கவும்
+            🔓 Save &amp; Unlock Free Contact
           </button>
         </form>
       </div>
@@ -963,9 +963,9 @@
         <button class="modal-close-btn" style="position: absolute; right: 16px; top: 16px; color: #fff; background: rgba(255,255,255,0.15); border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 14px;" onclick="closeModal('contactUnlockModal')">✕</button>
         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
           <span style="font-size: 22px;">🔒</span>
-          <div style="font-size: 18px; font-weight: 800;">உரிமையாளர் தொடர்பு எண்</div>
+          <div style="font-size: 18px; font-weight: 800;">Seller Contact Number</div>
         </div>
-        <div style="font-size: 12px; color: #E0F2FE;">நேரடி நில உரிமையாளரின் செல்போன் & WhatsApp எண்</div>
+        <div style="font-size: 12px; color: #E0F2FE;">Direct mobile &amp; WhatsApp number of the verified seller</div>
       </div>
       <div class="modal-body" id="contactUnlockBody" style="padding: 20px 24px;">
         <!-- Injected via JS dynamically -->
@@ -980,57 +980,57 @@
         <button class="modal-close-btn" style="position: absolute; right: 16px; top: 16px; color: #fff; background: rgba(255,255,255,0.15); border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 14px;" onclick="closeModal('legalAdviceModal')">✕</button>
         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
           <span style="font-size: 24px;">⚖️</span>
-          <div style="font-size: 18px; font-weight: 800;">வழக்கறிஞர் சட்ட ஆலோசனை</div>
+          <div style="font-size: 18px; font-weight: 800;">Legal Advice &amp; Verification</div>
         </div>
-        <div style="font-size: 12.5px; color: #E2E8F0; line-height: 1.5;">தென்காசி மாவட்ட அனுபவமிக்க வழக்கறிஞர்களின் சொத்து ஆவண சரிபார்ப்பு & வழிகாட்டுதல்</div>
+        <div style="font-size: 12.5px; color: #E2E8F0; line-height: 1.5;">Experienced property legal guidance &amp; document verification across Tenkasi &amp; Tamil Nadu</div>
       </div>
       <div class="modal-body" style="padding: 22px 24px;">
         <form id="legalAdviceForm" onsubmit="handleLegalAdviceSubmit(event)">
           <div class="post-form-row">
-            <label>உங்கள் பெயர் (Your Name)*</label>
-            <input type="text" name="name" required placeholder="உதா: முருகன்">
+            <label>Your Name*</label>
+            <input type="text" name="name" required placeholder="e.g. Murugan">
           </div>
 
           <div class="post-form-row">
-            <label>செல்போன் எண் (Mobile Number for Call & WhatsApp)*</label>
-            <input type="tel" name="phone" required placeholder="உதா: 98941 74944">
+            <label>Mobile Number (Call &amp; WhatsApp)*</label>
+            <input type="tel" name="phone" required placeholder="e.g. 99421 01990">
           </div>
 
           <div class="post-form-row">
-            <label>சொத்து உள்ள ஊர் / மாவட்டம் (Property Location)*</label>
-            <input type="text" name="location" required placeholder="உதா: தென்காசி, பாவூர்சத்திரம், சங்கரன்கோவில்">
+            <label>Property Location*</label>
+            <input type="text" name="location" required placeholder="e.g. Tenkasi, Pavoorchatram, Sankarankovil">
           </div>
 
           <div class="post-form-row">
-            <label>தேவைப்படும் சட்ட சேவை வகை (Service Needed)*</label>
+            <label>Legal Service Needed*</label>
             <select name="serviceType" style="font-weight: 700;">
-              <option value="பத்திர ஆவண சரிபார்ப்பு">📜 பத்திர ஆவண சரிபார்ப்பு (Document Verification)</option>
-              <option value="பட்டா & சிட்டா பெயர் மாற்றம்">📑 பட்டா & சிட்டா பெயர் மாற்றம் (Patta Transfer)</option>
-              <option value="வில்லங்க சான்றிதழ் ஆய்வு (EC)">🔍 வில்லங்க சான்றிதழ் ஆய்வு (EC Verification)</option>
-              <option value="எல்லை அளவீடு & சர்வே">📐 எல்லை அளவீடு & சர்வே (Land Survey)</option>
-              <option value="DTCP / RERA அப்ரூவல் வழிகாட்டுதல்">🏛️ DTCP / RERA அப்ரூவல் வழிகாட்டுதல்</option>
-              <option value="பொதுவான சட்ட ஆலோசனை">⚖️ பொதுவான ரியல் எஸ்டேட் சட்ட ஆலோசனை</option>
+              <option value="Document &amp; Deed Verification">📜 Document &amp; Deed Verification</option>
+              <option value="Patta &amp; Chitta Transfer">📑 Patta &amp; Chitta Transfer</option>
+              <option value="Encumbrance Certificate (EC) Check">🔍 Encumbrance Certificate (EC) Check</option>
+              <option value="Land Survey &amp; Boundary Check">📐 Land Survey &amp; Boundary Check</option>
+              <option value="DTCP / RERA Approval Guidance">🏛️ DTCP / RERA Approval Guidance</option>
+              <option value="General Real Estate Legal Advice">⚖️ General Real Estate Legal Advice</option>
             </select>
           </div>
 
           <div class="post-form-row">
-            <label>கூடுதல் விவரங்கள் / குறிப்பு (Notes)</label>
-            <textarea name="notes" placeholder="சொத்து பற்றிய விபரம் அல்லது உங்கள் சந்தேகங்களை குறிப்பிடவும்..."></textarea>
+            <label>Additional Notes</label>
+            <textarea name="notes" placeholder="Enter details or questions about your property or documents..."></textarea>
           </div>
 
           <button type="submit" id="submitLegalAdviceBtn" style="width: 100%; background: linear-gradient(135deg, #0F172A, #1E293B); color: #fff; border: 1px solid #F59E0B; padding: 13px; border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(15,23,42,0.3); display: flex; align-items: center; justify-content: center; gap: 8px;">
             <span>⚖️</span>
-            <span>ஆலோசனை கோருக (Submit Request)</span>
+            <span>Submit Request</span>
           </button>
         </form>
 
         <div id="legalAdviceSuccessBox" style="display: none; background: #ECFDF5; border: 1.5px solid #86EFAC; border-radius: 12px; padding: 16px; margin-top: 14px; text-align: center;">
           <div style="font-size: 32px; margin-bottom: 6px;">✅</div>
-          <div style="font-size: 15px; font-weight: 800; color: #065F46; margin-bottom: 6px;">கோரிக்கை வெற்றிகரமாக அனுப்பப்பட்டது!</div>
-          <div style="font-size: 12.5px; color: #064E3B; margin-bottom: 12px;">எங்கள் சட்ட ஆலோசகர் குழு / சூப்பர் அட்மின் விரைவில் உங்களைத் தொடர்பு கொள்வர்.</div>
+          <div style="font-size: 15px; font-weight: 800; color: #065F46; margin-bottom: 6px;">Request Submitted Successfully!</div>
+          <div style="font-size: 12.5px; color: #064E3B; margin-bottom: 12px;">Our legal advisor team will contact you shortly.</div>
           <div style="display: flex; gap: 8px; justify-content: center;">
-            <a href="https://wa.me/919894174944?text=வணக்கம்,%20எனக்கு%20சொத்து%20சட்ட%20ஆலோசனை%20தேவைப்படுகிறது" target="_blank" style="padding: 8px 14px; background: #25D366; color: white; border-radius: 8px; font-size: 12.5px; font-weight: 700; text-decoration: none;">💬 WhatsApp</a>
-            <a href="tel:9894174944" style="padding: 8px 14px; background: #0F172A; color: white; border-radius: 8px; font-size: 12.5px; font-weight: 700; text-decoration: none;">📞 நேரடி அழைப்பு</a>
+            <a href="https://wa.me/919942101990?text=Hello,%20I%20need%20property%20legal%20advice" target="_blank" style="padding: 8px 14px; background: #25D366; color: white; border-radius: 8px; font-size: 12.5px; font-weight: 700; text-decoration: none;">💬 WhatsApp</a>
+            <a href="tel:9942101990" style="padding: 8px 14px; background: #0F172A; color: white; border-radius: 8px; font-size: 12.5px; font-weight: 700; text-decoration: none;">📞 Call Now</a>
           </div>
         </div>
       </div>
@@ -1044,33 +1044,33 @@
         <button class="modal-close-btn" style="position: absolute; right: 16px; top: 16px; color: #fff; background: rgba(255,255,255,0.15); border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-size: 14px;" onclick="closeModal('locationPickerModal')">✕</button>
         <div style="display: flex; align-items: center; gap: 8px;">
           <span style="font-size: 20px;">📍</span>
-          <div style="font-size: 16px; font-weight: 800;">இடம் / GPS தேர்வு (Select Location)</div>
+          <div style="font-size: 16px; font-weight: 800;">Select Location / GPS</div>
         </div>
-        <div style="font-size: 12px; color: #D1FAE5; margin-top: 3px;">உங்கள் தற்போதைய GPS இடம் அல்லது பகுதியைத் தேர்ந்தெடுக்கவும்</div>
+        <div style="font-size: 12px; color: #D1FAE5; margin-top: 3px;">Detect your current GPS location or choose a city</div>
       </div>
       <div class="modal-body" style="padding: 18px 22px;">
         <button type="button" id="gpsDetectBtn" onclick="detectGpsLocation()" style="width: 100%; background: linear-gradient(135deg, #2563EB, #1D4ED8); color: #fff; border: none; padding: 12px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 3px 10px rgba(37,99,235,0.25); margin-bottom: 12px;">
           <span>📡</span>
-          <span>தற்போதைய GPS இடத்தைக் கண்டறி (Use Current GPS)</span>
+          <span>Use Current GPS Location</span>
         </button>
 
         <div id="gpsStatusBox" style="display: none; font-size: 12px; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; font-weight: 600;"></div>
 
         <form onsubmit="applyCustomLocationSearch(event)" style="display: flex; gap: 8px; margin-bottom: 14px;">
-          <input type="text" id="locationCustomInput" placeholder="ஊர் / பகுதி பெயர் (எ.கா: Tenkasi, Surandai)" style="flex: 1; padding: 10px 12px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 13px;">
+          <input type="text" id="locationCustomInput" placeholder="Enter city or area (e.g. Tenkasi, Surandai)" style="flex: 1; padding: 10px 12px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 13px;">
           <button type="submit" style="padding: 10px 14px; background: #002f34; color: #fff; border: none; border-radius: 8px; font-size: 12.5px; font-weight: 800; cursor: pointer;">Apply</button>
         </form>
 
-        <div style="font-size: 11.5px; font-weight: 800; color: #64748B; text-transform: uppercase; margin-bottom: 8px;">பிரபலமான பகுதிகள் (Popular Areas)</div>
+        <div style="font-size: 11.5px; font-weight: 800; color: #64748B; text-transform: uppercase; margin-bottom: 8px;">Popular Areas</div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-          <button type="button" onclick="selectHeaderLocation('அனைத்து பகுதிகள்', 'all')" style="padding: 9px 10px; background: #ECFDF5; border: 1.5px solid #10B981; color: #065F46; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; text-align: left;">🌐 அனைத்து பகுதிகள் (All)</button>
-          <button type="button" onclick="selectHeaderLocation('தென்காசி', 'Tenkasi')" style="padding: 9px 10px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #0F172A; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;">📍 தென்காசி (Tenkasi)</button>
-          <button type="button" onclick="selectHeaderLocation('குற்றாலம்', 'Courtallam')" style="padding: 9px 10px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #0F172A; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;">📍 குற்றாலம் (Courtallam)</button>
-          <button type="button" onclick="selectHeaderLocation('சுரண்டை', 'Surandai')" style="padding: 9px 10px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #0F172A; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;">📍 சுரண்டை (Surandai)</button>
-          <button type="button" onclick="selectHeaderLocation('செங்கோட்டை', 'Shenkottai')" style="padding: 9px 10px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #0F172A; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;">📍 செங்கோட்டை (Shenkottai)</button>
-          <button type="button" onclick="selectHeaderLocation('பாவூர்சத்திரம்', 'Pavoorchatram')" style="padding: 9px 10px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #0F172A; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;">📍 பாவூர்சத்திரம்</button>
-          <button type="button" onclick="selectHeaderLocation('கடையநல்லூர்', 'Kadayanallur')" style="padding: 9px 10px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #0F172A; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;">📍 கடையநல்லூர்</button>
-          <button type="button" onclick="selectHeaderLocation('திருநெல்வேலி', 'Tirunelveli')" style="padding: 9px 10px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #0F172A; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;">📍 திருநெல்வேலி (Tirunelveli)</button>
+          <button type="button" onclick="selectHeaderLocation('All Areas', 'all')" style="padding: 9px 10px; background: #ECFDF5; border: 1.5px solid #10B981; color: #065F46; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; text-align: left;">🌐 All Areas</button>
+          <button type="button" onclick="selectHeaderLocation('Tenkasi', 'Tenkasi')" style="padding: 9px 10px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #0F172A; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;">📍 Tenkasi</button>
+          <button type="button" onclick="selectHeaderLocation('Courtallam', 'Courtallam')" style="padding: 9px 10px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #0F172A; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;">📍 Courtallam</button>
+          <button type="button" onclick="selectHeaderLocation('Surandai', 'Surandai')" style="padding: 9px 10px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #0F172A; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;">📍 Surandai</button>
+          <button type="button" onclick="selectHeaderLocation('Shenkottai', 'Shenkottai')" style="padding: 9px 10px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #0F172A; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;">📍 Shenkottai</button>
+          <button type="button" onclick="selectHeaderLocation('Pavoorchatram', 'Pavoorchatram')" style="padding: 9px 10px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #0F172A; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;">📍 Pavoorchatram</button>
+          <button type="button" onclick="selectHeaderLocation('Kadayanallur', 'Kadayanallur')" style="padding: 9px 10px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #0F172A; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;">📍 Kadayanallur</button>
+          <button type="button" onclick="selectHeaderLocation('Tirunelveli', 'Tirunelveli')" style="padding: 9px 10px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #0F172A; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;">📍 Tirunelveli</button>
         </div>
       </div>
     </div>
@@ -1087,20 +1087,20 @@
   <!-- Google Identity Services (One Tap) -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 
-  <!-- 9. OLX In-App Buyer-Seller Chat Modal -->
-  <div class="modal-overlay" id="olxChatModal">
+  <!-- 9. In-App Buyer-Seller Chat Modal -->
+  <div class="modal-overlay" id="chatModal">
     <div class="modal-sheet" style="max-width: 520px;">
       <div class="modal-header">
-        <div class="modal-title" id="olxChatModalTitle">💬 OLX உரையாடல் (Chats)</div>
-        <button class="modal-close-btn" onclick="closeModal('olxChatModal')">✕</button>
+        <div class="modal-title" id="chatModalTitle">💬 My Chats</div>
+        <button class="modal-close-btn" onclick="closeModal('chatModal')">✕</button>
       </div>
-      <div class="modal-body" id="olxChatModalBody">
+      <div class="modal-body" id="chatModalBody">
         <!-- Populated dynamically via JS -->
       </div>
     </div>
   </div>
 
   <!-- JavaScript App Logic -->
-  <script src="js/app.js?v=20261217_v13"></script>
+  <script src="js/app.js?v=20261222_v20"></script>
 </body>
 </html>

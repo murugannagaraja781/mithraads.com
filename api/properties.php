@@ -1,141 +1,8 @@
 <?php
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/catalog_helpers.php';
 require_once __DIR__ . '/events.php';
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
-
-// Helper to get all properties - DB first, JSON fallback
-function getPropertiesData() {
-    $pdo = getDbConnection();
-    if ($pdo) {
-        try {
-            $stmt = $pdo->query("SELECT * FROM `properties` ORDER BY `postedDate` DESC, `created_at` DESC");
-            $rows = $stmt->fetchAll();
-            if ($rows !== false) {
-                $properties = [];
-                foreach ($rows as $r) {
-                    $rawImageUrls = json_decode($r['imageUrls'] ?? '[]', true);
-                    if (!is_array($rawImageUrls)) {
-                        if (!empty($r['imageUrls']) && (str_starts_with($r['imageUrls'], '/9j/') || str_starts_with($r['imageUrls'], 'data:image/') || strlen($r['imageUrls']) > 500)) {
-                            $uploadDir = __DIR__ . '/uploads/props';
-                            if (!file_exists($uploadDir)) @mkdir($uploadDir, 0777, true);
-                            $cleanBase64 = preg_replace('/^data:image\/[a-zA-Z0-9+]+;base64,/', '', $r['imageUrls']);
-                            $decoded = base64_decode($cleanBase64);
-                            $filename = 'prop_' . preg_replace('/[^a-zA-Z0-9_-]/', '', $r['id'] ?? 'unknown') . '_img.jpg';
-                            @file_put_contents($uploadDir . '/' . $filename, $decoded);
-                            $serverHost = $_SERVER['HTTP_HOST'] ?? 'mithraads.com';
-                            $publicUrl = 'https://' . $serverHost . '/api/uploads/props/' . $filename;
-                            $rawImageUrls = [$publicUrl];
-                            try {
-                                $pdo->exec("UPDATE `properties` SET `imageUrls` = " . $pdo->quote(json_encode([$publicUrl])) . " WHERE `id` = " . $pdo->quote($r['id']));
-                            } catch (Exception $e) {}
-                        } else {
-                            $rawImageUrls = [];
-                        }
-                    } else {
-                        // Check if any element in array is raw base64
-                        $updatedArray = [];
-                        $hasBase64 = false;
-                        foreach ($rawImageUrls as $idx => $u) {
-                            if (is_string($u) && (str_starts_with($u, '/9j/') || str_starts_with($u, 'data:image/') || strlen($u) > 500)) {
-                                $uploadDir = __DIR__ . '/uploads/props';
-                                if (!file_exists($uploadDir)) @mkdir($uploadDir, 0777, true);
-                                $cleanBase64 = preg_replace('/^data:image\/[a-zA-Z0-9+]+;base64,/', '', $u);
-                                $decoded = base64_decode($cleanBase64);
-                                $filename = 'prop_' . preg_replace('/[^a-zA-Z0-9_-]/', '', $r['id'] ?? 'unknown') . '_' . $idx . '.jpg';
-                                @file_put_contents($uploadDir . '/' . $filename, $decoded);
-                                $serverHost = $_SERVER['HTTP_HOST'] ?? 'mithraads.com';
-                                $publicUrl = 'https://' . $serverHost . '/api/uploads/props/' . $filename;
-                                $updatedArray[] = $publicUrl;
-                                $hasBase64 = true;
-                            } else {
-                                $updatedArray[] = $u;
-                            }
-                        }
-                        if ($hasBase64) {
-                            $rawImageUrls = $updatedArray;
-                            try {
-                                $pdo->exec("UPDATE `properties` SET `imageUrls` = " . $pdo->quote(json_encode($rawImageUrls)) . " WHERE `id` = " . $pdo->quote($r['id']));
-                            } catch (Exception $e) {}
-                        }
-                    }
-
-                    $firstImageUrl = count($rawImageUrls) > 0 ? $rawImageUrls[0] : null;
-
-                    $prop = [
-                        'id' => $r['id'],
-                        'title' => $r['title'] ?? '',
-                        'description' => $r['description'] ?? '',
-                        'price' => (float)($r['price'] ?? 0),
-                        'location' => $r['location'] ?? 'Tenkasi',
-                        'city' => $r['city'] ?? 'Tenkasi',
-                        'propertyType' => $r['propertyType'] ?? 'Land',
-                        'areaSqFt' => (int)($r['areaSqFt'] ?? 0),
-                        'superBuiltUpSqFt' => isset($r['superBuiltUpSqFt']) ? (int)$r['superBuiltUpSqFt'] : null,
-                        'carpetAreaSqFt' => isset($r['carpetAreaSqFt']) ? (int)$r['carpetAreaSqFt'] : null,
-                        'bedrooms' => isset($r['bedrooms']) && $r['bedrooms'] !== '' ? (int)$r['bedrooms'] : null,
-                        'bathrooms' => isset($r['bathrooms']) && $r['bathrooms'] !== '' ? (int)$r['bathrooms'] : null,
-                        'furnishingStatus' => $r['furnishingStatus'] ?? 'Unfurnished',
-                        'facing' => $r['facing'] ?? 'East',
-                        'floor' => $r['floor'] ?? 'Ground Floor',
-                        'maintenanceMonthly' => isset($r['maintenanceMonthly']) ? (float)$r['maintenanceMonthly'] : null,
-                        'landmark' => $r['landmark'] ?? '',
-                        'posterType' => $r['posterType'] ?? 'Direct Owner',
-                        'landUnit' => $r['landUnit'] ?? null,
-                        'landUnitValue' => isset($r['landUnitValue']) ? (float)$r['landUnitValue'] : null,
-                        'landFeatures' => json_decode($r['landFeatures'] ?? '[]', true) ?: [],
-                        'approvalType' => $r['approvalType'] ?? null,
-                        'isBankLoanAvailable' => (bool)($r['isBankLoanAvailable'] ?? false),
-                        'isPriceNegotiable' => (bool)($r['isPriceNegotiable'] ?? true),
-                        'waterSource' => $r['waterSource'] ?? 'Both',
-                        'hasLift' => (bool)($r['hasLift'] ?? false),
-                        'hasTrees' => (bool)($r['hasTrees'] ?? false),
-                        'treesDetails' => $r['treesDetails'] ?? '',
-                        'hasIncome' => (bool)($r['hasIncome'] ?? false),
-                        'incomeDetails' => $r['incomeDetails'] ?? '',
-                        'isLease' => (bool)($r['isLease'] ?? false),
-                        'rentalSubType' => $r['rentalSubType'] ?? '',
-                        'advanceAmount' => isset($r['advanceAmount']) ? (float)$r['advanceAmount'] : null,
-                        'commercialAreaType' => $r['commercialAreaType'] ?? '',
-                        'hasTable' => (bool)($r['hasTable'] ?? false),
-                        'hasFan' => (bool)($r['hasFan'] ?? false),
-                        'hasWaterSupply' => (bool)($r['hasWaterSupply'] ?? false),
-                        'hasShutter' => (bool)($r['hasShutter'] ?? false),
-                        'powerPhase' => $r['powerPhase'] ?? 'Single Phase',
-                        'contactPhone' => $r['contactPhone'] ?? '+91 98941 74944',
-                        'sellerName' => $r['sellerName'] ?? 'Direct Owner',
-                        'sellerPhone' => $r['sellerPhone'] ?? '+91 98941 74944',
-                        'imageKeys' => json_decode($r['imageKeys'] ?? '[]', true) ?: [],
-                        'imageUrls' => $rawImageUrls,
-                        'imageUrl' => $firstImageUrl,
-                        'customImageBase64' => (!empty($_GET['id'])) ? ($r['customImageBase64'] ?? null) : null,
-                        'amenities' => json_decode($r['amenities'] ?? '[]', true) ?: [],
-                        'agent' => [
-                            'id' => $r['agent_id'] ?? 'admin_agent',
-                            'name' => $r['agent_name'] ?? $r['sellerName'] ?? 'Direct Owner',
-                            'agencyName' => $r['agent_agencyName'] ?? 'நேரடி உரிமையாளர் (Direct Owner)',
-                            'phone' => $r['agent_phone'] ?? $r['sellerPhone'] ?? '+91 98941 74944',
-                            'email' => $r['agent_email'] ?? 'tenkasidreams@gmail.com'
-                        ],
-                        'postedDate' => $r['postedDate'] ?? $r['created_at'] ?? date('c'),
-                        'status' => $r['status'] ?? 'active',
-                        'isFavorite' => (bool)($r['isFavorite'] ?? false),
-                        'isVerified' => (bool)($r['isVerified'] ?? true),
-                        'isFeatured' => (bool)($r['isFeatured'] ?? false),
-                        'isPremium' => (bool)($r['isPremium'] ?? false),
-                        'isUserPosted' => (bool)($r['isUserPosted'] ?? false),
-                        'views' => (int)($r['views'] ?? 0),
-                        'enquiries' => (int)($r['enquiries'] ?? 0)
-                    ];
-                    $properties[] = $prop;
-                }
-                return $properties;
-            }
-        } catch (Exception $e) {
-            // DB table query failed, fallback to json storage
-        }
-    }
-    return readJsonStorage('properties.json');
-}
 
 // Helper to save property to DB + JSON
 function savePropertyToDb($prop) {
@@ -204,7 +71,7 @@ function savePropertyToDb($prop) {
             json_encode($prop['amenities'] ?? [], JSON_UNESCAPED_UNICODE),
             $agent['id'] ?? 'admin_agent',
             $agent['name'] ?? $prop['sellerName'] ?? 'Direct Owner',
-            $agent['agencyName'] ?? 'நேரடி உரிமையாளர் (Direct Owner)',
+            $agent['agencyName'] ?? 'Direct Owner',
             $agent['phone'] ?? $prop['sellerPhone'] ?? '',
             $agent['email'] ?? $prop['sellerEmail'] ?? 'user@mithraads.com',
             $prop['postedDate'] ?? date('Y-m-d H:i:s'),
@@ -383,7 +250,7 @@ switch ($method) {
             exit();
         }
 
-        $properties = getPropertiesData();
+        $properties = getPropertiesData(!empty($_GET['id']));
         
         // Single property lookup
         if (isset($_GET['id'])) {
@@ -393,13 +260,13 @@ switch ($method) {
                     sendResponse(['success' => true, 'property' => $p]);
                 }
             }
-            sendResponse(['success' => false, 'message' => 'விளம்பரம் கிடைக்கவில்லை (Property not found)'], 404);
+            sendResponse(['success' => false, 'message' => 'Ad not found'], 404);
         }
 
         // Search & Filter
         $filtered = $properties;
 
-        // Category filter (Supports all 12 OLX categories + Real Estate sub-categories)
+        // Category filter (Supports all 12 marketplace categories + Real Estate sub-categories)
         if (!empty($_GET['category']) && $_GET['category'] !== 'all') {
             $cat = strtolower(trim($_GET['category']));
             $filtered = array_filter($filtered, function ($p) use ($cat) {
@@ -662,7 +529,7 @@ switch ($method) {
         $rawType = trim($input['propertyType'] ?? 'Land');
 
         if (empty($rawTitle)) {
-            sendResponse(['success' => false, 'message' => 'விளம்பர தலைப்பு தேவை (Title is required)'], 400);
+            sendResponse(['success' => false, 'message' => 'Ad title is required'], 400);
         }
 
         $newId = 'prop_' . (time()) . '_' . rand(100, 999);
@@ -734,9 +601,9 @@ switch ($method) {
             'agent' => [
                 'id' => $isUserSubmission ? ('user_' . time()) : 'admin_agent',
                 'name' => $sellerName,
-                'agencyName' => $isUserSubmission ? 'நேரடி உரிமையாளர் (Direct Owner)' : 'mithraads.com',
+                'agencyName' => $isUserSubmission ? 'Direct Owner' : 'mithraads.com',
                 'phone' => $sellerPhone,
-                'email' => !empty($sellerEmail) ? $sellerEmail : ($fromAdmin ? 'tenkasidreams@gmail.com' : 'user@mithraads.com')
+                'email' => !empty($sellerEmail) ? $sellerEmail : ($fromAdmin ? 'info@mithraads.com' : 'user@mithraads.com')
             ],
             'postedDate' => date('c'),
             'status' => $status,
@@ -815,8 +682,8 @@ switch ($method) {
         }
 
         $successMsg = $isUserSubmission 
-            ? 'உங்கள் விளம்பரம் வெற்றிகரமாக சமர்ப்பிக்கப்பட்டது! சூப்பர் அட்மின் சரிபார்த்து அப்ரூவல் செய்தவுடன் தளத்தில் நேரலையாக தோன்றும்.'
-            : 'புதிய விளம்பரம் வெற்றிகரமாக சேர்க்கப்பட்டது! (Property created successfully)';
+            ? 'Your ad has been submitted! It will go live once reviewed and approved.'
+            : 'Ad created successfully!';
 
         sendResponse([
             'success' => true,
@@ -857,7 +724,11 @@ switch ($method) {
         if ($foundIndex !== -1) {
             foreach ($input as $k => $v) {
                 if ($k !== 'id') {
-                    $properties[$foundIndex][$k] = $v;
+                    if ($k === 'agent_agencyName' && is_array($properties[$foundIndex]['agent'] ?? null)) {
+                        $properties[$foundIndex]['agent']['agencyName'] = $v;
+                    } else {
+                        $properties[$foundIndex][$k] = $v;
+                    }
                 }
             }
             writeJsonStorage('properties.json', $properties);
@@ -871,7 +742,7 @@ switch ($method) {
         $updatedProp = $foundIndex !== -1 ? $properties[$foundIndex] : $input;
         sendResponse([
             'success' => true,
-            'message' => 'விளம்பரம் வெற்றிகரமாக திருத்தப்பட்டது! (Property updated successfully)',
+            'message' => 'Ad updated successfully!',
             'property' => $updatedProp
         ]);
         break;
@@ -909,7 +780,7 @@ switch ($method) {
 
         sendResponse([
             'success' => true,
-            'message' => 'விளம்பரம் வெற்றிகரமாக நீக்கப்பட்டது! (Property deleted successfully)'
+            'message' => 'Ad deleted successfully!'
         ]);
         break;
 

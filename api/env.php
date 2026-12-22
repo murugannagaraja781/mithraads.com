@@ -38,9 +38,9 @@ function saveEnvFile($path, $v) {
 
     $content .= "# 4. Contact & Social Media Information\n";
     $content .= "ADMIN_NAME=\"" . ($v['ADMIN_NAME'] ?? 'Murugan Nagarajan') . "\"\n";
-    $content .= "ADMIN_PHONE=\"" . ($v['ADMIN_PHONE'] ?? '+91 98941 74944') . "\"\n";
-    $content .= "ADMIN_EMAIL=\"" . ($v['ADMIN_EMAIL'] ?? 'tenkasidreams@gmail.com') . "\"\n";
-    $content .= "WHATSAPP_NUMBER=\"" . ($v['WHATSAPP_NUMBER'] ?? '+91 98941 74944') . "\"\n";
+    $content .= "ADMIN_PHONE=\"" . ($v['ADMIN_PHONE'] ?? '+91 99421 01990') . "\"\n";
+    $content .= "ADMIN_EMAIL=\"" . ($v['ADMIN_EMAIL'] ?? 'info@mithraads.com') . "\"\n";
+    $content .= "WHATSAPP_NUMBER=\"" . ($v['WHATSAPP_NUMBER'] ?? '+91 99421 01990') . "\"\n";
     $content .= "OFFICE_LOCATION=\"" . ($v['OFFICE_LOCATION'] ?? 'Tenkasi, Tamil Nadu') . "\"\n";
     $content .= "OFFICE_ADDRESS=\"" . ($v['OFFICE_ADDRESS'] ?? 'Main Road, Courtallam Junction, Tenkasi - 627811') . "\"\n";
     $content .= "SOCIAL_FACEBOOK=\"" . ($v['SOCIAL_FACEBOOK'] ?? '') . "\"\n";
@@ -114,9 +114,9 @@ switch ($method) {
 
                 // Contacts & Social
                 'ADMIN_NAME' => $envData['ADMIN_NAME'] ?? 'Murugan Nagarajan',
-                'ADMIN_PHONE' => $envData['ADMIN_PHONE'] ?? '+91 98941 74944',
-                'ADMIN_EMAIL' => $envData['ADMIN_EMAIL'] ?? 'tenkasidreams@gmail.com',
-                'WHATSAPP_NUMBER' => $envData['WHATSAPP_NUMBER'] ?? '+91 98941 74944',
+                'ADMIN_PHONE' => $envData['ADMIN_PHONE'] ?? '+91 99421 01990',
+                'ADMIN_EMAIL' => $envData['ADMIN_EMAIL'] ?? 'info@mithraads.com',
+                'WHATSAPP_NUMBER' => $envData['WHATSAPP_NUMBER'] ?? '+91 99421 01990',
                 'OFFICE_LOCATION' => $envData['OFFICE_LOCATION'] ?? 'Tenkasi, Tamil Nadu',
                 'OFFICE_ADDRESS' => $envData['OFFICE_ADDRESS'] ?? 'Main Road, Courtallam Junction, Tenkasi - 627811',
                 'SOCIAL_FACEBOOK' => $envData['SOCIAL_FACEBOOK'] ?? '',
@@ -282,9 +282,9 @@ switch ($method) {
                 'COMPANY_NAME' => 'Tenkasi Dreams Real Estate Group',
                 'FOOTER_COPYRIGHT' => '© 2026 Tenkasi Dreams Land. All Rights Reserved.',
                 'ADMIN_NAME' => 'Murugan Nagarajan',
-                'ADMIN_PHONE' => '+91 98941 74944',
-                'ADMIN_EMAIL' => 'tenkasidreams@gmail.com',
-                'WHATSAPP_NUMBER' => '+91 98941 74944',
+                'ADMIN_PHONE' => '+91 99421 01990',
+                'ADMIN_EMAIL' => 'info@mithraads.com',
+                'WHATSAPP_NUMBER' => '+91 99421 01990',
                 'OFFICE_LOCATION' => 'Tenkasi, Tamil Nadu',
                 'OFFICE_ADDRESS' => 'Main Road, Courtallam Junction, Tenkasi - 627811',
                 'SOCIAL_FACEBOOK' => '',

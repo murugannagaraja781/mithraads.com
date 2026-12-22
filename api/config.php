@@ -81,9 +81,9 @@ define('FOOTER_COPYRIGHT', $_ENV['FOOTER_COPYRIGHT'] ?? '© 2026 mithraads.com. 
 
 // Contact & Support Details
 define('ADMIN_NAME', $_ENV['ADMIN_NAME'] ?? 'Murugan Nagarajan');
-define('ADMIN_PHONE', $_ENV['ADMIN_PHONE'] ?? '+91 98941 74944');
-define('ADMIN_EMAIL', $_ENV['ADMIN_EMAIL'] ?? 'tenkasidreams@gmail.com');
-define('WHATSAPP_NUMBER', $_ENV['WHATSAPP_NUMBER'] ?? '+91 98941 74944');
+define('ADMIN_PHONE', $_ENV['ADMIN_PHONE'] ?? '+91 99421 01990');
+define('ADMIN_EMAIL', $_ENV['ADMIN_EMAIL'] ?? 'info@mithraads.com');
+define('WHATSAPP_NUMBER', $_ENV['WHATSAPP_NUMBER'] ?? '+91 99421 01990');
 define('OFFICE_LOCATION', $_ENV['OFFICE_LOCATION'] ?? 'Tenkasi, Tamil Nadu');
 define('OFFICE_ADDRESS', $_ENV['OFFICE_ADDRESS'] ?? 'Main Road, Courtallam Junction, Tenkasi - 627811');
 

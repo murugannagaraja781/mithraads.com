@@ -564,7 +564,7 @@ function openEditPropertyModal(id) {
   document.getElementById('propLocation').value = p.location || '';
   document.getElementById('propCity').value = p.city || (AppState.envConfig ? AppState.envConfig.DEFAULT_CITY : 'Tenkasi');
   document.getElementById('propPosterType').value = p.posterType || 'Direct Owner';
-  document.getElementById('propContactPhone').value = p.contactPhone || (p.agent ? p.agent.phone : '+91 98941 74944');
+  document.getElementById('propContactPhone').value = p.contactPhone || (p.agent ? p.agent.phone : '+91 99421 01990');
   document.getElementById('propLandmark').value = p.landmark || '';
   document.getElementById('propFacing').value = p.facing || 'East';
   document.getElementById('propDescription').value = p.description || '';
@@ -618,7 +618,7 @@ function handleCategoryChange(category) {
 
   if (!isRealEstate) {
     container.innerHTML = `
-      <div style="font-weight:700; color:var(--accent-gold); margin-bottom:12px;">${getCategoryIcon(category)} OLX வகை விவரங்கள் (${escapeHtml(category)})</div>
+      <div style="font-weight:700; color:var(--accent-gold); margin-bottom:12px;">${getCategoryIcon(category)} விளம்பர வகை விவரங்கள் (${escapeHtml(category)})</div>
       <div class="form-grid-2">
         <div class="form-group">
           <label class="form-label">உட்பிரிவு / மாடல் (Sub-Category / Brand)</label>
@@ -1561,7 +1561,7 @@ function openPropertyInspectModal(id) {
   const catIcon = getCategoryIcon(p.propertyType);
   const typeLower = (p.propertyType || '').toLowerCase();
   const sellerName = p.sellerName || (p.agent ? p.agent.name : 'Direct Owner');
-  const sellerPhone = p.sellerPhone || p.contactPhone || (p.agent ? p.agent.phone : '+91 98941 74944');
+  const sellerPhone = p.sellerPhone || p.contactPhone || (p.agent ? p.agent.phone : '+91 99421 01990');
   const posterType = p.posterType || (p.agent && p.agent.agencyName ? p.agent.agencyName : 'நேரடி உரிமையாளர் (Direct Owner)');
   const cleanPhone = (sellerPhone || '').replace(/[^0-9]/g, '');
 

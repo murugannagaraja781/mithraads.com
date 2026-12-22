@@ -6,7 +6,7 @@ header('Content-Type: text/html; charset=utf-8');
 // 1. Extract and sanitize parameters
 $propertyId = trim($_GET['property_id'] ?? $_GET['id'] ?? '');
 $buyerName = trim($_GET['buyer_name'] ?? $_GET['name'] ?? 'mithraads.com Buyer');
-$buyerPhone = trim($_GET['buyer_phone'] ?? $_GET['phone'] ?? '9894174944');
+$buyerPhone = trim($_GET['buyer_phone'] ?? $_GET['phone'] ?? '9942101990');
 $buyerEmail = trim($_GET['buyer_email'] ?? $_GET['email'] ?? 'buyer@mithraads.com');
 $method = trim($_GET['method'] ?? 'Call');
 
@@ -16,8 +16,8 @@ if (isset($_GET['amount']) && (int)$_GET['amount'] > 0) {
 }
 
 // 2. Fetch property details
-$propTitle = 'ரியல் எஸ்டேட் சொத்து';
-$sellerName = 'உரிமையாளர்';
+$propTitle = 'Verified Marketplace Listing';
+$sellerName = 'Seller';
 $sellerPhone = ADMIN_PHONE;
 
 if (!empty($propertyId)) {
@@ -40,11 +40,11 @@ $razorpayKeyId = RAZORPAY_KEY_ID;
 $isLive = (RAZORPAY_MODE === 'live');
 ?>
 <!DOCTYPE html>
-<html lang="ta">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>பாதுகாப்பான கட்டணம் | mithraads.com</title>
+  <title>Secure Checkout | mithraads.com</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -242,31 +242,31 @@ $isLive = (RAZORPAY_MODE === 'live');
       <span>🏛️ mithraads.com</span>
       <span class="mode-pill"><?php echo $isLive ? 'LIVE' : 'TEST MODE'; ?></span>
     </div>
-    <h1 class="title">தொடர்பு எண் திறப்பு</h1>
-    <p class="subtitle">உரிமையாளருடன் நேரடியாக பேசி சொத்தை வாங்குங்கள்</p>
+    <h1 class="title">Unlock Seller Contact</h1>
+    <p class="subtitle">Connect directly with the seller after instant verification</p>
   </div>
 
   <div class="card-body">
     <!-- Step 1: Pre-Payment Details -->
     <div id="paymentBox">
       <div class="prop-box">
-        <div class="prop-label">தேர்ந்தெடுக்கப்பட்ட சொத்து</div>
+        <div class="prop-label">Selected Listing</div>
         <div class="prop-name"><?php echo htmlspecialchars($propTitle); ?></div>
         
         <div class="price-row">
           <div>
-            <span style="font-size: 12px; color: #64748B;">கட்டணம்:</span><br>
+            <span style="font-size: 12px; color: #64748B;">Unlock Fee:</span><br>
             <span class="original-price">₹30</span>
             <span class="price-tag">₹<?php echo $price; ?></span>
           </div>
           <span style="background: #FEF3C7; color: #B45309; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 20px;">
-            🎉 சிறப்பு தள்ளுபடி
+            🎉 Special Offer
           </span>
         </div>
       </div>
 
       <button id="btnPayNow" class="btn-pay" onclick="launchRazorpay()">
-        <span>💳 ₹<?php echo $price; ?> செலுத்தி திறக்க</span>
+        <span>💳 Pay ₹<?php echo $price; ?> to Unlock</span>
       </button>
 
       <div class="upi-badges">
@@ -274,24 +274,24 @@ $isLive = (RAZORPAY_MODE === 'live');
       </div>
 
       <div class="security-note">
-        🔒 256-Bit SSL பாதுகாப்பான Razorpay Gateway
+        🔒 256-Bit SSL Secured Razorpay Gateway
       </div>
     </div>
 
     <!-- Step 2: Post-Payment Success -->
     <div id="successBox">
       <div class="success-icon">✓</div>
-      <h2 style="font-size: 20px; font-weight: 800; color: #166534; margin-bottom: 6px;">பணம் வெற்றிகரமாக பெறப்பட்டது!</h2>
-      <p style="font-size: 13.5px; color: #475569;">உரிமையாளரின் தொடர்பு விவரங்கள் திறக்கப்பட்டுவிட்டன.</p>
+      <h2 style="font-size: 20px; font-weight: 800; color: #166534; margin-bottom: 6px;">Payment Successful!</h2>
+      <p style="font-size: 13.5px; color: #475569;">The seller's contact details are now unlocked.</p>
 
       <div class="seller-contact-card">
-        <div style="font-size: 12px; color: #64748B; margin-bottom: 4px;">சொத்து உரிமையாளர்:</div>
+        <div style="font-size: 12px; color: #64748B; margin-bottom: 4px;">Seller Name:</div>
         <div style="font-size: 17px; font-weight: 800; color: #0F172A;" id="resSellerName"><?php echo htmlspecialchars($sellerName); ?></div>
         <div style="font-size: 20px; font-weight: 800; color: #0284C7; letter-spacing: 1px; margin-top: 6px;" id="resSellerPhone"><?php echo htmlspecialchars($sellerPhone); ?></div>
 
         <div class="btn-action-group">
           <a id="btnCallSeller" href="tel:<?php echo htmlspecialchars($sellerPhone); ?>" class="btn-action btn-call">
-            📞 அழைக்க
+            📞 Call Now
           </a>
           <a id="btnWaSeller" href="https://wa.me/<?php echo preg_replace('/[^0-9]/', '', $sellerPhone); ?>" target="_blank" class="btn-action btn-wa">
             💬 WhatsApp
@@ -300,7 +300,7 @@ $isLive = (RAZORPAY_MODE === 'live');
       </div>
 
       <button onclick="handleAppDone();" class="btn-pay" style="background: #334155; margin-top: 10px;">
-        செயலிக்கு திரும்பவும் (Done)
+        Back to Listings (Done)
       </button>
     </div>
   </div>
@@ -321,7 +321,7 @@ const CONFIG = {
 async function launchRazorpay() {
   const btn = document.getElementById('btnPayNow');
   btn.disabled = true;
-  btn.innerHTML = '<span>⏳ ஆர்டர் துவங்குகிறது...</span>';
+  btn.innerHTML = '<span>⏳ Starting order...</span>';
 
   try {
     // 1. Create order on backend
@@ -350,7 +350,7 @@ async function launchRazorpay() {
       amount: orderData.amount,
       currency: orderData.currency || 'INR',
       name: 'mithraads.com',
-      description: 'உரிமையாளர் தொடர்பு எண் திறப்பு',
+      description: 'Unlock Seller Contact Details',
       order_id: orderData.order_id,
       prefill: {
         name: CONFIG.buyerName,
@@ -389,13 +389,13 @@ async function launchRazorpay() {
         }
       },
       handler: async function(response) {
-        btn.innerHTML = '<span>⏳ கட்டணம் சரிபார்க்கப்படுகிறது...</span>';
+        btn.innerHTML = '<span>⏳ Verifying payment...</span>';
         await verifyPayment(response);
       },
       modal: {
         ondismiss: function() {
           btn.disabled = false;
-          btn.innerHTML = '<span>💳 ₹' + CONFIG.price + ' செலுத்தி திறக்க</span>';
+          btn.innerHTML = '<span>💳 Pay ₹' + CONFIG.price + ' to Unlock</span>';
         }
       }
     };
@@ -404,9 +404,9 @@ async function launchRazorpay() {
     rzp.open();
 
   } catch (err) {
-    alert('❌ பிழை: ' + err.message);
+    alert('❌ Error: ' + err.message);
     btn.disabled = false;
-    btn.innerHTML = '<span>💳 ₹' + CONFIG.price + ' செலுத்தி திறக்க</span>';
+    btn.innerHTML = '<span>💳 Pay ₹' + CONFIG.price + ' to Unlock</span>';
   }
 }
 
@@ -440,10 +440,10 @@ async function verifyPayment(rzpResp) {
         window.FlutterApp.postMessage('payment_success');
       }
     } else {
-      alert('❌ பணம் சரிபார்ப்பு தோல்வி: ' + (data.error || 'Unknown error'));
+      alert('❌ Payment verification failed: ' + (data.error || 'Unknown error'));
     }
   } catch (e) {
-    alert('❌ சரிபார்ப்பு பிழை: ' + e.message);
+    alert('❌ Verification error: ' + e.message);
   }
 }
 
