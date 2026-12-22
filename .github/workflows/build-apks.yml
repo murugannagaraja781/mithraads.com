@@ -47,16 +47,17 @@ jobs:
         run: |
           gradle assembleUserRelease assembleAdminRelease --no-daemon
 
-      - name: Package Ads.apk and AdsAdmin.apk
+      - name: Package timestamped Ads and AdsAdmin APKs
         run: |
           mkdir -p /tmp/apks
+          STAMP=$(TZ=Asia/Kolkata date +%Y-%m-%d_%H-%M)
           cp android-wrapper/app/build/outputs/apk/user/release/app-user-release.apk /tmp/apks/Ads.apk
+          cp android-wrapper/app/build/outputs/apk/user/release/app-user-release.apk "/tmp/apks/Ads_${STAMP}.apk"
           cp android-wrapper/app/build/outputs/apk/admin/release/app-admin-release.apk /tmp/apks/AdsAdmin.apk
+          cp android-wrapper/app/build/outputs/apk/admin/release/app-admin-release.apk "/tmp/apks/AdsAdmin_${STAMP}.apk"
 
       - name: Upload APK Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: mithraads-apks
-          path: |
-            /tmp/apks/Ads.apk
-            /tmp/apks/AdsAdmin.apk
+          path: /tmp/apks/*.apk

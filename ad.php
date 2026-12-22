@@ -112,7 +112,7 @@ $jsSafeTitle = json_encode($isFound ? ($ad['title'] ?? '') : 'mithraads.com', JS
   <link rel="apple-touch-icon" href="assets/images/icon_192.png">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#002F34">
-  <link rel="stylesheet" href="css/style.css?v=20261222_v23">
+  <link rel="stylesheet" href="css/style.css?v=20261222_v24">
 </head>
 <body>
 
@@ -174,7 +174,7 @@ $jsSafeTitle = json_encode($isFound ? ($ad['title'] ?? '') : 'mithraads.com', JS
               </svg>
               <span id="userLoginText">Login</span>
             </button>
-            <a href="https://mithraads.com/Ads.apk" download="Ads.apk" class="admin-nav-btn" title="Download Android App">
+            <a href="https://mithraads.com/Ads_2026-12-22_15-15.apk" download="Ads_2026-12-22_15-15.apk" class="admin-nav-btn" title="Download Android App (2026-12-22 15:15)">
               <span>📲</span>
               <span class="admin-btn-text">App APK</span>
             </a>
@@ -793,6 +793,6 @@ $jsSafeTitle = json_encode($isFound ? ($ad['title'] ?? '') : 'mithraads.com', JS
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="js/app.js?v=20261222_v23"></script>
+  <script src="js/app.js?v=20261222_v24"></script>
 </body>
 </html>

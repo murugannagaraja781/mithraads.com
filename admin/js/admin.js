@@ -3767,8 +3767,8 @@ function closeApkDownloadModal() {
 
 function copyApkDownloadLink(type) {
   const url = type === 'admin' 
-    ? 'https://mithraads.com/AdsAdmin.apk' 
-    : 'https://mithraads.com/Ads.apk';
+    ? 'https://mithraads.com/AdsAdmin_2026-12-22_15-15.apk' 
+    : 'https://mithraads.com/Ads_2026-12-22_15-15.apk';
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(url).then(() => {
       showToast('APK நேரடி பதிவிறக்க இணைப்பு நகலெடுக்கப்பட்டது! (Link copied)', 'success');

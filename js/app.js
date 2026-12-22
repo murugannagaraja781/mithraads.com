@@ -1982,7 +1982,7 @@ function openGoogleLoginModal(reason = '') {
       <button type="button" onclick="triggerPwaInstall()" style="padding: 9px 10px; background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; border-radius: 6px; font-size: 12px; font-weight: 800; cursor: pointer;">
         📲 ${isTa ? 'App Install செய்க' : 'Install App'}
       </button>
-      <a href="https://mithraads.com/Ads.apk" download="Ads.apk" style="text-decoration: none; display: flex; align-items: center; justify-content: center; padding: 9px 10px; background: #F0FDF4; color: #065F46; border: 1px solid #A7F3D0; border-radius: 6px; font-size: 12px; font-weight: 800;">
+      <a href="https://mithraads.com/Ads_2026-12-22_15-15.apk" download="Ads_2026-12-22_15-15.apk" style="text-decoration: none; display: flex; align-items: center; justify-content: center; padding: 9px 10px; background: #F0FDF4; color: #065F46; border: 1px solid #A7F3D0; border-radius: 6px; font-size: 12px; font-weight: 800;">
         ⬇️ ${isTa ? 'Android APK' : 'Android APK'}
       </a>
     </div>
