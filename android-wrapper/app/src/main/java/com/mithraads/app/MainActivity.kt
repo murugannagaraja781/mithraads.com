@@ -86,7 +86,7 @@ class MainActivity : AppCompatActivity() {
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true)
 
         val prefs = getSharedPreferences("mithra_app_prefs", MODE_PRIVATE)
-        val isEnglishMigrated = prefs.getBoolean("english_default_v21_done", false)
+        val isEnglishMigrated = prefs.getBoolean("english_default_v22_done", false)
         val isUserFlavor = !BuildConfig.APPLICATION_ID.endsWith(".admin")
 
         if (!isEnglishMigrated) {
@@ -124,8 +124,8 @@ class MainActivity : AppCompatActivity() {
             override fun onPageFinished(view: WebView?, url: String?) {
                 swipeRefresh.isRefreshing = false
                 progressBar.visibility = View.GONE
-                if (!prefs.getBoolean("english_default_v21_done", false) && !url.isNullOrBlank() && url.startsWith("https://mithraads.com")) {
-                    prefs.edit().putBoolean("english_default_v21_done", true).apply()
+                if (!prefs.getBoolean("english_default_v22_done", false) && !url.isNullOrBlank() && url.startsWith("https://mithraads.com")) {
+                    prefs.edit().putBoolean("english_default_v22_done", true).apply()
                 }
                 super.onPageFinished(view, url)
             }

@@ -170,18 +170,16 @@ const CATEGORIES = [
   { id: 'services', nameEn: 'Services', nameTa: 'சேவைகள்', icon: '🛠️', img: 'assets/images/cat_services.jpg', apiType: 'Services', subTa: 'AC Repair, Movers, Legal', subcategories: ['Electronics & Appliance Repair', 'Home Renovation & Painting', 'Packers & Movers', 'Legal & Document Services'] }
 ];
 
-// English-only default mode across web & mobile app
-if (typeof localStorage !== 'undefined') {
+// Force clean English default once for all visitors (can still switch to Tamil anytime via toggle)
+if (typeof localStorage !== 'undefined' && !localStorage.getItem('mithra_lang_default_v2')) {
   localStorage.setItem('mithra_lang', 'en');
-  if (!localStorage.getItem('mithra_lang_default_v2')) {
-    localStorage.removeItem('mithra_footer_locations');
-    localStorage.setItem('mithra_lang_default_v2', '1');
-  }
+  localStorage.removeItem('mithra_footer_locations');
+  localStorage.setItem('mithra_lang_default_v2', '1');
 }
 
 // App State
 let state = {
-  lang: 'en',
+  lang: (typeof localStorage !== 'undefined' && localStorage.getItem('mithra_lang')) || 'en',
   activeCategory: 'all',
   activeSubCategory: 'all',
   priceFilter: 'all',
@@ -265,13 +263,14 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
-function setLanguage() {
-  state.lang = 'en';
+function setLanguage(lang) {
+  const nextLang = lang === 'ta' ? 'ta' : 'en';
+  state.lang = nextLang;
   if (typeof localStorage !== 'undefined') {
-    localStorage.setItem('mithra_lang', 'en');
+    localStorage.setItem('mithra_lang', nextLang);
   }
   if (typeof document !== 'undefined' && document.documentElement) {
-    document.documentElement.lang = 'en';
+    document.documentElement.lang = nextLang;
   }
   updateStaticTexts();
   renderFooterLocations();
@@ -284,7 +283,7 @@ function setLanguage() {
 }
 
 function toggleLanguage() {
-  setLanguage();
+  setLanguage(state.lang === 'ta' ? 'en' : 'ta');
 }
 
 function initUI() {
@@ -326,7 +325,9 @@ function updateStaticTexts() {
   if (searchInput) {
     searchInput.placeholder = isTa ? 'தேடுக "கார்கள்"' : 'Search "Cars"';
   }
-  document.querySelectorAll('.lang-toggle-btn').forEach(btn => btn.remove());
+  document.querySelectorAll('.lang-toggle-btn').forEach(btn => {
+    btn.textContent = isTa ? 'English' : 'தமிழ்';
+  });
   const headerLoc = document.getElementById('headerLocation');
   if (headerLoc) {
     const rawLoc = (state.selectedLocation || '').trim();
@@ -3455,10 +3456,13 @@ function isAdDetailPage() {
 function applyInitialUrlQueryParams() {
   if (typeof window === 'undefined' || !window.location) return;
   const params = new URLSearchParams(window.location.search || '');
-  state.lang = 'en';
-  if (typeof localStorage !== 'undefined') {
-    localStorage.setItem('mithra_lang', 'en');
-    localStorage.setItem('mithra_lang_default_v2', '1');
+  const langParam = params.get('lang');
+  if (langParam === 'en' || langParam === 'ta') {
+    state.lang = langParam;
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem('mithra_lang', langParam);
+      localStorage.setItem('mithra_lang_default_v2', '1');
+    }
   }
   if (isAdDetailPage()) return;
   const cat = params.get('category');

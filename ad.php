@@ -112,7 +112,7 @@ $jsSafeTitle = json_encode($isFound ? ($ad['title'] ?? '') : 'mithraads.com', JS
   <link rel="apple-touch-icon" href="assets/images/icon_192.png">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#002F34">
-  <link rel="stylesheet" href="css/style.css?v=20261222_v21">
+  <link rel="stylesheet" href="css/style.css?v=20261222_v22">
 </head>
 <body>
 
@@ -138,6 +138,7 @@ $jsSafeTitle = json_encode($isFound ? ($ad['title'] ?? '') : 'mithraads.com', JS
                 <span id="headerLocation" class="header-location-text">Tenkasi</span>
                 <span class="location-arrow">▾</span>
               </div>
+              <button class="lang-btn lang-toggle-btn mobile-lang-btn" onclick="toggleLanguage()" title="Switch Language">தமிழ்</button>
             </div>
           </div>
 
@@ -165,6 +166,7 @@ $jsSafeTitle = json_encode($isFound ? ($ad['title'] ?? '') : 'mithraads.com', JS
           </div>
 
           <div class="header-right-actions">
+            <button class="lang-btn lang-toggle-btn" id="langToggleBtn" onclick="toggleLanguage()">தமிழ்</button>
             <button class="google-login-btn" id="headerLoginBtn" onclick="openGoogleLoginModal()">
               <svg class="google-g-icon" viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -793,6 +795,6 @@ $jsSafeTitle = json_encode($isFound ? ($ad['title'] ?? '') : 'mithraads.com', JS
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="js/app.js?v=20261222_v21"></script>
+  <script src="js/app.js?v=20261222_v22"></script>
 </body>
 </html>
