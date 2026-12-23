@@ -74,6 +74,8 @@ $jsSafeAd = $isFound ? json_encode($ad, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_A
 $jsSafeImages = json_encode(array_values($images), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE);
 $jsSafeUrl = json_encode($canonicalUrl, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE);
 $jsSafeTitle = json_encode($isFound ? ($ad['title'] ?? '') : 'mithraads.com', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE);
+require_once __DIR__ . '/api/core/site_custom_code.php';
+ob_start();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -81,6 +83,7 @@ $jsSafeTitle = json_encode($isFound ? ($ad['title'] ?? '') : 'mithraads.com', JS
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title><?= h($seo['title']) ?></title>
+  <meta name="title" content="<?= h($seo['title']) ?>">
   <meta name="description" content="<?= h($seo['description']) ?>">
   <meta name="keywords" content="<?= h($seo['keywords']) ?>">
   <meta name="robots" content="<?= $isFound ? 'index, follow' : 'noindex, follow' ?>">
@@ -88,11 +91,13 @@ $jsSafeTitle = json_encode($isFound ? ($ad['title'] ?? '') : 'mithraads.com', JS
 
   <!-- Open Graph / Social SEO -->
   <meta property="og:type" content="<?= $isFound ? 'product' : 'website' ?>">
+  <meta property="og:locale" content="en_IN">
   <meta property="og:site_name" content="mithraads.com">
   <meta property="og:title" content="<?= h($seo['title']) ?>">
   <meta property="og:description" content="<?= h($seo['description']) ?>">
   <meta property="og:url" content="<?= h($canonicalUrl) ?>">
   <meta property="og:image" content="<?= h($seo['og_image']) ?>">
+  <meta property="og:image:alt" content="<?= h($seo['title']) ?>">
   <?php if ($isFound && (float)($ad['price'] ?? 0) > 0): ?>
   <meta property="product:price:amount" content="<?= h((string)round((float)$ad['price'])) ?>">
   <meta property="product:price:currency" content="INR">
@@ -108,11 +113,11 @@ $jsSafeTitle = json_encode($isFound ? ($ad['title'] ?? '') : 'mithraads.com', JS
   <script type="application/ld+json"><?= $seo['schema_json'] ?></script>
   <?php endif; ?>
 
-  <link rel="icon" type="image/png" href="assets/images/icon_192.png">
-  <link rel="apple-touch-icon" href="assets/images/icon_192.png">
+  <link rel="icon" type="image/png" href="assets/images/icon_192.png?v=20261223_logo">
+  <link rel="apple-touch-icon" href="assets/images/icon_192.png?v=20261223_logo">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#002F34">
-  <link rel="stylesheet" href="css/style.css?v=20261222_v24">
+  <link rel="stylesheet" href="css/style.css?v=20261223_logo">
 </head>
 <body>
 
@@ -125,7 +130,7 @@ $jsSafeTitle = json_encode($isFound ? ($ad['title'] ?? '') : 'mithraads.com', JS
 
           <div class="header-top-mobile-group">
             <a href="index.html" class="header-brand">
-              <img id="headerLogoImg" src="assets/images/app_logo.png" alt="mithraads.com Logo" class="header-logo-img" onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='flex';">
+              <img id="headerLogoImg" src="assets/images/app_logo.png?v=20261223_logo" alt="mithraads.com Logo" class="header-logo-img" onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='flex';">
               <div id="brandFallback" class="brand-text-block" style="display: none;">
                 <span class="brand-title">mithraads.com</span>
                 <span class="brand-subtitle">BUY &amp; SELL MARKETPLACE</span>
@@ -245,120 +250,145 @@ $jsSafeTitle = json_encode($isFound ? ($ad['title'] ?? '') : 'mithraads.com', JS
             <p style="font-size: 14px; color: #406367; margin-bottom: 18px;">This listing may have been removed or the URL is incorrect. Browse recent classifieds below.</p>
             <a href="index.html" class="ad-back-btn" style="background: #002F34; color: #FFCE32; border-color: #002F34;">🏠 Go to Home</a>
           </div>
-        <?php else: ?>
-          <div class="ad-detail-grid">
-            <!-- LEFT COLUMN: GALLERY + SPECIFICATIONS + DESCRIPTION -->
-            <div>
-              <div class="ad-card-box" style="padding: 12px;">
-                <div class="ad-gallery-stage">
-                  <?php if (!empty($ad['isFeatured'])): ?>
-                    <div class="badge-hot-tag" style="top: 12px; left: 12px; z-index: 2;">FEATURED</div>
-                  <?php endif; ?>
+        <?php else:
+          $seoImgAlt = trim(($ad['title'] ?? 'Listing') . ' - ' . $cat['en'] . ' in ' . ($ad['city'] ?? 'Tenkasi') . ' | mithraads.com');
+          $postedIso = date('c', strtotime((string)($ad['postedDate'] ?? 'now')) ?: time());
+        ?>
+          <article class="ad-single-flow" itemscope itemtype="https://schema.org/Product">
+            <meta itemprop="url" content="<?= h($canonicalUrl) ?>">
+            <meta itemprop="sku" content="<?= h($ad['id']) ?>">
 
-                  <div class="ad-gallery-top-actions">
-                    <button type="button" id="adDetailFavBtn" class="ad-circle-action" onclick="toggleFavorite(event, '<?= h($ad['id']) ?>')" title="Save Favorite" aria-label="Save Favorite">
-                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                    </button>
-                    <button type="button" class="ad-circle-action" onclick="shareCurrentAd()" title="Share Ad" aria-label="Share Ad">
-                      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                    </button>
+            <!-- 1. TITLE, PRICE & META SUMMARY -->
+            <header class="ad-card-box ad-title-hero-card">
+              <div class="ad-title-top-row">
+                <div>
+                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                    <span style="background:#EFF1F3; color:#002F34; font-size:11px; font-weight:800; padding:3px 9px; border-radius:4px; text-transform:uppercase;"><?= h($ad['propertyType'] ?? $cat['en']) ?></span>
+                    <?php if (!empty($ad['isPriceNegotiable'])): ?>
+                      <span style="background:#ECFDF5; color:#065F46; font-size:11px; font-weight:800; padding:3px 9px; border-radius:4px;">Negotiable</span>
+                    <?php endif; ?>
+                    <?php if (!empty($ad['isFeatured'])): ?>
+                      <span style="background:#FFCE32; color:#002F34; font-size:11px; font-weight:800; padding:3px 9px; border-radius:4px;">FEATURED</span>
+                    <?php endif; ?>
+                    <?php if (!empty($ad['isPremium'])): ?>
+                      <span style="background:#FFFBEB; color:#B45309; border:1px solid #FDE68A; font-size:11px; font-weight:800; padding:3px 9px; border-radius:4px;">⭐ PREMIUM</span>
+                    <?php elseif (!empty($ad['isVerified'])): ?>
+                      <span style="background:#E6F9F0; color:#059669; font-size:11px; font-weight:800; padding:3px 9px; border-radius:4px;">✓ VERIFIED</span>
+                    <?php endif; ?>
                   </div>
-
-                  <img id="adMainGalleryImg" src="<?= h($images[0]) ?>" alt="<?= h($ad['title']) ?>">
-
-                  <?php if (count($images) > 1): ?>
-                    <button type="button" class="ad-gallery-nav prev" onclick="stepAdGallery(-1)" aria-label="Previous image">‹</button>
-                    <button type="button" class="ad-gallery-nav next" onclick="stepAdGallery(1)" aria-label="Next image">›</button>
-                    <div class="ad-gallery-counter" id="adGalleryCounter">1 / <?= count($images) ?></div>
-                  <?php endif; ?>
+                  <h1 class="ad-h1-title" itemprop="name" style="margin-bottom:8px; font-size:24px; color:#002F34; font-weight:800;"><?= h($ad['title']) ?></h1>
                 </div>
+
+                <div class="ad-title-price-col">
+                  <div class="ad-price-hero" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                    <meta itemprop="priceCurrency" content="INR">
+                    <meta itemprop="price" content="<?= h((string)round((float)($ad['price'] ?? 0))) ?>">
+                    <?= h($priceDisplay) ?>
+                  </div>
+                  <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
+                    <a href="#adSellerContactSection" class="ad-jump-contact-btn">📞 Contact Seller ↓</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ad-meta-row">
+                <span>📍 <?= h($ad['location'] ?? 'Tenkasi') ?></span>
+                <span>🕒 Posted <time datetime="<?= h($postedIso) ?>"><?= h(mithraFormatDateLabel($ad['postedDate'] ?? '')) ?></time> • 👁️ <?= (int)($ad['views'] ?? 0) ?> views • AD ID: <?= h($ad['id']) ?></span>
+              </div>
+            </header>
+
+            <!-- 2. IMAGES GALLERY -->
+            <figure class="ad-card-box" style="padding: 12px; margin-bottom: 16px;">
+              <div class="ad-gallery-stage">
+                <?php if (!empty($ad['isFeatured'])): ?>
+                  <div class="badge-hot-tag" style="top: 12px; left: 12px; z-index: 2;">FEATURED</div>
+                <?php endif; ?>
+
+                <div class="ad-gallery-top-actions">
+                  <button type="button" id="adDetailFavBtn" class="ad-circle-action" onclick="toggleFavorite(event, '<?= h($ad['id']) ?>')" title="Save Favorite" aria-label="Save Favorite">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <button type="button" class="ad-circle-action" onclick="shareCurrentAd()" title="Share Ad" aria-label="Share Ad">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                  </button>
+                </div>
+
+                <img id="adMainGalleryImg" src="<?= h($images[0]) ?>" alt="<?= h($seoImgAlt) ?>" itemprop="image">
 
                 <?php if (count($images) > 1): ?>
-                  <div class="ad-thumbs-strip" id="adThumbsStrip">
-                    <?php foreach ($images as $idx => $imgSrc): ?>
-                      <button type="button" class="ad-thumb-btn <?= $idx === 0 ? 'active' : '' ?>" onclick="selectAdGalleryImage(<?= $idx ?>)">
-                        <img src="<?= h($imgSrc) ?>" alt="<?= h($ad['title']) ?> photo <?= $idx + 1 ?>" loading="lazy">
-                      </button>
-                    <?php endforeach; ?>
-                  </div>
+                  <button type="button" class="ad-gallery-nav prev" onclick="stepAdGallery(-1)" aria-label="Previous image">‹</button>
+                  <button type="button" class="ad-gallery-nav next" onclick="stepAdGallery(1)" aria-label="Next image">›</button>
+                  <div class="ad-gallery-counter" id="adGalleryCounter">1 / <?= count($images) ?></div>
                 <?php endif; ?>
               </div>
 
-              <!-- DETAILS / SPECIFICATIONS -->
-              <div class="ad-card-box">
-                <div class="ad-section-heading">
-                  <span>📋</span>
-                  <span data-i18n="ad_details_heading">Details &amp; Specifications</span>
-                </div>
-
-                <div class="detail-specs-grid" style="margin-bottom: 0;">
-                  <?php foreach ($specsRows as $row): ?>
-                    <div class="detail-spec-item">
-                      <span class="detail-spec-label"><?= h($row['label']) ?></span>
-                      <span class="detail-spec-val"><?= h($row['val']) ?></span>
-                    </div>
+              <?php if (count($images) > 1): ?>
+                <div class="ad-thumbs-strip" id="adThumbsStrip">
+                  <?php foreach ($images as $idx => $imgSrc): ?>
+                    <button type="button" class="ad-thumb-btn <?= $idx === 0 ? 'active' : '' ?>" onclick="selectAdGalleryImage(<?= $idx ?>)">
+                      <img src="<?= h($imgSrc) ?>" alt="<?= h($seoImgAlt) ?> - Photo <?= $idx + 1 ?>" loading="lazy">
+                    </button>
                   <?php endforeach; ?>
                 </div>
+              <?php endif; ?>
+              <figcaption class="ad-gallery-caption"><?= h($ad['title']) ?> • <?= h($cat['en']) ?> • <?= h($ad['location'] ?? 'Tenkasi') ?></figcaption>
+            </figure>
 
-                <?php if (!empty($allHighlights)): ?>
-                  <div class="ad-feature-pills">
-                    <?php foreach ($allHighlights as $feat): ?>
-                      <span class="ad-feature-pill">✓ <?= h($feat) ?></span>
-                    <?php endforeach; ?>
+            <!-- 3. DETAILS, SPECIFICATIONS & DESCRIPTION -->
+            <section class="ad-card-box" aria-labelledby="specsHeading">
+              <h2 id="specsHeading" class="ad-section-heading">
+                <span>📋</span>
+                <span data-i18n="ad_details_heading">Details &amp; Specifications</span>
+              </h2>
+
+              <dl class="detail-specs-grid" style="margin-bottom: 0;">
+                <?php foreach ($specsRows as $row): ?>
+                  <div class="detail-spec-item">
+                    <dt class="detail-spec-label"><?= h($row['label']) ?></dt>
+                    <dd class="detail-spec-val" style="margin:0;"><?= h($row['val']) ?></dd>
                   </div>
-                <?php endif; ?>
+                <?php endforeach; ?>
+              </dl>
+
+              <?php if (!empty($allHighlights)): ?>
+                <div class="ad-feature-pills">
+                  <?php foreach ($allHighlights as $feat): ?>
+                    <span class="ad-feature-pill">✓ <?= h($feat) ?></span>
+                  <?php endforeach; ?>
+                </div>
+              <?php endif; ?>
+
+              <hr style="border:none; border-top:1px solid #EBEFEF; margin:18px 0;">
+
+              <h2 id="descHeading" class="ad-section-heading">
+                <span>📝</span>
+                <span data-i18n="ad_desc_heading">Description</span>
+              </h2>
+              <div class="ad-description-text" itemprop="description"><?= h($ad['description'] ?: 'Verified listing on mithraads.com. Contact the seller directly via chat, phone, or WhatsApp.') ?></div>
+
+              <?php if (mithraIsRealEstate($ad)): ?>
+                <div class="ad-feature-pills">
+                  <?php if (!empty($ad['isBankLoanAvailable'])): ?><span class="ad-feature-pill">🏦 Bank Loan Available</span><?php endif; ?>
+                  <?php if (!empty($ad['waterSource'])): ?><span class="ad-feature-pill">💧 Water: <?= h($ad['waterSource']) ?></span><?php endif; ?>
+                  <?php if (!empty($ad['approvalType'])): ?><span class="ad-feature-pill">📜 <?= h($ad['approvalType']) ?></span><?php endif; ?>
+                </div>
+              <?php endif; ?>
+
+              <div class="ad-seo-context-box">
+                <strong>mithraads.com Marketplace — <?= h($ad['city'] ?? 'Tenkasi') ?>:</strong>
+                Explore verified <strong><?= h($cat['en']) ?></strong> listings in <strong><?= h($ad['location'] ?? 'Tenkasi') ?></strong>.
+                Chat directly with <strong><?= h($sellerName) ?></strong>, inspect in person, or compare similar <?= h(strtolower($cat['en'])) ?> ads below.
               </div>
+            </section>
 
-              <!-- DESCRIPTION -->
-              <div class="ad-card-box">
-                <div class="ad-section-heading">
-                  <span>📝</span>
-                  <span data-i18n="ad_desc_heading">Description</span>
-                </div>
-                <div class="ad-description-text"><?= h($ad['description'] ?: 'Verified listing on mithraads.com. Contact the seller directly via chat, phone, or WhatsApp.') ?></div>
+            <!-- 4. SELLER CONTACT DETAILS & SAFETY -->
+            <section id="adSellerContactSection" class="ad-contact-grid" aria-labelledby="contactHeading">
+              <div class="ad-card-box" style="margin-bottom:0;">
+                <h2 id="contactHeading" class="ad-section-heading" style="margin-bottom:14px;">
+                  <span>📞</span>
+                  <span>Contact Details &amp; Seller Info</span>
+                </h2>
 
-                <?php if (mithraIsRealEstate($ad)): ?>
-                  <div class="ad-feature-pills">
-                    <?php if (!empty($ad['isBankLoanAvailable'])): ?><span class="ad-feature-pill">🏦 Bank Loan Available</span><?php endif; ?>
-                    <?php if (!empty($ad['waterSource'])): ?><span class="ad-feature-pill">💧 Water: <?= h($ad['waterSource']) ?></span><?php endif; ?>
-                    <?php if (!empty($ad['approvalType'])): ?><span class="ad-feature-pill">📜 <?= h($ad['approvalType']) ?></span><?php endif; ?>
-                  </div>
-                <?php endif; ?>
-
-                <div class="ad-seo-context-box">
-                  <strong>mithraads.com Marketplace — <?= h($ad['city'] ?? 'Tenkasi') ?>:</strong>
-                  Explore verified <strong><?= h($cat['en']) ?></strong> listings in <strong><?= h($ad['location'] ?? 'Tenkasi') ?></strong>.
-                  Chat directly with <strong><?= h($sellerName) ?></strong>, inspect in person, or compare similar <?= h(strtolower($cat['en'])) ?> ads below.
-                </div>
-              </div>
-            </div>
-
-            <!-- RIGHT COLUMN: STICKY PRICE, SELLER, CONTACT, SAFETY -->
-            <aside class="ad-sticky-sidebar">
-              <div class="ad-card-box">
-                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-                  <span style="background:#EFF1F3; color:#002F34; font-size:11px; font-weight:800; padding:3px 9px; border-radius:4px; text-transform:uppercase;"><?= h($ad['propertyType'] ?? $cat['en']) ?></span>
-                  <?php if (!empty($ad['isPriceNegotiable'])): ?>
-                    <span style="background:#ECFDF5; color:#065F46; font-size:11px; font-weight:800; padding:3px 9px; border-radius:4px;">Negotiable</span>
-                  <?php endif; ?>
-                  <?php if (!empty($ad['isPremium'])): ?>
-                    <span style="background:#FFFBEB; color:#B45309; border:1px solid #FDE68A; font-size:11px; font-weight:800; padding:3px 9px; border-radius:4px;">⭐ PREMIUM</span>
-                  <?php elseif (!empty($ad['isVerified'])): ?>
-                    <span style="background:#E6F9F0; color:#059669; font-size:11px; font-weight:800; padding:3px 9px; border-radius:4px;">✓ VERIFIED</span>
-                  <?php endif; ?>
-                </div>
-
-                <div class="ad-price-hero"><?= h($priceDisplay) ?></div>
-                <h1 class="ad-h1-title"><?= h($ad['title']) ?></h1>
-
-                <div class="ad-meta-row">
-                  <span>📍 <?= h($ad['location'] ?? 'Tenkasi') ?></span>
-                  <span>🕒 <?= h(mithraFormatDateLabel($ad['postedDate'] ?? '')) ?> • 👁️ <?= (int)($ad['views'] ?? 0) ?> views</span>
-                </div>
-              </div>
-
-              <!-- SELLER & CONTACT ACTIONS -->
-              <div class="ad-card-box">
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
                   <div style="display:flex; align-items:center; gap:11px;">
                     <div style="width:46px; height:46px; border-radius:50%; background:#002F34; color:#FFCE32; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:18px; flex-shrink:0;">
@@ -405,17 +435,17 @@ $jsSafeTitle = json_encode($isFound ? ($ad['title'] ?? '') : 'mithraads.com', JS
                 </div>
               </div>
 
-              <!-- SAFETY TIPS -->
-              <div class="ad-safety-box">
-                <div style="font-size: 13.5px; font-weight: 800; color: #002F34;">🛡️ Buyer Safety Tips</div>
+              <!-- BUYER SAFETY TIPS -->
+              <div class="ad-safety-box" style="margin-bottom:0; height:100%;">
+                <div style="font-size: 14px; font-weight: 800; color: #002F34; margin-bottom:6px;">🛡️ Buyer Safety &amp; Verification Tips</div>
                 <ul>
                   <li>Meet the seller in a safe public location and inspect the item directly.</li>
                   <li>Verify item condition or original property documents before making payment.</li>
                   <li>Need property document verification? Try our <a href="#" onclick="openLegalAdviceModal(); return false;" style="color:#002F34; font-weight:800;">Legal Advice</a> service.</li>
                 </ul>
               </div>
-            </aside>
-          </div>
+            </section>
+          </article>
         <?php endif; ?>
 
         <!-- 4. RELATED ADS SECTION BELOW -->
@@ -796,3 +826,8 @@ $jsSafeTitle = json_encode($isFound ? ($ad['title'] ?? '') : 'mithraads.com', JS
   <script src="js/app.js?v=20261222_v24"></script>
 </body>
 </html>
+<?php
+$adRenderedHtml = ob_get_clean();
+$pdoConn = function_exists('getDbConnection') ? getDbConnection() : null;
+echo injectCustomCodeIntoHtml($adRenderedHtml, $pdoConn, false);
+

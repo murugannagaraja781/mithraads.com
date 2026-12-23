@@ -50,7 +50,7 @@ switch ($method) {
         $input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
         
         if (empty($input['userName']) || empty($input['userPhone'])) {
-            sendResponse(['success' => false, 'message' => 'பெயர் மற்றும் தொலைபேசி எண் தேவை (Name and Phone are required)'], 400);
+            sendResponse(['success' => false, 'message' => 'Name and Phone are required'], 400);
         }
 
         $reqs = getRequirementsData();
@@ -74,7 +74,7 @@ switch ($method) {
 
         sendResponse([
             'success' => true,
-            'message' => 'வாடிக்கையாளர் தேவை வெற்றிகரமாக பதிவு செய்யப்பட்டது! (Requirement saved successfully)',
+            'message' => 'Requirement saved successfully!',
             'requirement' => $newReq
         ], 201);
         break;
@@ -110,7 +110,7 @@ switch ($method) {
 
         sendResponse([
             'success' => true,
-            'message' => 'தேவை விபரம் வெற்றிகரமாக புதுப்பிக்கப்பட்டது! (Requirement updated)',
+            'message' => 'Requirement updated cleanly!',
             'requirements' => $reqs
         ]);
         break;
@@ -140,7 +140,7 @@ switch ($method) {
 
         sendResponse([
             'success' => true,
-            'message' => 'தேவை விபரம் நீக்கப்பட்டது! (Requirement deleted)'
+            'message' => 'Requirement deleted!'
         ]);
         break;
 

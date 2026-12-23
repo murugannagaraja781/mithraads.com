@@ -62,7 +62,7 @@ switch ($method) {
             saveNotificationsData($notifsFile, $notifications);
             sendResponse([
                 'success' => true,
-                'message' => 'அறிவிப்புகள் படிக்கப்பட்டதாக குறிக்கப்பட்டன (Marked as read)'
+                'message' => 'Notifications marked as read'
             ]);
             break;
         }
@@ -72,7 +72,7 @@ switch ($method) {
             saveNotificationsData($notifsFile, $notifications);
             sendResponse([
                 'success' => true,
-                'message' => 'அறிவிப்புகள் அழிக்கப்பட்டன (Notifications cleared)'
+                'message' => 'Notifications cleared'
             ]);
             break;
         }
@@ -81,8 +81,8 @@ switch ($method) {
             $newNotif = [
                 'id' => 'notif_' . time() . '_' . rand(100, 999),
                 'type' => $input['type'] ?? 'new_property_ad',
-                'title' => trim($input['title'] ?? 'புதிய விளம்பரம் பதிவிடப்பட்டுள்ளது'),
-                'message' => trim($input['message'] ?? 'புதிய பயனர் விளம்பரம் சரிபார்ப்பிற்காக வந்துள்ளது'),
+                'title' => trim($input['title'] ?? 'New Ad Posted'),
+                'message' => trim($input['message'] ?? 'New user listing submitted for moderation review'),
                 'propertyId' => $input['propertyId'] ?? null,
                 'propertyTitle' => $input['propertyTitle'] ?? '',
                 'sellerName' => $input['sellerName'] ?? '',
@@ -100,7 +100,7 @@ switch ($method) {
 
             sendResponse([
                 'success' => true,
-                'message' => 'அறிவிப்பு உருவாக்கப்பட்டது',
+                'message' => 'Notification created',
                 'notification' => $newNotif
             ], 201);
             break;
@@ -110,7 +110,7 @@ switch ($method) {
             $newNotif = [
                 'id' => 'broad_' . time() . '_' . rand(100, 999),
                 'type' => 'broadcast',
-                'title' => trim($input['title'] ?? '📢 சூப்பர் அட்மின் பொது அறிவிப்பு'),
+                'title' => trim($input['title'] ?? 'MithraAds Admin Announcement'),
                 'message' => trim($input['message'] ?? ''),
                 'adminName' => trim($input['adminName'] ?? $input['admin_name'] ?? 'Super Admin'),
                 'timestamp' => date('c'),
@@ -123,7 +123,7 @@ switch ($method) {
 
             sendResponse([
                 'success' => true,
-                'message' => 'பொது அறிவிப்பு வெற்றிகரமாக உருவாக்கப்பட்டது',
+                'message' => 'Broadcast notification created',
                 'notification' => $newNotif
             ], 201);
             break;

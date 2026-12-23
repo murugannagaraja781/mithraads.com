@@ -2,6 +2,8 @@
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/catalog_helpers.php';
 require_once __DIR__ . '/events.php';
+require_once __DIR__ . '/core/rbac.php';
+require_once __DIR__ . '/core/moderation.php';
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 // Helper to save property to DB + JSON
@@ -257,6 +259,14 @@ switch ($method) {
             $id = $_GET['id'];
             foreach ($properties as $p) {
                 if ($p['id'] == $id) {
+                    $pdo = getDbConnection();
+                    if ($pdo) {
+                        try {
+                            $cfStmt = $pdo->prepare("SELECT v.`custom_field_id`, v.`value`, cf.`field_name`, cf.`field_label`, cf.`field_type` FROM `ad_custom_values` v LEFT JOIN `category_custom_fields` cf ON cf.`id` = v.`custom_field_id` WHERE v.`ad_id` = ?");
+                            $cfStmt->execute([$id]);
+                            $p['customFields'] = $cfStmt->fetchAll(PDO::FETCH_ASSOC);
+                        } catch (Exception $e) {}
+                    }
                     sendResponse(['success' => true, 'property' => $p]);
                 }
             }
@@ -443,10 +453,38 @@ switch ($method) {
                 $newStatus = strtolower(trim($input['status'] ?? $_GET['status'] ?? 'active'));
             }
 
+            $pdo = getDbConnection();
+            $actor = null;
+            if ($pdo) {
+                $neededPerm = ($action === 'reject' || $newStatus === 'rejected') ? 'reject' : (($action === 'approve' || $newStatus === 'active') ? 'approve' : 'edit');
+                $actor = requirePermission($pdo, 'ads', $neededPerm);
+            }
+
+            $reason = trim((string)($input['reason'] ?? $input['rejection_reason'] ?? ''));
+            if ($newStatus === 'rejected' && $reason === '') {
+                $reason = 'Rejected during moderation review';
+            }
             $isVerified = ($newStatus === 'active');
 
             // Update in DB
             updatePropertyInDb($propId, ['status' => $newStatus, 'isVerified' => $isVerified]);
+            if ($pdo) {
+                try {
+                    $oldStmt = $pdo->prepare("SELECT `status` FROM `properties` WHERE `id` = ? LIMIT 1");
+                    $oldStmt->execute([$propId]);
+                    $oldStatus = (string)($oldStmt->fetchColumn() ?: 'pending');
+
+                    $modStatus = $newStatus === 'active' ? 'approved' : $newStatus;
+                    $nowUtc = gmdate('Y-m-d H:i:s');
+                    $pdo->prepare("UPDATE `properties` SET `moderation_status` = ?, `approval_method` = 'manual', `approved_by` = ?, `approved_at` = IF(? = 'active', ?, `approved_at`), `rejection_reason` = IF(? = 'rejected', ?, `rejection_reason`) WHERE `id` = ?")
+                        ->execute([$modStatus, $actor['id'] ?? null, $newStatus, $nowUtc, $newStatus, $reason, $propId]);
+                    $pdo->prepare("INSERT INTO `ad_status_history` (`ad_id`, `old_status`, `new_status`, `reason`, `changed_by`, `created_at`) VALUES (?, ?, ?, ?, ?, ?)")
+                        ->execute([$propId, $oldStatus, $newStatus, $reason ?: "Quick action: {$newStatus}", $actor['id'] ?? 'admin', $nowUtc]);
+                    $pdo->prepare("INSERT INTO `ad_moderation_logs` (`ad_id`, `moderator_id`, `decision`, `approval_method`, `reason`, `risk_score`, `created_at`) VALUES (?, ?, ?, 'manual', ?, 0, ?)")
+                        ->execute([$propId, $actor['id'] ?? 'admin', $modStatus, $reason, $nowUtc]);
+                    logAudit($pdo, $actor, $action, 'ads', 'ad', (string)$propId, ['status' => $oldStatus], ['status' => $newStatus, 'reason' => $reason]);
+                } catch (Exception $e) {}
+            }
 
             // Update in JSON
             $properties = readJsonStorage('properties.json');
@@ -455,6 +493,7 @@ switch ($method) {
                 if ($p['id'] == $propId) {
                     $p['status'] = $newStatus;
                     $p['isVerified'] = $isVerified;
+                    if ($reason !== '') $p['rejection_reason'] = $reason;
                     $sellerPhone = $p['sellerPhone'] ?? $p['contactPhone'] ?? '';
                     break;
                 }
@@ -473,16 +512,16 @@ switch ($method) {
                     'propertyId' => $propId,
                     'status' => $newStatus,
                     'message' => ($newStatus === 'active')
-                        ? 'உங்கள் விளம்பரம் வெற்றிகரமாக அப்ரூவல் செய்யப்பட்டு நேரலை செய்யப்பட்டது!'
-                        : 'உங்கள் விளம்பரம் நிராகரிக்கப்பட்டது.'
+                        ? 'Your ad has been approved and published live!'
+                        : ('Your ad was rejected.' . ($reason ? " Reason: {$reason}" : ''))
                 ]);
             }
 
             sendResponse([
                 'success' => true,
                 'message' => ($newStatus === 'active')
-                    ? 'விளம்பரம் வெற்றிகரமாக ஒப்புதல் (Approved) அளிக்கப்பட்டு நேரலை செய்யப்பட்டது!'
-                    : 'விளம்பரம் நிராகரிக்கப்பட்டது (Property Rejected)!',
+                    ? 'Ad approved and published live!'
+                    : 'Ad status updated to ' . $newStatus,
                 'propertyId' => $propId,
                 'status' => $newStatus
             ]);
@@ -495,9 +534,17 @@ switch ($method) {
             if (!$propId) {
                 sendResponse(['success' => false, 'message' => 'Property ID is required'], 400);
             }
+            $pdo = getDbConnection();
+            $actor = $pdo ? requirePermission($pdo, 'ads', 'edit') : null;
             $isPremium = !empty($input['isPremium']);
             // Update in DB
             updatePropertyInDb($propId, ['isPremium' => $isPremium ? 1 : 0]);
+            if ($pdo) {
+                try {
+                    $pdo->prepare("UPDATE `properties` SET `promotion_type` = ? WHERE `id` = ?")->execute([$isPremium ? 'premium' : 'free', $propId]);
+                    logAudit($pdo, $actor, 'toggle_premium', 'ads', 'ad', (string)$propId, null, ['isPremium' => $isPremium]);
+                } catch (Exception $e) {}
+            }
             // Update in JSON
             $properties = readJsonStorage('properties.json');
             foreach ($properties as &$p) {
@@ -510,7 +557,7 @@ switch ($method) {
 
             sendResponse([
                 'success' => true,
-                'message' => $isPremium ? 'விளம்பரம் கட்டணம் (Paid / Premium) என மாற்றப்பட்டது!' : 'விளம்பரம் இலவசம் (Free) என மாற்றப்பட்டது!',
+                'message' => $isPremium ? 'Listing upgraded to Premium (Paid)!' : 'Listing switched to Free tier!',
                 'propertyId' => $propId,
                 'isPremium' => $isPremium
             ]);
@@ -520,6 +567,14 @@ switch ($method) {
         // Standard Property Creation (Public User or Admin)
         $fromAdmin = !empty($input['fromAdmin']) && ($input['fromAdmin'] === true || $input['fromAdmin'] === 'true' || $input['fromAdmin'] === 1 || $input['fromAdmin'] === '1');
         $isUserSubmission = !$fromAdmin;
+
+        $pdo = getDbConnection();
+        $actor = null;
+        if ($fromAdmin && $pdo) {
+            $actor = requirePermission($pdo, 'ads', 'create');
+        } elseif ($pdo) {
+            ensurePhase1Schema($pdo);
+        }
 
         $agentInput = $input['agent'] ?? [];
         $sellerPhone = trim($input['sellerPhone'] ?? $input['agent_phone'] ?? $input['contactPhone'] ?? ($agentInput['phone'] ?? ''));
@@ -619,19 +674,81 @@ switch ($method) {
         // Save to DB
         savePropertyToDb($newProperty);
 
+        // Hybrid Moderation & Enterprise Metadata Persistence
+        $modResult = [
+            'status' => $status,
+            'moderation_status' => $status === 'active' ? 'approved' : $status,
+            'approval_method' => $fromAdmin ? 'admin' : 'manual',
+            'isVerified' => $isVerified,
+            'risk_score' => 0,
+            'reasons' => [$fromAdmin ? 'Published directly by admin' : 'Standard submission'],
+            'expiry_at' => gmdate('Y-m-d H:i:s', strtotime('+45 days')),
+        ];
+        if ($isUserSubmission) {
+            $modResult = evaluateAdForModeration($pdo, $newProperty);
+            $status = $modResult['status'];
+            $isVerified = $modResult['isVerified'];
+            $newProperty['status'] = $status;
+            $newProperty['isVerified'] = $isVerified;
+            $newProperty['moderation_status'] = $modResult['moderation_status'];
+            $newProperty['approval_method'] = $modResult['approval_method'];
+            $newProperty['risk_score'] = $modResult['risk_score'];
+            updatePropertyInDb($newId, ['status' => $status, 'isVerified' => $isVerified]);
+        }
+
+        if ($pdo) {
+            try {
+                $nowUtc = gmdate('Y-m-d H:i:s');
+                $approvedAt = ($status === 'active') ? $nowUtc : null;
+                $promoType = !empty($newProperty['isFeatured']) ? 'featured' : (!empty($newProperty['isPremium']) ? 'premium' : 'free');
+                $pdo->prepare("UPDATE `properties` SET `category_id` = ?, `subcategory` = ?, `state_id` = ?, `district_id` = ?, `city_id` = ?, `locality` = ?, `promotion_type` = ?, `moderation_status` = ?, `approval_method` = ?, `approved_by` = ?, `approved_at` = ?, `risk_score` = ?, `expiry_at` = ? WHERE `id` = ?")
+                    ->execute([
+                        $input['category_id'] ?? strtolower($rawType),
+                        $input['rentalSubType'] ?? ($input['subcategory'] ?? null),
+                        !empty($input['state_id']) ? (int)$input['state_id'] : null,
+                        !empty($input['district_id']) ? (int)$input['district_id'] : null,
+                        !empty($input['city_id']) ? (int)$input['city_id'] : null,
+                        $input['locality'] ?? ($input['landmark'] ?? null),
+                        $promoType,
+                        $modResult['moderation_status'],
+                        $modResult['approval_method'],
+                        $fromAdmin ? ($actor['id'] ?? 'staff_super_1') : null,
+                        $approvedAt,
+                        (int)$modResult['risk_score'],
+                        $modResult['expiry_at'],
+                        $newId
+                    ]);
+                $pdo->prepare("INSERT INTO `ad_status_history` (`ad_id`, `old_status`, `new_status`, `reason`, `changed_by`, `created_at`) VALUES (?, 'draft', ?, ?, ?, ?)")
+                    ->execute([$newId, $status, implode('; ', $modResult['reasons']), $fromAdmin ? ($actor['id'] ?? 'admin') : 'system_moderation', $nowUtc]);
+                $pdo->prepare("INSERT INTO `ad_moderation_logs` (`ad_id`, `moderator_id`, `decision`, `approval_method`, `reason`, `risk_score`, `created_at`) VALUES (?, ?, ?, ?, ?, ?, ?)")
+                    ->execute([$newId, $fromAdmin ? ($actor['id'] ?? 'admin') : 'auto_engine', $modResult['moderation_status'], $modResult['approval_method'], implode('; ', $modResult['reasons']), (int)$modResult['risk_score'], $nowUtc]);
+
+                if (!empty($input['customFields']) && is_array($input['customFields'])) {
+                    $cfIns = $pdo->prepare("INSERT INTO `ad_custom_values` (`ad_id`, `custom_field_id`, `value`) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE `value` = VALUES(`value`)");
+                    foreach ($input['customFields'] as $fieldId => $val) {
+                        if ($fieldId === '') continue;
+                        $cfIns->execute([$newId, (string)$fieldId, is_array($val) ? json_encode($val, JSON_UNESCAPED_UNICODE) : (string)$val]);
+                    }
+                }
+                if ($fromAdmin) {
+                    logAudit($pdo, $actor, 'create_ad', 'ads', 'ad', $newId, null, ['title' => $newProperty['title'], 'status' => $status]);
+                }
+            } catch (Exception $e) {}
+        }
+
         // Save to JSON (as backup)
         $properties = readJsonStorage('properties.json');
         array_unshift($properties, $newProperty);
         writeJsonStorage('properties.json', $properties);
 
-        // If user submitted, automatically add a Super Admin Notification
-        if ($isUserSubmission) {
+        // If user submitted & routed to manual review, send high-priority Pending Notification + FCM
+        if ($isUserSubmission && $status === 'pending') {
             $formattedPrice = '₹' . number_format($newProperty['price']);
             $newNotif = [
                 'id' => 'notif_' . time() . '_' . rand(100, 999),
                 'type' => 'new_property_ad',
-                'title' => '🔔 புதிய விளம்பரம் அப்ரூவலுக்கு வந்துள்ளது!',
-                'message' => "{$sellerName} ({$sellerPhone}) என்பவர் '{$newProperty['title']}' ({$formattedPrice}) என்ற புதிய விளம்பரத்தை பதிவிட்டுள்ளார். சரிபார்த்து அப்ரூவல் வழங்கவும்.",
+                'title' => 'Pending Ad Review Required!',
+                'message' => "{$sellerName} ({$sellerPhone}) posted '{$newProperty['title']}' ({$formattedPrice}). Risk Score: {$modResult['risk_score']} (" . implode(', ', $modResult['reasons']) . ").",
                 'propertyId' => $newId,
                 'propertyTitle' => $newProperty['title'],
                 'sellerName' => $sellerName,
@@ -652,7 +769,6 @@ switch ($method) {
             file_put_contents($notifsFile, json_encode(array_values($notifs), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 
             // Save notification to DB
-            $pdo = getDbConnection();
             if ($pdo) {
                 try {
                     $nStmt = $pdo->prepare("INSERT INTO `notifications` (`id`, `type`, `title`, `message`, `propertyId`, `propertyTitle`, `sellerName`, `sellerPhone`, `price`, `propertyType`, `location`, `isRead`, `status`, `timestamp`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
@@ -679,21 +795,32 @@ switch ($method) {
             } catch (Exception $e) {
                 error_log('FCM dispatch error: ' . $e->getMessage());
             }
+        } elseif ($isUserSubmission && $status === 'active') {
+            emitRealtimeEvent('admin', 'new_auto_approved_ad', [
+                'property' => $newProperty,
+                'moderation' => $modResult,
+                'timestamp' => date('c')
+            ]);
         }
 
-        $successMsg = $isUserSubmission 
-            ? 'Your ad has been submitted! It will go live once reviewed and approved.'
+        $successMsg = $isUserSubmission
+            ? ($status === 'active'
+                ? 'Your ad passed automated checks and is now live!'
+                : 'Your ad has been submitted and queued for manual review.')
             : 'Ad created successfully!';
 
         sendResponse([
             'success' => true,
             'message' => $successMsg,
             'property' => $newProperty,
-            'isPendingApproval' => $isUserSubmission
+            'moderation' => $modResult,
+            'isPendingApproval' => ($isUserSubmission && $status === 'pending')
         ], 201);
         break;
 
     case 'PUT':
+        $pdo = getDbConnection();
+        $actor = $pdo ? requirePermission($pdo, 'ads', 'edit') : null;
         $input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
         $id = $input['id'] ?? $_GET['id'] ?? null;
 
@@ -710,6 +837,17 @@ switch ($method) {
 
         // Update in DB
         updatePropertyInDb($id, $input);
+        if ($pdo) {
+            try {
+                if (isset($input['status'])) {
+                    $newSt = strtolower(trim($input['status']));
+                    $pdo->prepare("UPDATE `properties` SET `moderation_status` = ? WHERE `id` = ?")->execute([$newSt === 'active' ? 'approved' : $newSt, $id]);
+                    $pdo->prepare("INSERT INTO `ad_status_history` (`ad_id`, `old_status`, `new_status`, `reason`, `changed_by`, `created_at`) VALUES (?, NULL, ?, 'Updated via PUT API', ?, ?)")
+                        ->execute([$id, $newSt, $actor['id'] ?? 'admin', gmdate('Y-m-d H:i:s')]);
+                }
+                logAudit($pdo, $actor, 'update_ad', 'ads', 'ad', (string)$id, null, array_intersect_key($input, array_flip(['title', 'price', 'status', 'location', 'propertyType', 'isFeatured', 'isPremium'])));
+            } catch (Exception $e) {}
+        }
 
         // Update in JSON (backup)
         $properties = readJsonStorage('properties.json');
@@ -748,6 +886,8 @@ switch ($method) {
         break;
 
     case 'DELETE':
+        $pdo = getDbConnection();
+        $actor = $pdo ? requirePermission($pdo, 'ads', 'delete') : null;
         $id = $_GET['id'] ?? null;
         if (!$id) {
             $input = json_decode(file_get_contents('php://input'), true);
@@ -760,6 +900,13 @@ switch ($method) {
 
         // Delete from DB
         $dbDeleted = deletePropertyFromDb($id);
+        if ($pdo && $dbDeleted) {
+            try {
+                $pdo->prepare("INSERT INTO `ad_status_history` (`ad_id`, `old_status`, `new_status`, `reason`, `changed_by`, `created_at`) VALUES (?, NULL, 'deleted', 'Deleted by admin', ?, ?)")
+                    ->execute([$id, $actor['id'] ?? 'admin', gmdate('Y-m-d H:i:s')]);
+                logAudit($pdo, $actor, 'delete_ad', 'ads', 'ad', (string)$id, null, ['deleted' => true]);
+            } catch (Exception $e) {}
+        }
 
         // Delete from JSON
         $properties = readJsonStorage('properties.json');

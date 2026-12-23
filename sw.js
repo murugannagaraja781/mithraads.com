@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mithraads-v6';
+const CACHE_NAME = 'mithraads-v7';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

@@ -364,13 +364,13 @@ switch ($method) {
         
         if (empty($actionTitle)) {
             if ($actionType === 'contact_unlock_free' || $actionType === 'contact_view_free') {
-                $actionTitle = 'இலவச தொடர்பு எண் பார்வை (Free Unlock)';
+                $actionTitle = 'Free Contact Unlock';
             } elseif ($actionType === 'contact_unlock_paid') {
-                $actionTitle = 'கட்டண தொடர்பு எண் திறப்பு (Paid Unlock)';
+                $actionTitle = 'Paid Contact Unlock';
             } elseif ($actionType === 'property_post') {
-                $actionTitle = 'புதிய விளம்பரம் பதிவு செய்யப்பட்டது (Post Ad)';
+                $actionTitle = 'New Ad Posted';
             } else {
-                $actionTitle = 'சொத்து விவரம் பார்வை (Property View)';
+                $actionTitle = 'Listing Viewed';
             }
         }
 
@@ -452,7 +452,7 @@ switch ($method) {
 
         sendResponse([
             'success' => true,
-            'message' => 'செயல்பாடு வெற்றிகரமாக பதிவு செய்யப்பட்டது (Activity logged)',
+            'message' => 'Activity logged cleanly',
             'activity' => $record,
             'db_saved' => $dbSaved
         ]);

@@ -30,5 +30,12 @@ if ($page === 'refund' || $page === 'refund-policy' || $page === 'cancellation')
     exit();
 }
 
-// Default: Render Home Page
-require_once __DIR__ . '/index.html';
+// Default: Render Home Page with Header, Footer & Meta Custom Code Injection
+require_once __DIR__ . '/api/config.php';
+require_once __DIR__ . '/api/core/site_custom_code.php';
+header('Content-Type: text/html; charset=UTF-8');
+$pdo = function_exists('getDbConnection') ? getDbConnection() : null;
+ob_start();
+require __DIR__ . '/index.html';
+$renderedHtml = ob_get_clean();
+echo injectCustomCodeIntoHtml($renderedHtml, $pdo, true);

@@ -61,7 +61,7 @@ switch ($method) {
                 'razorpay_key_id' => defined('RAZORPAY_KEY_ID') ? RAZORPAY_KEY_ID : ($env['RAZORPAY_KEY_ID'] ?? 'rzp_test_TeE2LFCxmmioPq'),
                 'upi_id' => defined('UPI_ID') ? UPI_ID : ($env['UPI_ID'] ?? '9894174944@upi'),
                 'app_name' => $env['APP_NAME'] ?? 'mithraads.com',
-                'app_tagline' => $env['APP_TAGLINE'] ?? 'mithraads.com - ரியல் எஸ்டேட் நிர்வாகம்',
+                'app_tagline' => $env['APP_TAGLINE'] ?? 'MithraAds.com — Classified Marketplace Administration',
                 'app_logo_url' => $env['APP_LOGO_URL'] ?? '',
                 'hero_banner_url' => $env['HERO_BANNER_URL'] ?? '',
                 'admin_phone' => $env['ADMIN_PHONE'] ?? '+91 99421 01990',
@@ -133,7 +133,7 @@ switch ($method) {
 
         sendResponse([
             'success' => true,
-            'message' => 'செயலி அமைப்புகள் (App Configuration) வெற்றிகரமாக சேமிக்கப்பட்டன!',
+            'message' => 'App configuration saved successfully!',
             'config' => [
                 'login_method' => $currentEnv['LOGIN_METHOD'] ?? 'google',
                 'google_sign_in_enabled' => ($currentEnv['GOOGLE_SIGN_IN_ENABLED'] ?? 'true') === 'true',

@@ -69,7 +69,7 @@ define('SUPER_ADMIN_PASS', $_ENV['SUPER_ADMIN_PASS'] ?? '000003');
 
 // White-Label Branding Constants
 define('APP_NAME', $_ENV['APP_NAME'] ?? 'mithraads.com');
-define('APP_TAGLINE', $_ENV['APP_TAGLINE'] ?? 'mithraads.com - ரியல் எஸ்டேட் நிர்வாகம்');
+define('APP_TAGLINE', $_ENV['APP_TAGLINE'] ?? 'MithraAds.com — Buy • Sell • Find • Local Deals');
 define('APP_LOGO_EMOJI', $_ENV['APP_LOGO_EMOJI'] ?? '🏛️');
 define('APP_LOGO_URL', $_ENV['APP_LOGO_URL'] ?? '');
 define('APP_FAVICON_URL', $_ENV['APP_FAVICON_URL'] ?? '');

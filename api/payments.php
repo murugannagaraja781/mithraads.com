@@ -132,7 +132,7 @@ switch ($method) {
                     'OFFER_ACTIVE' => (!empty($input['OFFER_ACTIVE']) && ($input['OFFER_ACTIVE'] === true || $input['OFFER_ACTIVE'] === 'true' || $input['OFFER_ACTIVE'] === 1 || $input['OFFER_ACTIVE'] === '1')) ? 'true' : 'false',
                     'OFFER_UNLOCK_PRICE' => (int)($input['OFFER_UNLOCK_PRICE'] ?? 10),
                     'OFFER_CONTACTS_COUNT' => (int)($input['OFFER_CONTACTS_COUNT'] ?? 1),
-                    'OFFER_BANNER_TEXT' => '"' . trim(str_replace('"', '', $input['OFFER_BANNER_TEXT'] ?? 'சிறப்பு சலுகை: வெறும் ₹10 செலுத்தி உரிமையாளர் எண்ணை உடனே பெறலாம்!')) . '"'
+                    'OFFER_BANNER_TEXT' => '"' . trim(str_replace('"', '', $input['OFFER_BANNER_TEXT'] ?? 'Special Offer: Unlock verified owner contact now for just ₹10!')) . '"'
                 ];
 
                 $keysHandled = [];
@@ -161,7 +161,7 @@ switch ($method) {
 
             sendResponse([
                 'success' => true,
-                'message' => 'கட்டணங்கள் மற்றும் ஆஃபர் அமைப்புகள் வெற்றிகரமாக சேமிக்கப்பட்டன!',
+                'message' => 'Pricing & promotional offer settings saved!',
                 'config' => [
                     'CONTACT_UNLOCK_PRICE' => (int)($input['CONTACT_UNLOCK_PRICE'] ?? 30),
                     'FREE_CONTACT_LIMIT' => (int)($input['FREE_CONTACT_LIMIT'] ?? 3),
@@ -187,7 +187,7 @@ switch ($method) {
             $sellerName = trim($input['sellerName'] ?? 'Direct Owner');
             $sellerPhone = trim($input['sellerPhone'] ?? '');
 
-            logUserActivityDirect($buyerName, $buyerPhone, $buyerEmail, 'contact_unlock_free', 'இலவச தொடர்பு எண் பார்வை (Free Unlock)', $propId, $propTitle, $sellerName, $sellerPhone, 0.00);
+            logUserActivityDirect($buyerName, $buyerPhone, $buyerEmail, 'contact_unlock_free', 'Free Contact Unlock', $propId, $propTitle, $sellerName, $sellerPhone, 0.00);
 
             sendResponse([
                 'success' => true,
@@ -228,11 +228,11 @@ switch ($method) {
 
             savePaymentsData($paymentsFile, $data);
 
-            logUserActivityDirect($buyerName, $buyerPhone, $buyerEmail, 'contact_unlock_paid', 'கட்டண தொடர்பு எண் திறப்பு (Paid Unlock ₹' . $amount . ')', $propId, $propTitle, $sellerName, $sellerPhone, $amount);
+            logUserActivityDirect($buyerName, $buyerPhone, $buyerEmail, 'contact_unlock_paid', 'Paid Contact Unlock (₹' . $amount . ')', $propId, $propTitle, $sellerName, $sellerPhone, $amount);
 
             sendResponse([
                 'success' => true,
-                'message' => '✅ பணம் வெற்றிகரமாக பெறப்பட்டது! தொடர்பு எண் திறக்கப்பட்டது.',
+                'message' => 'Payment verified and contact unlocked!',
                 'payment' => $newPayment,
                 'stats' => $data['stats']
             ]);
@@ -353,7 +353,7 @@ switch ($method) {
             $data['stats']['paidUnlocksCount'] = ($data['stats']['paidUnlocksCount'] ?? 0) + 1;
             savePaymentsData($paymentsFile, $data);
 
-            logUserActivityDirect($buyerName, $buyerPhone, $buyerEmail, 'contact_unlock_paid', 'கட்டண தொடர்பு எண் திறப்பு (Razorpay ₹' . $amount . ')', $propId, $propTitle, $sellerName, $sellerPhone, $amount);
+            logUserActivityDirect($buyerName, $buyerPhone, $buyerEmail, 'contact_unlock_paid', 'Paid Contact Unlock (Razorpay ₹' . $amount . ')', $propId, $propTitle, $sellerName, $sellerPhone, $amount);
 
             sendResponse([
                 'success' => true,

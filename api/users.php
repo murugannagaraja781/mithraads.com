@@ -62,7 +62,7 @@ if ($pdo) {
             `user_phone` VARCHAR(50) NOT NULL,
             `user_name` VARCHAR(150) DEFAULT '',
             `admin_name` VARCHAR(150) DEFAULT 'Super Admin',
-            `title` VARCHAR(255) DEFAULT 'Super Admin செய்தி',
+            `title` VARCHAR(255) DEFAULT 'Admin Support Message',
             `message` TEXT NOT NULL,
             `is_broadcast` TINYINT(1) DEFAULT 0,
             `is_read` TINYINT(1) DEFAULT 0,
@@ -91,7 +91,7 @@ if ($pdo) {
 
         // Migration: ensure title and is_broadcast columns exist if table was previously created
         try {
-            $pdo->exec("ALTER TABLE `admin_direct_messages` ADD COLUMN `title` VARCHAR(255) DEFAULT 'Super Admin செய்தி' AFTER `admin_name`");
+            $pdo->exec("ALTER TABLE `admin_direct_messages` ADD COLUMN `title` VARCHAR(255) DEFAULT 'Admin Support Message' AFTER `admin_name`");
         } catch (Exception $e) {}
         try {
             $pdo->exec("ALTER TABLE `admin_direct_messages` ADD COLUMN `is_broadcast` TINYINT(1) DEFAULT 0 AFTER `message`");
@@ -539,7 +539,7 @@ switch ($method) {
             $userEmail = trim($input['user_email'] ?? $input['userEmail'] ?? '');
             $userName = trim($input['user_name'] ?? $input['userName'] ?? 'Customer');
             $adminName = trim($input['admin_name'] ?? $input['adminName'] ?? 'Super Admin');
-            $title = trim($input['title'] ?? 'Super Admin செய்தி');
+            $title = trim($input['title'] ?? 'Admin Support Message');
             $message = trim($input['message'] ?? $input['text'] ?? '');
 
             if (empty($message)) {
@@ -591,7 +591,7 @@ switch ($method) {
                 'user_phone' => $userPhone,
                 'user_email' => $userEmail,
                 'action_type' => 'admin_direct_message',
-                'action_title' => '🛡️ அட்மின் நேரடி செய்தி அனுப்பப்பட்டது (Admin Message)',
+                'action_title' => 'Direct Message from Admin',
                 'property_id' => '',
                 'property_title' => 'Direct Message to ' . $userName,
                 'seller_name' => $adminName,
@@ -604,7 +604,7 @@ switch ($method) {
 
             sendResponse([
                 'success' => true,
-                'message' => 'செய்தி வெற்றிகரமாக பயனருக்கு அனுப்பப்பட்டது (Message sent to user)',
+                'message' => 'Direct message sent to user',
                 'data' => $msgRecord
             ]);
             break;
@@ -612,7 +612,7 @@ switch ($method) {
 
         // 3. Super Admin Sends Broadcast / Bulk Push Notification to ALL Users
         if ($postAction === 'broadcast_message' || $postAction === 'send_broadcast') {
-            $title = trim($input['title'] ?? '📢 சூப்பர் அட்மின் பொது அறிவிப்பு');
+            $title = trim($input['title'] ?? 'MithraAds Admin Announcement');
             $message = trim($input['message'] ?? $input['text'] ?? '');
             $adminName = trim($input['admin_name'] ?? $input['adminName'] ?? 'Super Admin');
 
@@ -627,7 +627,7 @@ switch ($method) {
                 'id' => $broadcastId,
                 'user_id' => 'ALL',
                 'user_phone' => 'ALL',
-                'user_name' => 'அனைத்து பயனர்கள் (All Users)',
+                'user_name' => 'All Users',
                 'admin_name' => $adminName,
                 'title' => $title,
                 'message' => $message,
@@ -672,11 +672,11 @@ switch ($method) {
             $allActs = getJsonData($actFile, []);
             array_unshift($allActs, [
                 'id' => 'act_' . time() . '_' . rand(100, 999),
-                'user_name' => 'அனைத்து பயனர்கள்',
+                'user_name' => 'All Users',
                 'user_phone' => 'All Users',
                 'user_email' => '',
                 'action_type' => 'broadcast_notification',
-                'action_title' => '📢 பொது புஷ் அறிவிப்பு (Bulk Push Notification)',
+                'action_title' => 'Bulk Push Broadcast Sent',
                 'property_id' => '',
                 'property_title' => $title,
                 'seller_name' => $adminName,
@@ -689,7 +689,7 @@ switch ($method) {
 
             sendResponse([
                 'success' => true,
-                'message' => '📢 அறிவிப்பு அனைத்து பயனர்களுக்கும் வெற்றிகரமாக அனுப்பப்பட்டது! (Broadcast sent successfully)',
+                'message' => 'Broadcast notification sent to all users cleanly!',
                 'data' => $broadcastRecord
             ]);
             break;

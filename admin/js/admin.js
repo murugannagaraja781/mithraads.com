@@ -6,6 +6,33 @@
 
 const API_BASE = '../api';
 
+// Global Enterprise Fetch Interceptor: automatically attach Bearer token & enforce session lifecycle
+(function installAdminAuthFetchInterceptor() {
+  if (typeof window === 'undefined' || window.__mithraAuthFetchInstalled) return;
+  window.__mithraAuthFetchInstalled = true;
+  const nativeFetch = window.fetch.bind(window);
+  window.fetch = async function(input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+    const isApiCall = url.includes('../api/') || url.includes('/api/');
+    const opts = Object.assign({}, init || {});
+    if (isApiCall) {
+      const token = localStorage.getItem('tk_admin_token');
+      const headers = new Headers(opts.headers || (input instanceof Request ? input.headers : undefined));
+      if (token && !headers.has('Authorization')) {
+        headers.set('Authorization', 'Bearer ' + token);
+      }
+      opts.headers = headers;
+    }
+    const response = await nativeFetch(input, opts);
+    if (isApiCall && response.status === 401 && !url.includes('auth.php')) {
+      if (typeof window.enterpriseOnUnauthorized === 'function') {
+        window.enterpriseOnUnauthorized();
+      }
+    }
+    return response;
+  };
+})();
+
 const AppState = {
   token: localStorage.getItem('tk_admin_token') || null,
   user: JSON.parse(localStorage.getItem('tk_admin_user') || 'null'),
@@ -78,7 +105,7 @@ async function handleLogin(e) {
   const pass = document.getElementById('loginPassword').value.trim();
 
   if (!user || !pass) {
-    showToast('தயவுசெய்து பயனர் பெயர் மற்றும் கடவுச்சொல்லை உள்ளிடவும்', 'error');
+    showToast('Please enter username and password', 'error');
     return;
   }
 
@@ -95,15 +122,15 @@ async function handleLogin(e) {
       AppState.user = data.user;
       localStorage.setItem('tk_admin_token', data.token);
       localStorage.setItem('tk_admin_user', JSON.stringify(data.user));
-      showToast(data.message || 'Super Admin உள்நுழைவு வெற்றிகரமாக முடிந்தது!', 'success');
+      showToast(data.message || 'Signed in successfully!', 'success');
       showDashboardView();
       initRealtimeAdminStream();
       loadDashboardData();
     } else {
-      showToast(data.message || 'தவறான உள்நுழைவு விபரம்!', 'error');
+      showToast(data.message || 'Invalid credentials!', 'error');
     }
   } catch (err) {
-    showToast('API இணைப்பு தோல்வி அல்லது தவறான கடவுச்சொல்', 'error');
+    showToast('API connection error or invalid password', 'error');
   }
 }
 
@@ -117,7 +144,7 @@ function handleLogout() {
   AppState.user = null;
   localStorage.removeItem('tk_admin_token');
   localStorage.removeItem('tk_admin_user');
-  showToast('வெற்றிகரமாக வெளியேறினீர்கள் (Logged out)', 'info');
+  showToast('Signed out cleanly', 'info');
   showLoginView();
 }
 
@@ -299,7 +326,7 @@ function renderPropertiesTable() {
       tbody.innerHTML = `
         <tr>
           <td colspan="8" style="text-align:center; padding: 40px; color: var(--text-muted);">
-            விளம்பரங்கள் எதுவும் கிடைக்கவில்லை (No properties found).
+            No listings found.
           </td>
         </tr>
       `;
@@ -325,7 +352,7 @@ function renderPropertiesTable() {
                   <div class="prop-meta-title" title="${escapeHtml(p.title)}">${escapeHtml(p.title)}</div>
                   <div class="prop-meta-location">📍 ${escapeHtml(p.location || p.city || (AppState.envConfig ? AppState.envConfig.DEFAULT_CITY : 'Tenkasi'))}</div>
                   <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">
-                    ID: ${p.id} ${p.isUserPosted ? '<span style="color:#f59e0b; font-weight:700;">• பயனர் விளம்பரம்</span>' : ''}
+                    ID: ${p.id} ${p.isUserPosted ? '<span style="color:#f59e0b; font-weight:700;">• User Submitted</span>' : ''}
                   </div>
                 </div>
               </div>
@@ -344,33 +371,33 @@ function renderPropertiesTable() {
             </td>
             <td>
               <button class="badge ${p.isVerified ? 'badge-active' : 'badge-pending'}" style="cursor:pointer; border:none;" onclick="togglePropertyVerification('${p.id}')">
-                ${p.isVerified ? '✓ சரிபார்க்கப்பட்டது' : '⌛ சரிபார்க்கவும்'}
+                ${p.isVerified ? '✓ Verified' : '⌛ Verify'}
               </button>
             </td>
             <td>
               <button class="badge ${p.isPremium ? 'badge-gold' : 'badge-emerald'}" 
                       style="cursor:pointer; border:none; padding:4px 9px; font-weight:700; font-size:11.5px; border-radius:6px; display:inline-flex; align-items:center; gap:4px;" 
                       onclick="togglePropertyPremium('${p.id}')"
-                      title="க்ளிக் செய்து இலவசம் அல்லது கட்டணமாக மாற்றலாம்">
-                ${p.isPremium ? '💎 கட்டணம் (Paid)' : '🟢 இலவசம் (Free)'}
+                      title="Click to toggle Free / Paid tier">
+                ${p.isPremium ? '💎 Paid' : '🟢 Free'}
               </button>
               <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">
-                ${p.isPremium ? '₹10 பேவால்' : 'நேரடி தொடர்பு'}
+                ${p.isPremium ? 'Paid Paywall' : 'Direct Contact'}
               </div>
             </td>
             <td>
               <div style="display:flex; flex-direction:column; gap:4px;">
                 <select class="select-filter" style="padding:4px 8px; font-size:12px;" onchange="updatePropertyStatus('${p.id}', this.value)">
-                  <option value="active" ${p.status === 'active' ? 'selected' : ''}>Active (நேரலை)</option>
-                  <option value="pending" ${p.status === 'pending' ? 'selected' : ''}>Pending (காத்திருப்பு)</option>
-                  <option value="sold" ${p.status === 'sold' ? 'selected' : ''}>Sold (விற்பனையானது)</option>
+                  <option value="active" ${p.status === 'active' ? 'selected' : ''}>Active</option>
+                  <option value="pending" ${p.status === 'pending' ? 'selected' : ''}>Pending</option>
+                  <option value="sold" ${p.status === 'sold' ? 'selected' : ''}>Sold</option>
                 </select>
-                ${isPending ? `<button class="btn btn-emerald" style="padding:3px 8px; font-size:11px; font-weight:700; border-radius:4px;" onclick="approveProperty('${p.id}')">✓ அப்ரூவ் செய்</button>` : ''}
+                ${isPending ? `<button class="btn btn-emerald" style="padding:3px 8px; font-size:11px; font-weight:700; border-radius:4px;" onclick="approveProperty('${p.id}')">✓ Approve</button>` : ''}
               </div>
             </td>
             <td>
               <div class="action-btn-group">
-                <button class="btn-icon" style="background:rgba(59,130,246,0.15); color:#60a5fa;" title="முழு விவரங்களை பார் (Inspect)" onclick="openPropertyInspectModal('${p.id}')">👁️</button>
+                <button class="btn-icon" style="background:rgba(59,130,246,0.15); color:#60a5fa;" title="Inspect Full Details" onclick="openPropertyInspectModal('${p.id}')">👁️</button>
                 <button class="btn-icon btn-icon-gold" title="Edit Property" onclick="openEditPropertyModal('${p.id}')">✏️</button>
                 <button class="btn-icon btn-icon-emerald" title="Toggle Featured" onclick="togglePropertyFeatured('${p.id}')">${p.isFeatured ? '★' : '☆'}</button>
                 <button class="btn-icon btn-icon-danger" title="Delete Property" onclick="confirmDeleteProperty('${p.id}')">🗑️</button>
@@ -387,7 +414,7 @@ function renderPropertiesTable() {
       overviewTbody.innerHTML = `
         <tr>
           <td colspan="6" style="text-align:center; padding: 30px; color: var(--text-muted);">
-            விளம்பரங்கள் எதுவும் கிடைக்கவில்லை (No properties found).
+            No listings found.
           </td>
         </tr>
       `;
@@ -412,7 +439,7 @@ function renderPropertiesTable() {
                   <div class="prop-meta-title" title="${escapeHtml(p.title)}">${escapeHtml(p.title)}</div>
                   <div class="prop-meta-location">📍 ${escapeHtml(p.location || p.city || 'Tenkasi')}</div>
                   <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">
-                    ID: ${p.id} ${p.isUserPosted ? '<span style="color:#f59e0b; font-weight:700;">• பயனர் விளம்பரம்</span>' : ''}
+                    ID: ${p.id} ${p.isUserPosted ? '<span style="color:#f59e0b; font-weight:700;">• User Submitted</span>' : ''}
                   </div>
                 </div>
               </div>
@@ -430,7 +457,7 @@ function renderPropertiesTable() {
             </td>
             <td>
               <span class="badge ${p.status === 'active' ? 'badge-active' : (p.status === 'pending' ? 'badge-pending' : 'badge-gold')}">
-                ${p.status === 'active' ? '✓ நேரலை' : (p.status === 'pending' ? '⏳ காத்திருப்பு' : 'விற்பனையானது')}
+                ${p.status === 'active' ? '✓ Active' : (p.status === 'pending' ? '⏳ Pending' : 'Sold')}
               </span>
             </td>
             <td style="text-align: right;">
@@ -467,7 +494,7 @@ function handleAdminImageUpload(event) {
     event.target.value = '';
   }).catch(err => {
     console.error('Error reading images:', err);
-    showToast('படங்களை ஏற்றுவதில் பிழை ஏற்பட்டது!', 'error');
+    showToast('Failed to process uploaded image(s).', 'error');
   });
 }
 
@@ -532,7 +559,7 @@ function renderAdminImagePreviews() {
 
 function openAddPropertyModal() {
   AppState.editingPropertyId = null;
-  document.getElementById('propertyModalTitle').innerText = '➕ புதிய விளம்பரம் சேர்க்க (Add New Property)';
+  document.getElementById('propertyModalTitle').innerText = '➕ Post New Listing';
   document.getElementById('propertyForm').reset();
   document.getElementById('propIdField').value = '';
   if (document.getElementById('propSellerName')) {
@@ -551,7 +578,7 @@ function openEditPropertyModal(id) {
   if (!p) return;
 
   AppState.editingPropertyId = id;
-  document.getElementById('propertyModalTitle').innerText = '✏️ விளம்பரம் திருத்துதல் (Edit Property #' + id + ')';
+  document.getElementById('propertyModalTitle').innerText = '✏️ Edit Listing #' + id;
   
   document.getElementById('propIdField').value = p.id;
   document.getElementById('propTitle').value = p.title || '';
@@ -618,14 +645,14 @@ function handleCategoryChange(category) {
 
   if (!isRealEstate) {
     container.innerHTML = `
-      <div style="font-weight:700; color:var(--accent-gold); margin-bottom:12px;">${getCategoryIcon(category)} விளம்பர வகை விவரங்கள் (${escapeHtml(category)})</div>
+      <div style="font-weight:700; color:var(--accent-gold); margin-bottom:12px;">${getCategoryIcon(category)} Category Details (${escapeHtml(category)})</div>
       <div class="form-grid-2">
         <div class="form-group">
-          <label class="form-label">உட்பிரிவு / மாடல் (Sub-Category / Brand)</label>
-          <input type="text" id="propRentalSubType" class="form-control" placeholder="எ.கா: Maruti Suzuki / Apple iPhone / Full Time">
+          <label class="form-label">Sub-Category / Brand</label>
+          <input type="text" id="propRentalSubType" class="form-control" placeholder="e.g. Maruti Suzuki / Apple iPhone / Full Time">
         </div>
         <div class="form-group">
-          <label class="form-label">நிலை / தகுதி (Condition / Experience)</label>
+          <label class="form-label">Condition / Experience</label>
           <select id="propFurnishing" class="form-control">
             <option value="Like New">Like New</option>
             <option value="Good">Good</option>
@@ -636,7 +663,7 @@ function handleCategoryChange(category) {
         </div>
       </div>
       <div style="font-size:12px; color:var(--text-muted); margin-top:6px;">
-        💡 Year, KM, Storage, Shift போன்ற சிறப்பம்சங்களை கீழே <b>முக்கிய அடையாளம் / Specs (Landmark)</b> பெட்டியில் உள்ளிடவும்.
+        Enter additional specifications (Year, KM, Storage, Shift) in the <b>Landmark / Highlights</b> field below.
       </div>
     `;
     return;
@@ -644,79 +671,79 @@ function handleCategoryChange(category) {
 
   if (cat.includes('shop') || cat.includes('commercial') || cat.includes('office')) {
     container.innerHTML = `
-      <div style="font-weight:700; color:var(--accent-gold); margin-bottom:12px;">🏪 வணிகம் / கடை சிறப்பம்சங்கள் (Shop Attributes)</div>
+      <div style="font-weight:700; color:var(--accent-gold); margin-bottom:12px;">Commercial / Shop Attributes</div>
       <div class="form-grid-3">
         <div class="form-group">
-          <label class="form-label">EB மின் இணைப்பு</label>
+          <label class="form-label">Power Supply</label>
           <select id="propPowerPhase" class="form-control">
             <option value="Single Phase">Single Phase EB</option>
-            <option value="3 Phase EB">3 Phase EB (மூன்று பேஸ்)</option>
+            <option value="3 Phase EB">3 Phase Power</option>
             <option value="Commercial Tariff">Commercial Tariff EB</option>
           </select>
         </div>
         <div class="form-group">
-          <label class="form-label">அட்வான்ஸ் தொகை (Advance ₹)</label>
+          <label class="form-label">Security Advance (₹)</label>
           <input type="number" id="propAdvanceAmount" class="form-control" placeholder="100000">
         </div>
         <div class="form-group">
-          <label class="form-label">வணிக பகுதி வகை</label>
+          <label class="form-label">Commercial Zone Type</label>
           <select id="propCommercialAreaType" class="form-control">
-            <option value="Main Bazaar">பிரதான பஜார் (Main Bazaar)</option>
-            <option value="Bus Stand / Junction">பேருந்து நிலையம் / Junction</option>
-            <option value="Highway">மெயின் ரோடு / ஹைவே</option>
-            <option value="Residential Street">குடியிருப்பு தெரு</option>
+            <option value="Main Bazaar">Main Bazaar</option>
+            <option value="Bus Stand / Junction">Bus Stand / Junction</option>
+            <option value="Highway">Main Road / Highway</option>
+            <option value="Residential Street">Residential Street</option>
           </select>
         </div>
       </div>
       <div class="form-grid-2" style="margin-top:10px;">
         <div class="checkbox-group">
           <input type="checkbox" id="propHasShutter" checked>
-          <label for="propHasShutter">ரோலிங் ஷட்டர் / கிளாஸ் டோர் (Shutter Available)</label>
+          <label for="propHasShutter">Rolling Shutter / Glass Door</label>
         </div>
         <div class="checkbox-group">
           <input type="checkbox" id="propHasFan" checked>
-          <label for="propHasFan">ஃபேன் வசதி (Fan)</label>
+          <label for="propHasFan">Ceiling Fans</label>
         </div>
         <div class="checkbox-group">
           <input type="checkbox" id="propHasWaterSupply" checked>
-          <label for="propHasWaterSupply">தண்ணீர் வசதி (Water Supply)</label>
+          <label for="propHasWaterSupply">Water Supply</label>
         </div>
         <div class="checkbox-group">
           <input type="checkbox" id="propHasTable">
-          <label for="propHasTable">மேஜை / அலமாரி (Table / Rack)</label>
+          <label for="propHasTable">Furnished Desk / Rack</label>
         </div>
       </div>
     `;
   } else if (cat.includes('farm') || cat.includes('thottam')) {
     container.innerHTML = `
-      <div style="font-weight:700; color:var(--accent-primary); margin-bottom:12px;">🌴 தோட்டம் & விவசாய நில விபரங்கள் (Farmland Details)</div>
+      <div style="font-weight:700; color:var(--accent-primary); margin-bottom:12px;">Farmland & Orchard Details</div>
       <div class="form-grid-2">
         <div class="form-group">
-          <label class="form-label">மரங்கள் விபரம் (Trees)</label>
-          <input type="text" id="propTreesDetails" class="form-control" placeholder="எ.கா: 300 தென்னை மரங்கள், மாந்தோப்பு">
+          <label class="form-label">Plantation / Trees Details</label>
+          <input type="text" id="propTreesDetails" class="form-control" placeholder="e.g. Coconut trees, Mango plantation">
         </div>
         <div class="form-group">
-          <label class="form-label">மகசூல் வருமானம் (Yield Income)</label>
-          <input type="text" id="propIncomeDetails" class="form-control" placeholder="எ.கா: மாதாந்திர தேங்காய் வருமானம் ₹50,000">
+          <label class="form-label">Estimated Annual Yield Income</label>
+          <input type="text" id="propIncomeDetails" class="form-control" placeholder="e.g. ₹50,000/month yield">
         </div>
       </div>
       <div class="form-grid-3">
         <div class="form-group">
-          <label class="form-label">நில அளவை அலகு</label>
+          <label class="form-label">Land Area Unit</label>
           <select id="propLandUnit" class="form-control">
-            <option value="Acres">ஏக்கர் (Acres)</option>
-            <option value="Cents">சென்ட் (Cents)</option>
-            <option value="குழி (Kuzhi)">குழி (Kuzhi)</option>
+            <option value="Acres">Acres</option>
+            <option value="Cents">Cents</option>
+            <option value="Kuzhi">Kuzhi</option>
           </select>
         </div>
         <div class="form-group">
-          <label class="form-label">அளவு மதிப்பு</label>
+          <label class="form-label">Area Value</label>
           <input type="number" step="0.01" id="propLandUnitValue" class="form-control" placeholder="5.2">
         </div>
         <div class="form-group">
-          <label class="form-label">EB மின்சாரம்</label>
+          <label class="form-label">Electricity Connection</label>
           <select id="propPowerPhase" class="form-control">
-            <option value="Free Agri EB">இலவச விவசாய மின்சாரம் (Free Agri EB)</option>
+            <option value="Free Agri EB">Free Agricultural Power</option>
             <option value="Commercial EB">Commercial EB</option>
           </select>
         </div>
@@ -724,28 +751,28 @@ function handleCategoryChange(category) {
     `;
   } else if (cat.includes('land') || cat.includes('plot')) {
     container.innerHTML = `
-      <div style="font-weight:700; color:var(--accent-blue); margin-bottom:12px;">📐 மனை / நில அளவை & அங்கீகாரம் (Land & Approvals)</div>
+      <div style="font-weight:700; color:var(--accent-blue); margin-bottom:12px;">Land Measurement & Approvals</div>
       <div class="form-grid-3">
         <div class="form-group">
-          <label class="form-label">அளவை அலகு (Land Unit)</label>
+          <label class="form-label">Land Unit</label>
           <select id="propLandUnit" class="form-control">
-            <option value="Cents">சென்ட் (Cents)</option>
-            <option value="குழி (Kuzhi)">குழி (Kuzhi - 144 Sq.Ft)</option>
-            <option value="Acres">ஏக்கர் (Acres)</option>
-            <option value="Sq.Ft">சதுர அடி (Sq.Ft)</option>
+            <option value="Cents">Cents</option>
+            <option value="Kuzhi">Kuzhi (144 Sq.Ft)</option>
+            <option value="Acres">Acres</option>
+            <option value="Sq.Ft">Sq.Ft</option>
           </select>
         </div>
         <div class="form-group">
-          <label class="form-label">அளவு மதிப்பு (Unit Value)</label>
+          <label class="form-label">Area Value</label>
           <input type="number" step="0.01" id="propLandUnitValue" class="form-control" placeholder="5.5">
         </div>
         <div class="form-group">
-          <label class="form-label">அங்கீகாரம் (Approval)</label>
+          <label class="form-label">Approval Type</label>
           <select id="propApprovalType" class="form-control">
             <option value="DTCP Approved">DTCP Approved</option>
             <option value="CMDA Approved">CMDA Approved</option>
             <option value="RERA Approved">RERA Approved</option>
-            <option value="Panchayat Approved">பஞ்சாயத்து அப்ரூவல்</option>
+            <option value="Panchayat Approved">Panchayat Approved</option>
             <option value="Unapproved">Unapproved</option>
           </select>
         </div>
@@ -753,18 +780,18 @@ function handleCategoryChange(category) {
     `;
   } else if (cat.includes('rental') || cat.includes('lease')) {
     container.innerHTML = `
-      <div style="font-weight:700; color:var(--accent-gold); margin-bottom:12px;">🔑 வாடகை & லீஸ் விபரங்கள் (Rental Details)</div>
+      <div style="font-weight:700; color:var(--accent-gold); margin-bottom:12px;">Rental & Lease Details</div>
       <div class="form-grid-3">
         <div class="form-group">
-          <label class="form-label">முன்பணம் / Advance (₹)</label>
+          <label class="form-label">Advance Deposit (₹)</label>
           <input type="number" id="propAdvanceAmount" class="form-control" placeholder="50000">
         </div>
         <div class="form-group">
-          <label class="form-label">படுக்கையறைகள் (BHK)</label>
+          <label class="form-label">Bedrooms (BHK)</label>
           <input type="number" id="propBedrooms" class="form-control" placeholder="2">
         </div>
         <div class="form-group">
-          <label class="form-label">ஃபர்னிஷிங் நிலை</label>
+          <label class="form-label">Furnishing Status</label>
           <select id="propFurnishing" class="form-control">
             <option value="Semi-Furnished">Semi-Furnished</option>
             <option value="Fully Furnished">Fully Furnished</option>
@@ -775,18 +802,18 @@ function handleCategoryChange(category) {
     `;
   } else {
     container.innerHTML = `
-      <div style="font-weight:700; color:var(--accent-primary); margin-bottom:12px;">🏡 குடியிருப்பு விபரங்கள் (Residential Specs)</div>
+      <div style="font-weight:700; color:var(--accent-primary); margin-bottom:12px;">Residential Specifications</div>
       <div class="form-grid-3">
         <div class="form-group">
-          <label class="form-label">படுக்கையறைகள் (Bedrooms / BHK)</label>
+          <label class="form-label">Bedrooms (BHK)</label>
           <input type="number" id="propBedrooms" class="form-control" placeholder="3">
         </div>
         <div class="form-group">
-          <label class="form-label">குளியலறைகள் (Bathrooms)</label>
+          <label class="form-label">Bathrooms</label>
           <input type="number" id="propBathrooms" class="form-control" placeholder="3">
         </div>
         <div class="form-group">
-          <label class="form-label">ஃபர்னிஷிங்</label>
+          <label class="form-label">Furnishing</label>
           <select id="propFurnishing" class="form-control">
             <option value="Semi-Furnished">Semi-Furnished</option>
             <option value="Fully Furnished">Fully Furnished</option>
@@ -855,15 +882,15 @@ async function handlePropertySubmit(e) {
     const result = await res.json();
 
     if (result.success) {
-      showToast(result.message || 'வெற்றிகரமாக சேமிக்கப்பட்டது!', 'success');
+      showToast(result.message || 'Listing saved successfully!', 'success');
       closeModal('propertyModal');
       await fetchProperties();
       await fetchStats();
     } else {
-      showToast(result.message || 'சேமிப்பதில் பிழை ஏற்பட்டது!', 'error');
+      showToast(result.message || 'Failed to save listing.', 'error');
     }
   } catch (err) {
-    showToast('API இணைப்பு தோல்வி! சர்வரில் சேமிக்க முடியவில்லை.', 'error');
+    showToast('API connection failed while saving.', 'error');
   }
 }
 
@@ -879,7 +906,7 @@ async function togglePropertyVerification(id) {
       body: JSON.stringify({ id: id, isVerified: newVerified })
     });
     p.isVerified = newVerified;
-    showToast(newVerified ? 'விளம்பரம் சரிபார்க்கப்பட்டது! (Verified)' : 'சரிபார்ப்பு நீக்கப்பட்டது', 'info');
+    showToast(newVerified ? 'Listing marked Verified!' : 'Verification removed.', 'info');
     renderPropertiesTable();
     fetchStats();
   } catch (err) {
@@ -900,7 +927,7 @@ async function togglePropertyFeatured(id) {
       body: JSON.stringify({ id: id, isFeatured: newFeatured })
     });
     p.isFeatured = newFeatured;
-    showToast(newFeatured ? 'சிறப்புப் பட்டியலில் சேர்க்கப்பட்டது (Featured)' : 'சிறப்புப் பட்டியலிருந்து நீக்கப்பட்டது', 'info');
+    showToast(newFeatured ? 'Marked Featured!' : 'Removed from Featured.', 'info');
     renderPropertiesTable();
   } catch (err) {
     p.isFeatured = newFeatured;
@@ -922,14 +949,14 @@ async function togglePropertyPremium(id) {
     const data = await res.json();
     if (data && data.success) {
       p.isPremium = newPremium;
-      showToast(newPremium ? '💎 பிரீமியம் / கட்டண விளம்பரமாக மாற்றப்பட்டது!' : '🟢 இலவச விளம்பரமாக மாற்றப்பட்டது!', 'success');
+      showToast(newPremium ? 'Switched to Premium (Paid) tier!' : 'Switched to Free tier!', 'success');
       renderPropertiesTable();
       fetchStats();
     } else {
-      showToast(data.message || 'மாற்ற முடியவில்லை', 'error');
+      showToast(data.message || 'Failed to update', 'error');
     }
   } catch (err) {
-    showToast('API பிழை: ' + err.message, 'error');
+    showToast('API error: ' + err.message, 'error');
   }
 }
 
@@ -942,7 +969,7 @@ async function updatePropertyStatus(id, newStatus) {
     });
     const p = AppState.properties.find(item => item.id == id);
     if (p) p.status = newStatus;
-    showToast('நிலை மாற்றப்பட்டது: ' + newStatus, 'success');
+    showToast('Status updated: ' + newStatus, 'success');
     fetchProperties(true);
     fetchStats();
   } catch (err) {
@@ -1114,20 +1141,20 @@ function initRealtimeAdminStream() {
         renderPropertiesTable();
         updateSidebarPendingBadge();
 
-        const title = p.title || 'புதிய விளம்பரம்';
+        const title = p.title || 'New Ad Submission';
         const price = p.price ? (' - ₹' + Number(p.price).toLocaleString('en-IN')) : '';
         const seller = p.sellerName ? ` (${p.sellerName})` : '';
 
-        startContinuousRing(`🔔 புதிய விளம்பரம்: "${title}"${price}${seller} • அப்ரூவல் (Accept) அல்லது நிராகரிப்பு (Reject) செய்யும் வரை தொடர்ந்து ஒலிக்கும்!`);
-        showToast('🚨 புதிய விளம்பரம் வந்துள்ளது! அப்ரூவல் தேவை', 'info');
+        startContinuousRing(`New Pending Ad: "${title}"${price}${seller} • Waiting for Approve or Reject action.`);
+        showToast('New ad arrived in Manual Review Queue!', 'info');
 
         // Also fetch from server to guarantee sync
         fetchProperties(true);
         fetchNotifications();
 
         if ('Notification' in window && Notification.permission === 'granted') {
-          new Notification('🚨 mithraads.com - புதிய விளம்பரம்!', {
-            body: `"${title}"${price} சரிபார்த்து அப்ரூவல் வழங்கவும்`,
+          new Notification('MithraAds.com — New Pending Ad!', {
+            body: `"${title}"${price} requires moderation review`, 
             icon: '../assets/images/logo.png'
           });
         }
@@ -1174,7 +1201,7 @@ async function fetchNotifications() {
 
       // If pendingCount > 0, start continuous ringing until Super Admin accepts/rejects
       if (pendingCount > 0) {
-        startContinuousRing(`${pendingCount} விளம்பரங்கள் அப்ரூவலுக்காக காத்திருக்கின்றன • உடனே அப்ரூவல் (Accept) அல்லது நிராகரிப்பு (Reject) செய்யவும்.`);
+        startContinuousRing(`${pendingCount} pending ad(s) waiting for Approve or Reject action.`);
       } else {
         // No pending ads remaining! Automatically stop continuous ring!
         stopContinuousRing();
@@ -1195,7 +1222,7 @@ function renderNotifDropdownList() {
   if (AppState.notifications.length === 0) {
     container.innerHTML = `
       <div style="padding: 28px 16px; text-align: center; color: var(--text-muted); font-size: 13px;">
-        அறிவிப்புகள் எதுவும் இல்லை (No notifications)
+        No notifications
       </div>
     `;
     return;
@@ -1212,13 +1239,13 @@ function renderNotifDropdownList() {
         <div class="notif-item-msg">${escapeHtml(n.message)}</div>
         <div class="notif-item-meta">
           <span>🕒 ${timeFormatted}</span>
-          ${isPending ? '<span style="color:#f59e0b; font-weight:700;">⏳ அப்ரூவல் தேவை</span>' : '<span style="color:#10b981;">✓ முடிவுற்றது</span>'}
+          ${isPending ? '<span style="color:#f59e0b; font-weight:700;">⏳ Pending Review</span>' : '<span style="color:#10b981;">✓ Resolved</span>'}
         </div>
         ${isPending ? `
           <div class="notif-quick-actions" onclick="event.stopPropagation()">
-            <button class="btn btn-emerald" style="padding:4px 8px; font-size:11px; font-weight:700; border-radius:4px;" onclick="approveProperty('${n.propertyId}')">✓ அப்ரூவ்</button>
-            <button class="btn btn-danger" style="padding:4px 8px; font-size:11px; font-weight:700; border-radius:4px;" onclick="rejectProperty('${n.propertyId}')">✕ நிராகரி</button>
-            <button class="btn btn-secondary" style="padding:4px 8px; font-size:11px; font-weight:700; border-radius:4px;" onclick="openPropertyInspectModal('${n.propertyId}')">👁️ பார்</button>
+            <button class="btn btn-emerald" style="padding:4px 8px; font-size:11px; font-weight:700; border-radius:4px;" onclick="approveProperty('${n.propertyId}')">✓ Approve</button>
+            <button class="btn btn-danger" style="padding:4px 8px; font-size:11px; font-weight:700; border-radius:4px;" onclick="rejectProperty('${n.propertyId}')">✕ Reject</button>
+            <button class="btn btn-secondary" style="padding:4px 8px; font-size:11px; font-weight:700; border-radius:4px;" onclick="openPropertyInspectModal('${n.propertyId}')">👁️ View</button>
           </div>
         ` : ''}
       </div>
@@ -1267,7 +1294,7 @@ async function clearAllNotifications() {
     const badge = document.getElementById('notifBadgeCount');
     if (badge) badge.style.display = 'none';
     renderNotifDropdownList();
-    showToast('அறிவிப்புகள் அழிக்கப்பட்டன', 'info');
+    showToast('Notifications cleared.', 'info');
   } catch (err) {
     console.error('Failed to clear notifications:', err);
   }
@@ -1316,11 +1343,11 @@ function renderPendingApprovalsSection() {
   }
 
   if (sectionBadge) {
-    sectionBadge.innerText = `${pending.length} காத்திருப்பில்`;
+    sectionBadge.innerText = `${pending.length} Pending`;
   }
 
   if (alarmCounterBadge) {
-    alarmCounterBadge.innerText = `${pending.length} புதிய விளம்பரம் காத்திருப்பில்`;
+    alarmCounterBadge.innerText = `${pending.length} Pending Review`;
   }
 
   if (pending.length === 0) {
@@ -1331,8 +1358,8 @@ function renderPendingApprovalsSection() {
       dedicatedContainer.innerHTML = `
         <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: rgba(255,255,255,0.02); border-radius: 12px; border: 1px dashed rgba(255,255,255,0.1);">
           <div style="font-size: 48px; margin-bottom: 12px;">🎉</div>
-          <div style="font-size: 16px; font-weight: 700; color: #fff;">தற்போது காத்திருப்பில் புதிய விளம்பரங்கள் எதுவும் இல்லை!</div>
-          <div style="font-size: 13px; color: var(--text-muted); margin-top: 6px;">அனைத்து பயனர் விளம்பரங்களும் சரிபார்க்கப்பட்டு நேரலையில் உள்ளன.</div>
+          <div style="font-size: 16px; font-weight: 700; color: #fff;">No ads waiting in the pending approval queue.</div>
+          <div style="font-size: 13px; color: var(--text-muted); margin-top: 6px;">All pending submissions have been moderated.</div>
         </div>
       `;
     }
@@ -1341,7 +1368,7 @@ function renderPendingApprovalsSection() {
 
   if (section) section.style.display = 'block';
   if (countBadge) {
-    countBadge.innerText = `${pending.length} புதிய விளம்பரம் காத்திருப்பில்`;
+    countBadge.innerText = `${pending.length} Pending Review`;
   }
 
   const cardsHtml = pending.map(p => {
@@ -1374,34 +1401,34 @@ function renderPendingApprovalsSection() {
           <div class="seller-info-box">
             <div class="seller-info-name">
               <span>👤 ${escapeHtml(sellerName)}</span>
-              <span style="font-size:11px; color:#f59e0b; font-weight:600;">விற்பனையாளர்</span>
+              <span style="font-size:11px; color:#f59e0b; font-weight:600;">Seller</span>
             </div>
-            <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">📞 ${escapeHtml(sellerPhone || 'எண் இல்லை')}</div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">📞 ${escapeHtml(sellerPhone || 'N/A')}</div>
             <div class="seller-contact-actions">
               ${cleanPhone ? `
-                <a href="tel:${cleanPhone}" class="btn-contact-quick btn-quick-call">📞 அழைக்க</a>
-                <a href="https://wa.me/91${cleanPhone}?text=${encodeURIComponent('வணக்கம், mithraads.com மூலம் நீங்கள் பதிவிட்ட ' + p.title + ' விளம்பரம் தொடர்பாக அழைக்கிறோம்.')}" target="_blank" class="btn-contact-quick btn-quick-wa">💬 WhatsApp</a>
+                <a href="tel:${cleanPhone}" class="btn-contact-quick btn-quick-call">📞 Call</a>
+                <a href="https://wa.me/91${cleanPhone}?text=${encodeURIComponent('Hello, calling regarding your ad "' + p.title + '" on MithraAds.com.')}" target="_blank" class="btn-contact-quick btn-quick-wa">💬 WhatsApp</a>
               ` : ''}
             </div>
           </div>
 
           <!-- Free / Paid Permission Toggle on Pending Card -->
           <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); padding:8px 12px; border-radius:8px;">
-            <span style="font-size:11.5px; color:var(--text-muted);">அனுமதி வகை:</span>
+            <span style="font-size:11.5px; color:var(--text-muted);">Access Tier:</span>
             <button class="badge ${p.isPremium ? 'badge-gold' : 'badge-emerald'}" style="cursor:pointer; border:none; padding:3px 9px; font-weight:700; font-size:11px;" onclick="togglePropertyPremium('${p.id}')">
-              ${p.isPremium ? '💎 கட்டண விளம்பரம் (Paid)' : '🟢 இலவச விளம்பரம் (Free)'}
+              ${p.isPremium ? '💎 Paid Unlock' : '🟢 Free Contact'}
             </button>
           </div>
         </div>
 
         <div class="pending-actions-bar">
           <button class="btn-approve-action" onclick="approveProperty('${p.id}')">
-            ✓ அங்கீகரித்து நேரலையில் வெளியிடு (Accept)
+            ✓ Approve & Publish Live
           </button>
-          <button class="btn-reject-action" onclick="rejectProperty('${p.id}')" title="நிராகரி (Reject)">
+          <button class="btn-reject-action" onclick="rejectProperty('${p.id}')" title="Reject Listing">
             ✕
           </button>
-          <button class="btn-inspect-action" onclick="openPropertyInspectModal('${p.id}')" title="முழு விவரங்கள்">
+          <button class="btn-inspect-action" onclick="openPropertyInspectModal('${p.id}')" title="Full Details">
             👁️
           </button>
         </div>
@@ -1414,7 +1441,7 @@ function renderPendingApprovalsSection() {
   if (alarmContainer) alarmContainer.innerHTML = cardsHtml;
 
   // Since pending.length > 0, start continuous ringing!
-  startContinuousRing(`${pending.length} புதிய விளம்பரங்கள் காத்திருக்கின்றன • அப்ரூவல் (Accept) அல்லது நிராகரிப்பு (Reject) செய்யும் வரை தொடர்ந்து ஒலிக்கும்.`);
+  startContinuousRing(`${pending.length} pending ad(s) awaiting Approve or Reject action.`);
 }
 
 async function togglePropertyPremium(id) {
@@ -1431,15 +1458,15 @@ async function togglePropertyPremium(id) {
     const data = await res.json();
     if (data.success) {
       p.isPremium = newStatus;
-      showToast(newStatus ? '💎 விளம்பரம் கட்டணம் (Paid / Premium) என மாற்றப்பட்டது!' : '🟢 விளம்பரம் இலவசம் (Free) என மாற்றப்பட்டது!', 'success');
+      showToast(newStatus ? 'Upgraded to Paid/Premium!' : 'Switched to Free tier!', 'success');
       renderPropertiesTable();
       renderPendingApprovalsSection();
     } else {
-      showToast(data.message || 'மாற்றம் தோல்வியடைந்தது', 'error');
+      showToast(data.message || 'Update failed', 'error');
     }
   } catch (err) {
     p.isPremium = newStatus;
-    showToast('உள்ளூர் நினைவகத்தில் மாற்றப்பட்டது', 'info');
+    showToast('Updated locally.', 'info');
     renderPropertiesTable();
     renderPendingApprovalsSection();
   }
@@ -1459,7 +1486,7 @@ async function approveProperty(id) {
     });
     const data = await res.json();
     if (data.success) {
-      showToast('✅ விளம்பரம் வெற்றிகரமாக ஒப்புதல் அளிக்கப்பட்டு நேரலை செய்யப்பட்டது!', 'success');
+      showToast('Ad approved and published live!', 'success');
       // Immediately remove from pending properties
       AppState.pendingProperties = AppState.pendingProperties.filter(p => p.id != id);
       const prop = AppState.properties.find(p => p.id == id);
@@ -1483,16 +1510,16 @@ async function approveProperty(id) {
       ]);
       closeModal('propertyInspectModal');
     } else {
-      showToast(data.message || 'அப்ரூவல் தோல்வியடைந்தது', 'error');
+      showToast(data.message || 'Approval failed', 'error');
     }
   } catch (err) {
     console.error('Approve failed:', err);
-    showToast('இணைப்பு தோல்வி', 'error');
+    showToast('Network connection failed', 'error');
   }
 }
 
 async function rejectProperty(id) {
-  if (!confirm('இந்த விளம்பரத்தை நிராகரிக்க விரும்புகிறீர்களா? (Reject this property ad?)')) return;
+  if (!confirm('Reject this ad listing?')) return;
 
   try {
     const res = await fetch(`${API_BASE}/properties.php?action=reject`, {
@@ -1502,7 +1529,7 @@ async function rejectProperty(id) {
     });
     const data = await res.json();
     if (data.success) {
-      showToast('விளம்பரம் நிராகரிக்கப்பட்டது (Rejected)', 'info');
+      showToast('Listing rejected.', 'info');
       // Immediately remove from pending properties
       AppState.pendingProperties = AppState.pendingProperties.filter(p => p.id != id);
       const prop = AppState.properties.find(p => p.id == id);
@@ -1525,11 +1552,11 @@ async function rejectProperty(id) {
       ]);
       closeModal('propertyInspectModal');
     } else {
-      showToast(data.message || 'நிராகரிப்பு தோல்வி', 'error');
+      showToast(data.message || 'Rejection failed', 'error');
     }
   } catch (err) {
     console.error('Reject failed:', err);
-    showToast('இணைப்பு தோல்வி', 'error');
+    showToast('Network connection failed', 'error');
   }
 }
 
@@ -1562,7 +1589,7 @@ function openPropertyInspectModal(id) {
   const typeLower = (p.propertyType || '').toLowerCase();
   const sellerName = p.sellerName || (p.agent ? p.agent.name : 'Direct Owner');
   const sellerPhone = p.sellerPhone || p.contactPhone || (p.agent ? p.agent.phone : '+91 99421 01990');
-  const posterType = p.posterType || (p.agent && p.agent.agencyName ? p.agent.agencyName : 'நேரடி உரிமையாளர் (Direct Owner)');
+  const posterType = p.posterType || (p.agent && p.agent.agencyName ? p.agent.agencyName : 'Direct Owner');
   const cleanPhone = (sellerPhone || '').replace(/[^0-9]/g, '');
 
   const images = (p.imageUrls && p.imageUrls.length > 0) 
@@ -1577,41 +1604,41 @@ function openPropertyInspectModal(id) {
   // Dynamic Category Specific Rows
   let categorySpecificHtml = '';
 
-  if (typeLower.includes('farm') || typeLower.includes('thottam') || typeLower.includes('தோட்டம்')) {
+  if (typeLower.includes('farm') || typeLower.includes('thottam') || typeLower.includes('\u0ba4\u0bcb\u0b9f\u0bcd\u0b9f\u0bae\u0bcd')) {
     categorySpecificHtml = `
       <div style="background:rgba(16,185,129,0.06); border:1px solid rgba(16,185,129,0.25); border-radius:10px; padding:14px; margin-bottom:16px;">
-        <div style="font-size:12.5px; font-weight:700; color:#34d399; margin-bottom:10px;">🌾 விவசாய நிலம் / தோட்டம் கூடுதல் விவரங்கள்:</div>
+        <div style="font-size:12.5px; font-weight:700; color:#34d399; margin-bottom:10px;">Farmland / Agricultural Specs:</div>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
-          <div><span style="color:var(--text-muted); font-size:11px;">💧 நீர் ஆதாரம்:</span> <b style="color:#fff; font-size:12.5px;">${escapeHtml(p.waterSource || 'கிணறு / போர்வெல்')}</b></div>
-          <div><span style="color:var(--text-muted); font-size:11px;">⚡ மின் இணைப்பு (EB):</span> <b style="color:#fff; font-size:12.5px;">${escapeHtml(p.powerPhase || 'இலவச விவசாய மின்சாரம்')}</b></div>
-          <div><span style="color:var(--text-muted); font-size:11px;">🌴 மரங்கள் விவரம்:</span> <b style="color:#fff; font-size:12.5px;">${p.hasTrees ? escapeHtml(p.treesDetails || 'மரங்கள் உள்ளன') : 'இல்லை'}</b></div>
-          <div><span style="color:var(--text-muted); font-size:11px;">💵 ஆண்டு வருமானம்:</span> <b style="color:#fff; font-size:12.5px;">${p.hasIncome ? escapeHtml(p.incomeDetails || 'வருமானம் உண்டு') : 'குறிப்பிடப்படவில்லை'}</b></div>
+          <div><span style="color:var(--text-muted); font-size:11px;">💧 Water Source:</span> <b style="color:#fff; font-size:12.5px;">${escapeHtml(p.waterSource || 'Well / Borewell')}</b></div>
+          <div><span style="color:var(--text-muted); font-size:11px;">⚡ Power Supply:</span> <b style="color:#fff; font-size:12.5px;">${escapeHtml(p.powerPhase || 'Agricultural Power')}</b></div>
+          <div><span style="color:var(--text-muted); font-size:11px;">🌴 Trees / Crops:</span> <b style="color:#fff; font-size:12.5px;">${p.hasTrees ? escapeHtml(p.treesDetails || 'Trees Available') : 'None'}</b></div>
+          <div><span style="color:var(--text-muted); font-size:11px;">💵 Annual Yield:</span> <b style="color:#fff; font-size:12.5px;">${p.hasIncome ? escapeHtml(p.incomeDetails || 'Yield Generating') : 'Not specified'}</b></div>
         </div>
       </div>
     `;
-  } else if (typeLower.includes('house') || typeLower.includes('villa') || typeLower.includes('apartment') || typeLower.includes('வீடு')) {
+  } else if (typeLower.includes('house') || typeLower.includes('villa') || typeLower.includes('apartment') || typeLower.includes('\u0bb5\u0bc0\u0b9f\u0bc1')) {
     categorySpecificHtml = `
       <div style="background:rgba(59,130,246,0.06); border:1px solid rgba(59,130,246,0.25); border-radius:10px; padding:14px; margin-bottom:16px;">
-        <div style="font-size:12.5px; font-weight:700; color:#60a5fa; margin-bottom:10px;">🏠 வீடு / அடுக்குமாடி கூடுதல் விவரங்கள்:</div>
+        <div style="font-size:12.5px; font-weight:700; color:#60a5fa; margin-bottom:10px;">Residential House / Flat Specs:</div>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
-          <div><span style="color:var(--text-muted); font-size:11px;">🛏️ படுக்கையறைகள் (BHK):</span> <b style="color:#fff; font-size:12.5px;">${p.bedrooms ? p.bedrooms + ' BHK' : '-'}</b></div>
-          <div><span style="color:var(--text-muted); font-size:11px;">🚿 கழிப்பறைகள்:</span> <b style="color:#fff; font-size:12.5px;">${p.bathrooms || '-'}</b></div>
-          <div><span style="color:var(--text-muted); font-size:11px;">🏢 தளம் (Floor):</span> <b style="color:#fff; font-size:12.5px;">${escapeHtml(p.floor || 'Ground Floor')}</b></div>
-          <div><span style="color:var(--text-muted); font-size:11px;">🛋️ பர்னிஷிங் நிலை:</span> <b style="color:#fff; font-size:12.5px;">${escapeHtml(p.furnishingStatus || 'Unfurnished')}</b></div>
-          <div><span style="color:var(--text-muted); font-size:11px;">🛗 லிப்ட் வசதி:</span> <b style="color:#fff; font-size:12.5px;">${p.hasLift ? '✓ உள்ளது' : '✕ இல்லை'}</b></div>
-          <div><span style="color:var(--text-muted); font-size:11px;">🧹 மாதாந்திர பராமரிப்பு:</span> <b style="color:#fff; font-size:12.5px;">${p.maintenanceMonthly ? '₹' + p.maintenanceMonthly : 'இல்லை'}</b></div>
+          <div><span style="color:var(--text-muted); font-size:11px;">🛏️ Bedrooms (BHK):</span> <b style="color:#fff; font-size:12.5px;">${p.bedrooms ? p.bedrooms + ' BHK' : '-'}</b></div>
+          <div><span style="color:var(--text-muted); font-size:11px;">🚿 Bathrooms:</span> <b style="color:#fff; font-size:12.5px;">${p.bathrooms || '-'}</b></div>
+          <div><span style="color:var(--text-muted); font-size:11px;">🏢 Floor:</span> <b style="color:#fff; font-size:12.5px;">${escapeHtml(p.floor || 'Ground Floor')}</b></div>
+          <div><span style="color:var(--text-muted); font-size:11px;">🛋️ Furnishing:</span> <b style="color:#fff; font-size:12.5px;">${escapeHtml(p.furnishingStatus || 'Unfurnished')}</b></div>
+          <div><span style="color:var(--text-muted); font-size:11px;">🛗 Lift:</span> <b style="color:#fff; font-size:12.5px;">${p.hasLift ? '✓ Available' : '✕ None'}</b></div>
+          <div><span style="color:var(--text-muted); font-size:11px;">🧹 Monthly Maintenance:</span> <b style="color:#fff; font-size:12.5px;">${p.maintenanceMonthly ? '₹' + p.maintenanceMonthly : 'None'}</b></div>
         </div>
       </div>
     `;
-  } else if (typeLower.includes('shop') || typeLower.includes('commercial') || typeLower.includes('office') || typeLower.includes('வணிக')) {
+  } else if (typeLower.includes('shop') || typeLower.includes('commercial') || typeLower.includes('office') || typeLower.includes('\u0bb5\u0ba3\u0bbf\u0b95')) {
     categorySpecificHtml = `
       <div style="background:rgba(234,179,8,0.06); border:1px solid rgba(234,179,8,0.25); border-radius:10px; padding:14px; margin-bottom:16px;">
-        <div style="font-size:12.5px; font-weight:700; color:#fbbf24; margin-bottom:10px;">🏢 வணிக வளாகம் / கடை விவரங்கள்:</div>
+        <div style="font-size:12.5px; font-weight:700; color:#fbbf24; margin-bottom:10px;">Commercial / Shop Specs:</div>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
-          <div><span style="color:var(--text-muted); font-size:11px;">🚪 ஷட்டர் வசதி:</span> <b style="color:#fff; font-size:12.5px;">${p.hasShutter ? '✓ உண்டு' : '✕ இல்லை'}</b></div>
-          <div><span style="color:var(--text-muted); font-size:11px;">⚡ மின் இணைப்பு (Power):</span> <b style="color:#fff; font-size:12.5px;">${escapeHtml(p.powerPhase || '3 Phase')}</b></div>
-          <div><span style="color:var(--text-muted); font-size:11px;">🏢 வணிக வகை:</span> <b style="color:#fff; font-size:12.5px;">${escapeHtml(p.commercialAreaType || 'Commercial Space')}</b></div>
-          <div><span style="color:var(--text-muted); font-size:11px;">🪑 உள்புற வசதிகள்:</span> <b style="color:#fff; font-size:12.5px;">${[p.hasTable ? 'மேஜை' : '', p.hasFan ? 'மின்விசிறி' : '', p.hasWaterSupply ? 'தண்ணீர்' : ''].filter(Boolean).join(', ') || 'குறிப்பிடப்படவில்லை'}</b></div>
+          <div><span style="color:var(--text-muted); font-size:11px;">🚪 Shutter:</span> <b style="color:#fff; font-size:12.5px;">${p.hasShutter ? '✓ Available' : '✕ None'}</b></div>
+          <div><span style="color:var(--text-muted); font-size:11px;">⚡ Power Phase:</span> <b style="color:#fff; font-size:12.5px;">${escapeHtml(p.powerPhase || '3 Phase')}</b></div>
+          <div><span style="color:var(--text-muted); font-size:11px;">🏢 Commercial Type:</span> <b style="color:#fff; font-size:12.5px;">${escapeHtml(p.commercialAreaType || 'Commercial Space')}</b></div>
+          <div><span style="color:var(--text-muted); font-size:11px;">🪑 Interior Amenities:</span> <b style="color:#fff; font-size:12.5px;">${[p.hasTable ? 'Desk' : '', p.hasFan ? 'Fans' : '', p.hasWaterSupply ? 'Water' : ''].filter(Boolean).join(', ') || 'Not specified'}</b></div>
         </div>
       </div>
     `;
@@ -1619,14 +1646,14 @@ function openPropertyInspectModal(id) {
 
   // Rental Specific
   let rentalHtml = '';
-  if (p.isRental || typeLower.includes('rental') || typeLower.includes('lease') || typeLower.includes('வாடகை')) {
+  if (p.isRental || typeLower.includes('rental') || typeLower.includes('lease') || typeLower.includes('\u0bb5\u0bbe\u0b9f\u0b95\u0bc8')) {
     rentalHtml = `
       <div style="background:rgba(168,85,247,0.06); border:1px solid rgba(168,85,247,0.25); border-radius:10px; padding:14px; margin-bottom:16px;">
-        <div style="font-size:12.5px; font-weight:700; color:#c084fc; margin-bottom:10px;">🔑 வாடகை / குத்தகை விவரங்கள்:</div>
+        <div style="font-size:12.5px; font-weight:700; color:#c084fc; margin-bottom:10px;">Rental / Lease Terms:</div>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
-          <div><span style="color:var(--text-muted); font-size:11px;">💵 முன்பணம் (Advance):</span> <b style="color:#38bdf8; font-size:13px;">${p.advanceAmount ? '₹' + Number(p.advanceAmount).toLocaleString('en-IN') : 'பேசித் தீர்மானிக்கலாம்'}</b></div>
-          <div><span style="color:var(--text-muted); font-size:11px;">📑 ஒப்பந்த வகை:</span> <b style="color:#fff; font-size:12.5px;">${p.isLease ? 'குத்தகை (Lease)' : 'மாத வாடகை (Monthly Rent)'}</b></div>
-          <div><span style="color:var(--text-muted); font-size:11px;">🏷️ வாடகை உள்வகை:</span> <b style="color:#fff; font-size:12.5px;">${escapeHtml(p.rentalSubType || 'குடும்பம் / வணிகம்')}</b></div>
+          <div><span style="color:var(--text-muted); font-size:11px;">💵 Advance Deposit:</span> <b style="color:#38bdf8; font-size:13px;">${p.advanceAmount ? '₹' + Number(p.advanceAmount).toLocaleString('en-IN') : 'Negotiable'}</b></div>
+          <div><span style="color:var(--text-muted); font-size:11px;">📑 Agreement Type:</span> <b style="color:#fff; font-size:12.5px;">${p.isLease ? 'Long-term Lease' : 'Monthly Rent'}</b></div>
+          <div><span style="color:var(--text-muted); font-size:11px;">🏷️ Rental Type:</span> <b style="color:#fff; font-size:12.5px;">${escapeHtml(p.rentalSubType || 'Residential / Commercial')}</b></div>
         </div>
       </div>
     `;
@@ -1638,29 +1665,29 @@ function openPropertyInspectModal(id) {
       <div>
         <span class="badge badge-category" style="font-size:13px; padding:4px 10px;">${catIcon} ${escapeHtml(p.propertyType || 'Land')}</span>
         <span class="badge ${p.status === 'active' ? 'badge-active' : (isPending ? 'badge-pending' : 'badge-sold')}" style="margin-left:6px;">
-          ${p.status === 'active' ? '✓ நேரலை (Active)' : (isPending ? '⏳ காத்திருப்பு (Pending Approval)' : p.status)}
+          ${p.status === 'active' ? '✓ Active' : (isPending ? '⏳ Pending Approval' : p.status)}
         </span>
-        <button class="badge ${p.isPremium ? 'badge-gold' : 'badge-emerald'}" style="cursor:pointer; border:none; margin-left:6px; font-size:12px; padding:4px 10px; font-weight:700;" onclick="togglePropertyPremium('${p.id}'); openPropertyInspectModal('${p.id}');" title="க்ளிக் செய்து இலவசம் / கட்டணம் மாற்றலாம்">
-          ${p.isPremium ? '💎 கட்டண விளம்பரம் (Paid)' : '🟢 இலவச விளம்பரம் (Free)'}
+        <button class="badge ${p.isPremium ? 'badge-gold' : 'badge-emerald'}" style="cursor:pointer; border:none; margin-left:6px; font-size:12px; padding:4px 10px; font-weight:700;" onclick="togglePropertyPremium('${p.id}'); openPropertyInspectModal('${p.id}');" title="Click to toggle Free / Paid">
+          ${p.isPremium ? '💎 Paid Unlock' : '🟢 Free Contact'}
         </button>
         ${p.isFeatured ? '<span class="badge" style="background:#f59e0b; color:#000; font-weight:700; margin-left:6px;">⭐ Featured</span>' : ''}
       </div>
       <div style="text-align:right;">
         <div style="font-size:22px; font-weight:800; color:var(--accent-gold);">${formattedPrice}</div>
-        <div style="font-size:11px; color:var(--text-muted);">${p.isPriceNegotiable ? '✓ விலை பேசித் தீர்மானிக்கலாம்' : 'நிலையான விலை (Fixed)'}</div>
+        <div style="font-size:11px; color:var(--text-muted);">${p.isPriceNegotiable ? '✓ Negotiable' : 'Fixed Price'}</div>
       </div>
     </div>
 
     <!-- Activity & Views Quick Bar -->
     <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:10px 14px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
       <div style="display:flex; gap:16px; align-items:center; font-size:12.5px;">
-        <span style="color:#38bdf8; font-weight:600;">👁️ பார்வைகள்: <b>${p.views || 0}</b> முறை</span>
-        <span style="color:#34d399; font-weight:600;">📞 தொடர்புகள்: <b>${p.enquiries || 0}</b></span>
-        <span style="color:var(--text-muted); font-size:11px;">📅 ${p.postedDate ? new Date(p.postedDate).toLocaleDateString('ta-IN') : '-'}</span>
+        <span style="color:#38bdf8; font-weight:600;">👁️ Views: <b>${p.views || 0}</b></span>
+        <span style="color:#34d399; font-weight:600;">📞 Enquiries: <b>${p.enquiries || 0}</b></span>
+        <span style="color:var(--text-muted); font-size:11px;">📅 ${p.postedDate ? new Date(p.postedDate).toLocaleDateString('en-IN') : '-'}</span>
       </div>
       <div>
         <button type="button" class="btn btn-secondary" style="font-size:11.5px; padding:4px 10px; font-weight:600;" onclick="closeModal('propertyInspectModal'); openPropertyViewersModal('${p.id}');">
-          👥 யார் யார் பார்த்தார்கள்? (Viewers)
+          View Viewers List
         </button>
       </div>
     </div>
@@ -1669,39 +1696,39 @@ function openPropertyInspectModal(id) {
     ${images.length > 0 ? `
       <div style="margin-bottom:16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <span style="font-size:12px; font-weight:700; color:var(--text-secondary);">🖼️ சொத்து புகைப்படங்கள் (${images.length}):</span>
-          <span style="font-size:11px; color:var(--text-muted);">படத்தை பெரிதாக்க க்ளிக் செய்யவும்</span>
+          <span style="font-size:12px; font-weight:700; color:var(--text-secondary);">Uploaded Photos (${images.length}):</span>
+          <span style="font-size:11px; color:var(--text-muted);">Click any thumbnail to zoom</span>
         </div>
         <div style="position:relative; width:100%; height:260px; border-radius:10px; overflow:hidden; border:1px solid rgba(255,255,255,0.12); background:#000;">
           <img id="inspectMainImage" src="${images[0]}" alt="Property Image" style="width:100%; height:100%; object-fit:cover; transition:0.3s ease;">
-          <a href="${images[0]}" target="_blank" style="position:absolute; top:10px; right:10px; background:rgba(0,0,0,0.6); color:#fff; padding:4px 8px; border-radius:6px; font-size:11px; text-decoration:none;">🔍 முழு படம்</a>
+          <a href="${images[0]}" target="_blank" style="position:absolute; top:10px; right:10px; background:rgba(0,0,0,0.6); color:#fff; padding:4px 8px; border-radius:6px; font-size:11px; text-decoration:none;">🔍 Full Image</a>
         </div>
         ${images.length > 1 ? `
           <div style="display:flex; gap:8px; overflow-x:auto; padding:8px 0; margin-top:6px;">
             ${images.map((url, idx) => `
-              <img src="${url}" onclick="switchInspectMainImage('${url}', this)" class="inspect-thumb" style="width:68px; height:52px; object-fit:cover; border-radius:6px; cursor:pointer; border:2px solid ${idx === 0 ? '#fbbf24' : 'rgba(255,255,255,0.15)'}; transition:0.2s;" title="படம் ${idx + 1}">
+              <img src="${url}" onclick="switchInspectMainImage('${url}', this)" class="inspect-thumb" style="width:68px; height:52px; object-fit:cover; border-radius:6px; cursor:pointer; border:2px solid ${idx === 0 ? '#fbbf24' : 'rgba(255,255,255,0.15)'}; transition:0.2s;" title="Photo ${idx + 1}">
             `).join('')}
           </div>
         ` : ''}
       </div>
     ` : `
       <div style="padding:16px; text-align:center; background:rgba(255,255,255,0.02); border-radius:8px; border:1px dashed rgba(255,255,255,0.1); color:var(--text-muted); margin-bottom:16px; font-size:12px;">
-        📷 சொத்து புகைப்படம் எதுவும் பதிவேற்றப்படவில்லை (No photos uploaded)
+        No photos uploaded for this listing
       </div>
     `}
 
     <!-- Seller Verification Box -->
     <div style="background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.25); border-radius:10px; padding:14px 16px; margin-bottom:18px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-        <span style="font-weight:700; color:#fbbf24; font-size:13px;">👤 விற்பனையாளர் / பதிவிட்டவர் தொடர்பு விபரம்:</span>
+        <span style="font-weight:700; color:#fbbf24; font-size:13px;">Seller / Poster Contact Details:</span>
         <span class="badge" style="background:rgba(245,158,11,0.2); color:#fbbf24; font-size:11px;">${escapeHtml(posterType)}</span>
       </div>
       <div style="font-size:15px; font-weight:700; color:#fff; margin-bottom:4px;">${escapeHtml(sellerName)}</div>
       <div style="font-size:14px; color:var(--text-primary); margin-bottom:10px;">📞 ${escapeHtml(sellerPhone)}</div>
       <div style="display:flex; gap:10px;">
         ${cleanPhone ? `
-          <a href="tel:${cleanPhone}" class="btn btn-emerald" style="padding:6px 14px; font-size:12px; text-decoration:none;">📞 உடனே அழைக்க</a>
-          <a href="https://wa.me/91${cleanPhone}?text=${encodeURIComponent('வணக்கம் ' + sellerName + ', mithraads.com தளம் மூலம் நீங்கள் பதிவிட்ட ' + p.title + ' விளம்பரம் தொடர்பாக தொடர்பு கொள்கிறோம்.')}" target="_blank" class="btn" style="background:#25d366; color:#fff; padding:6px 14px; font-size:12px; text-decoration:none;">💬 WhatsApp</a>
+          <a href="tel:${cleanPhone}" class="btn btn-emerald" style="padding:6px 14px; font-size:12px; text-decoration:none;">📞 Call Now</a>
+          <a href="https://wa.me/91${cleanPhone}?text=${encodeURIComponent('Hello ' + sellerName + ', calling regarding your listing "' + p.title + '" on MithraAds.com.')}" target="_blank" class="btn" style="background:#25d366; color:#fff; padding:6px 14px; font-size:12px; text-decoration:none;">💬 WhatsApp</a>
         ` : ''}
       </div>
     </div>
@@ -1709,28 +1736,28 @@ function openPropertyInspectModal(id) {
     <!-- General Specifications Grid -->
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; background:rgba(255,255,255,0.02); padding:14px; border-radius:8px; border:1px solid rgba(255,255,255,0.06);">
       <div>
-        <div style="font-size:11px; color:var(--text-muted);">இடம் / ஊர் (Location)</div>
+        <div style="font-size:11px; color:var(--text-muted);">Location / City</div>
         <div style="font-size:13px; font-weight:600; color:#fff;">📍 ${escapeHtml(p.location || 'Tenkasi')}${p.landmark ? ' (' + escapeHtml(p.landmark) + ')' : ''}</div>
       </div>
       <div>
-        <div style="font-size:11px; color:var(--text-muted);">நில அளவு / பரப்பு (Area)</div>
+        <div style="font-size:11px; color:var(--text-muted);">Area / Size</div>
         <div style="font-size:13px; font-weight:600; color:#fff;">📐 ${p.landUnitValue ? p.landUnitValue + ' ' + (p.landUnit || 'Cent') : (p.areaSqFt ? p.areaSqFt + ' Sq.Ft' : '-')}</div>
       </div>
       <div>
-        <div style="font-size:11px; color:var(--text-muted);">அங்கீகாரம் (Approval)</div>
-        <div style="font-size:13px; font-weight:600; color:#10b981;">✓ ${escapeHtml(p.approvalType || 'DTCP / பஞ்சாயத்து அப்ரூவல்')}</div>
+        <div style="font-size:11px; color:var(--text-muted);">Approval Type</div>
+        <div style="font-size:13px; font-weight:600; color:#10b981;">✓ ${escapeHtml(p.approvalType || 'DTCP / Panchayat Approved')}</div>
       </div>
       <div>
-        <div style="font-size:11px; color:var(--text-muted);">திசை (Facing)</div>
+        <div style="font-size:11px; color:var(--text-muted);">Facing</div>
         <div style="font-size:13px; font-weight:600; color:#fff;">🧭 ${escapeHtml(p.facing || 'East')}</div>
       </div>
       <div>
-        <div style="font-size:11px; color:var(--text-muted);">வங்கி கடன் வசதி (Bank Loan)</div>
-        <div style="font-size:13px; font-weight:600; color:#fff;">${p.isBankLoanAvailable ? '✓ வங்கி கடன் கிடைக்கும்' : '✕ வங்கி கடன் இல்லை'}</div>
+        <div style="font-size:11px; color:var(--text-muted);">Bank Loan</div>
+        <div style="font-size:13px; font-weight:600; color:#fff;">${p.isBankLoanAvailable ? '✓ Loan Available' : '✕ Not Available'}</div>
       </div>
       <div>
-        <div style="font-size:11px; color:var(--text-muted);">விலை பேசித் தீர்மானிக்கலாமா?</div>
-        <div style="font-size:13px; font-weight:600; color:#fff;">${p.isPriceNegotiable ? '✓ ஆம் (Negotiable)' : '✕ நிலையானது (Fixed)'}</div>
+        <div style="font-size:11px; color:var(--text-muted);">Price Negotiable</div>
+        <div style="font-size:13px; font-weight:600; color:#fff;">${p.isPriceNegotiable ? '✓ Negotiable' : '✕ Fixed'}</div>
       </div>
     </div>
 
@@ -1741,7 +1768,7 @@ function openPropertyInspectModal(id) {
     <!-- Amenities & Features Badges -->
     ${amenities.length > 0 ? `
       <div style="margin-bottom:16px;">
-        <div style="font-size:12px; font-weight:700; color:var(--text-secondary); margin-bottom:8px;">✨ வசதிகள் & சிறப்பு அம்சங்கள் (Amenities):</div>
+        <div style="font-size:12px; font-weight:700; color:var(--text-secondary); margin-bottom:8px;">Highlights & Amenities:</div>
         <div style="display:flex; flex-wrap:wrap; gap:6px;">
           ${amenities.map(a => `<span class="badge" style="background:rgba(59,130,246,0.12); color:#93c5fd; border:1px solid rgba(59,130,246,0.25); font-size:11.5px; padding:3px 8px;">✓ ${escapeHtml(a)}</span>`).join('')}
         </div>
@@ -1750,9 +1777,9 @@ function openPropertyInspectModal(id) {
 
     <!-- Description -->
     <div style="margin-bottom:16px;">
-      <div style="font-size:12px; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">📝 விளம்பர விளக்கம் (Description):</div>
+      <div style="font-size:12px; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">Listing Description:</div>
       <div style="background:rgba(0,0,0,0.25); border:1px solid rgba(255,255,255,0.05); padding:12px; border-radius:8px; font-size:13px; line-height:1.6; color:#cbd5e1; white-space:pre-line;">
-        ${escapeHtml(p.description || 'விளக்கம் எதுவும் உள்ளிடப்படவில்லை.')}
+        ${escapeHtml(p.description || 'No description provided.')}
       </div>
     </div>
   `;
@@ -1760,16 +1787,16 @@ function openPropertyInspectModal(id) {
   if (footerEl) {
     if (isPending) {
       footerEl.innerHTML = `
-        <button type="button" class="btn btn-secondary" onclick="closeModal('propertyInspectModal')">மூடு</button>
-        <button type="button" class="btn btn-danger" onclick="rejectProperty('${p.id}')">✕ நிராகரி (Reject)</button>
-        <button type="button" class="btn btn-gold" onclick="closeModal('propertyInspectModal'); openEditPropertyModal('${p.id}')">✏️ திருத்து</button>
-        <button type="button" class="btn btn-emerald" style="font-weight:800;" onclick="approveProperty('${p.id}')">✓ அப்ரூவ் செய்து உடனே வெளியிடு</button>
+        <button type="button" class="btn btn-secondary" onclick="closeModal('propertyInspectModal')">Close</button>
+        <button type="button" class="btn btn-danger" onclick="rejectProperty('${p.id}')">✕ Reject</button>
+        <button type="button" class="btn btn-gold" onclick="closeModal('propertyInspectModal'); openEditPropertyModal('${p.id}')">✏️ Edit</button>
+        <button type="button" class="btn btn-emerald" style="font-weight:800;" onclick="approveProperty('${p.id}')">✓ Approve & Publish Live</button>
       `;
     } else {
       footerEl.innerHTML = `
-        <button type="button" class="btn btn-secondary" onclick="closeModal('propertyInspectModal')">மூடு</button>
-        <button type="button" class="btn btn-danger" style="background:rgba(239,68,68,0.2); border:1px solid rgba(239,68,68,0.4); color:#fca5a5;" onclick="confirmDeleteProperty('${p.id}'); closeModal('propertyInspectModal');">🗑️ நீக்கு</button>
-        <button type="button" class="btn btn-gold" onclick="closeModal('propertyInspectModal'); openEditPropertyModal('${p.id}')">✏️ திருத்து</button>
+        <button type="button" class="btn btn-secondary" onclick="closeModal('propertyInspectModal')">Close</button>
+        <button type="button" class="btn btn-danger" style="background:rgba(239,68,68,0.2); border:1px solid rgba(239,68,68,0.4); color:#fca5a5;" onclick="confirmDeleteProperty('${p.id}'); closeModal('propertyInspectModal');">🗑️ Delete</button>
+        <button type="button" class="btn btn-gold" onclick="closeModal('propertyInspectModal'); openEditPropertyModal('${p.id}')">✏️ Edit</button>
       `;
     }
   }
@@ -1778,13 +1805,13 @@ function openPropertyInspectModal(id) {
 }
 
 async function confirmDeleteProperty(id) {
-  if (!confirm('இந்த விளம்பரத்தை நிச்சயமாக நீக்க விரும்புகிறீர்களா?')) return;
+  if (!confirm('Permanently delete this listing?')) return;
 
   try {
     const res = await fetch(`${API_BASE}/properties.php?id=${id}`, { method: 'DELETE' });
     const result = await res.json();
     if (result.success) {
-      showToast('விளம்பரம் நீக்கப்பட்டது!', 'success');
+      showToast('Listing deleted!', 'success');
       AppState.properties = AppState.properties.filter(p => p.id != id);
       renderPropertiesTable();
       fetchStats();
@@ -1792,7 +1819,7 @@ async function confirmDeleteProperty(id) {
   } catch (err) {
     AppState.properties = AppState.properties.filter(p => p.id != id);
     renderPropertiesTable();
-    showToast('விளம்பரம் உள்ளூர் நினைவகத்திலிருந்து நீக்கப்பட்டது', 'info');
+    showToast('Removed locally.', 'info');
   }
 }
 
@@ -1815,15 +1842,15 @@ function renderRequirementsBoard() {
   if (!container) return;
 
   if (AppState.requirements.length === 0) {
-    container.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding:40px; color:var(--text-muted);">மக்களின் தேவைகள் எதுவும் பதிவு செய்யப்படவில்லை.</div>`;
+    container.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding:40px; color:var(--text-muted);">No buyer requirements recorded yet.</div>`;
     return;
   }
 
   container.innerHTML = AppState.requirements.map(r => {
     const cleanPhone = (r.userPhone || '').replace(/[^0-9]/g, '');
     const waPhone = cleanPhone.startsWith('91') ? cleanPhone : '91' + cleanPhone;
-    const brandTitle = AppState.envConfig ? AppState.envConfig.APP_NAME : 'தென்காசி ட்ரீம்ஸ் லேண்ட்';
-    const waText = encodeURIComponent(`வணக்கம் ${r.userName}, ${brandTitle} மூலம் நீங்கள் பதிவு செய்த ${r.propertyType} விளம்பரம் தொடர்பாக அழைக்கிறோம்.`);
+    const brandTitle = AppState.envConfig ? AppState.envConfig.APP_NAME : 'MithraAds.com';
+    const waText = encodeURIComponent(`Hello ${r.userName}, reaching out regarding your ${r.propertyType} requirement on ${brandTitle}.`);
     const budgetStr = formatRequirementBudget(r.budgetMin, r.budgetMax);
 
     return `
@@ -1838,14 +1865,14 @@ function renderRequirementsBoard() {
           </div>
 
           <div class="req-details-list">
-            <div class="req-detail-item">📍 <strong>இடம்:</strong> ${escapeHtml(r.targetLocation || (AppState.envConfig ? AppState.envConfig.DEFAULT_CITY : 'Tenkasi'))}</div>
-            <div class="req-detail-item">💰 <strong>பட்ஜெட்:</strong> ${budgetStr}</div>
-            ${r.preferredSize ? `<div class="req-detail-item">📐 <strong>அளவு:</strong> ${escapeHtml(r.preferredSize)}</div>` : ''}
-            ${r.facingPreference ? `<div class="req-detail-item">🧭 <strong>திசை:</strong> ${escapeHtml(r.facingPreference)}</div>` : ''}
+            <div class="req-detail-item">📍 <strong>Location:</strong> ${escapeHtml(r.targetLocation || (AppState.envConfig ? AppState.envConfig.DEFAULT_CITY : 'Tenkasi'))}</div>
+            <div class="req-detail-item">💰 <strong>Budget:</strong> ${budgetStr}</div>
+            ${r.preferredSize ? `<div class="req-detail-item">📐 <strong>Size:</strong> ${escapeHtml(r.preferredSize)}</div>` : ''}
+            ${r.facingPreference ? `<div class="req-detail-item">🧭 <strong>Facing:</strong> ${escapeHtml(r.facingPreference)}</div>` : ''}
           </div>
 
           <div class="req-desc">
-            "${escapeHtml(r.description || 'விபரம் எதுவும் குறிப்பிடப்படவில்லை')}"
+            "${escapeHtml(r.description || 'No notes specified')}"
           </div>
         </div>
 
@@ -1886,23 +1913,23 @@ async function handleRequirementSubmit(e) {
     });
     const data = await res.json();
     if (data.success) {
-      showToast('தேவை வெற்றிகரமாக பதிவு செய்யப்பட்டது!', 'success');
+      showToast('Requirement added!', 'success');
       closeModal('requirementModal');
       await fetchRequirements();
       await fetchStats();
     }
   } catch (err) {
-    showToast('API இணைப்பு தோல்வி! தேவையை சர்வரில் பதிவு செய்ய முடியவில்லை.', 'error');
+    showToast('Failed to save requirement on server.', 'error');
   }
 }
 
 async function deleteRequirement(id) {
-  if (!confirm('இந்த தேவை பதிவை நீக்க விரும்புகிறீர்களா?')) return;
+  if (!confirm('Delete this requirement entry?')) return;
   try {
     await fetch(`${API_BASE}/requirements.php?id=${id}`, { method: 'DELETE' });
     AppState.requirements = AppState.requirements.filter(r => r.id != id);
     renderRequirementsBoard();
-    showToast('தேவை பதிவு நீக்கப்பட்டது', 'success');
+    showToast('Requirement deleted.', 'success');
     fetchStats();
   } catch (err) {
     AppState.requirements = AppState.requirements.filter(r => r.id != id);
@@ -1931,13 +1958,16 @@ async function fetchEnvConfig() {
 function applyWhiteLabelBranding(cfg) {
   if (!cfg) return;
 
-  const appName = cfg.APP_NAME || 'mithraads.com';
-  const appTagline = cfg.APP_TAGLINE || 'mithraads.com - ரியல் எஸ்டேட் நிர்வாகம்';
+  const appName = cfg.APP_NAME || 'MithraAds.com';
+  const rawTag = cfg.APP_TAGLINE || '';
+  const appTagline = (!rawTag || /[\u0b80-\u0bff]/.test(rawTag))
+    ? 'MithraAds.com — Classified Marketplace Administration'
+    : rawTag;
   const emoji = cfg.APP_LOGO_EMOJI || '🏛️';
   const logoUrl = cfg.APP_LOGO_URL;
 
   // 1. Page & Tab Titles
-  document.title = `${appName} - Super Admin Portal | சூப்பர் அட்மின்`;
+  document.title = `${appName} — Enterprise Admin Panel`;
   const pageTitleDisplay = document.getElementById('pageTitleDisplay');
   if (pageTitleDisplay) pageTitleDisplay.innerText = `${appName} - Super Admin Portal`;
 
@@ -1949,29 +1979,37 @@ function applyWhiteLabelBranding(cfg) {
   const loginLogo = document.getElementById('loginLogoContainer');
   if (loginLogo) {
     if (logoUrl) {
-      loginLogo.innerHTML = `<img src="${logoUrl}" alt="${escapeHtml(appName)}" style="width:100%; height:100%; object-fit:contain; border-radius:16px;">`;
+      loginLogo.style.background = '#ffffff';
+      loginLogo.style.padding = '8px 14px';
+      loginLogo.style.width = 'auto';
+      loginLogo.style.maxWidth = '210px';
+      loginLogo.style.height = 'auto';
+      loginLogo.innerHTML = `<img src="${logoUrl}" alt="${escapeHtml(appName)}" style="max-height:44px; width:auto; object-fit:contain;">`;
     } else {
       loginLogo.innerText = emoji;
     }
   }
 
-  // 3. Sidebar Logo & Brand Name
+  // 3. Sidebar Logo & Brand Name (Use crisp square emblem for sidebar slot)
   const sidebarBrand = document.getElementById('sidebarBrandName');
-  if (sidebarBrand) sidebarBrand.innerText = appName;
+  if (sidebarBrand) sidebarBrand.innerText = 'MithraAds';
   const sidebarLogo = document.getElementById('sidebarLogoContainer');
   if (sidebarLogo) {
-    if (logoUrl) {
-      sidebarLogo.innerHTML = `<img src="${logoUrl}" alt="${escapeHtml(appName)}" style="width:100%; height:100%; object-fit:contain; border-radius:10px;">`;
-    } else {
-      sidebarLogo.innerText = emoji;
-    }
+    const iconSrc = (logoUrl && !logoUrl.includes('app_logo.png'))
+      ? logoUrl
+      : '../assets/images/icon_192.png?v=20261223_logo';
+    sidebarLogo.innerHTML = `<img src="${iconSrc}" alt="${escapeHtml(appName)}" style="width:100%; height:100%; object-fit:contain; border-radius:8px; background:#ffffff;">`;
   }
 
-  // 4. Top Navbar Title & Subtitle
+  // 4. Preserve Enterprise Section Title; only sanitize if Tamil tagline present
   const navTitle = document.getElementById('topNavTitleDisplay');
-  if (navTitle) navTitle.innerText = appName;
   const navSubtitle = document.getElementById('topNavSubtitleDisplay');
-  if (navSubtitle) navSubtitle.innerText = appTagline;
+  if (navSubtitle && (!navSubtitle.innerText.trim() || /[\u0b80-\u0bff]/.test(navSubtitle.innerText))) {
+    navSubtitle.innerText = 'Real-time KPIs, Quick Access & Analytics Summary';
+  }
+  if (navTitle && !navTitle.innerText.trim()) {
+    navTitle.innerText = 'Enterprise Dashboard Overview';
+  }
 
   // 5. Theme Colors
   if (cfg.PRIMARY_COLOR) {
@@ -2092,7 +2130,7 @@ async function handleBrandImageUpload(fileInput, type) {
 
   reader.onload = async function(e) {
     const base64 = e.target.result;
-    showToast('படம் பதிவேற்றப்படுகிறது... (Uploading image)', 'info');
+    showToast('Uploading image...', 'info');
 
     try {
       const res = await fetch(`${API_BASE}/env.php?action=upload_image`, {
@@ -2103,7 +2141,7 @@ async function handleBrandImageUpload(fileInput, type) {
       const data = await res.json();
 
       if (data.success) {
-        showToast(data.message || 'படம் வெற்றிகரமாக சேமிக்கப்பட்டது!', 'success');
+        showToast(data.message || 'Image uploaded!', 'success');
         if (type === 'logo') {
           document.getElementById('env_APP_LOGO_URL').value = data.url;
         } else if (type === 'banner') {
@@ -2112,7 +2150,7 @@ async function handleBrandImageUpload(fileInput, type) {
         }
         await fetchEnvConfig();
       } else {
-        showToast(data.message || 'பதிவேற்றம் தோல்வி', 'error');
+        showToast(data.message || 'Upload failed', 'error');
       }
     } catch (err) {
       showToast('Upload error', 'error');
@@ -2197,20 +2235,20 @@ async function saveEnvForm() {
     });
     const data = await res.json();
     if (data.success) {
-      showToast(data.message || 'அமைப்புகள் வெற்றிகரமாக சேமிக்கப்பட்டன!', 'success');
+      showToast(data.message || 'Settings saved!', 'success');
       await fetchEnvConfig();
     } else {
-      showToast(data.message || 'சேமிப்பதில் பிழை!', 'error');
+      showToast(data.message || 'Save error!', 'error');
     }
   } catch (err) {
-    showToast('API இணைப்பு தோல்வி', 'error');
+    showToast('API connection failed', 'error');
   }
 }
 
 async function saveRawEnvFile() {
   const rawText = document.getElementById('rawEnvTextarea').value;
   if (!rawText.trim()) {
-    showToast('.env கோப்பு காலியாக இருக்கக்கூடாது', 'error');
+    showToast('.env content cannot be empty', 'error');
     return;
   }
 
@@ -2222,13 +2260,13 @@ async function saveRawEnvFile() {
     });
     const data = await res.json();
     if (data.success) {
-      showToast(data.message || '.env சேமிக்கப்பட்டது!', 'success');
+      showToast(data.message || '.env saved cleanly!', 'success');
       await fetchEnvConfig();
     } else {
-      showToast(data.message || 'சேமிப்பதில் பிழை!', 'error');
+      showToast(data.message || 'Save error!', 'error');
     }
   } catch (err) {
-    showToast('API இணைப்பு தோல்வி', 'error');
+    showToast('API connection failed', 'error');
   }
 }
 
@@ -2240,7 +2278,7 @@ async function testDatabaseConnection() {
   statusBox.style.background = 'rgba(59, 130, 246, 0.15)';
   statusBox.style.border = '1px solid rgba(59, 130, 246, 0.3)';
   statusBox.style.color = '#93c5fd';
-  statusBox.innerHTML = `⏳ MySQL டேட்டாபேஸ் இணைப்பு சோதிக்கப்படுகிறது... (Testing connection)`;
+  statusBox.innerHTML = `⏳ Testing MySQL connection...`;
 
   const payload = {
     DB_HOST: document.getElementById('env_DB_HOST').value.trim(),
@@ -2262,25 +2300,25 @@ async function testDatabaseConnection() {
       statusBox.style.background = 'rgba(16, 185, 129, 0.15)';
       statusBox.style.border = '1px solid rgba(16, 185, 129, 0.35)';
       statusBox.style.color = '#6ee7b7';
-      statusBox.innerHTML = `✅ <strong>வெற்றி!</strong> ${escapeHtml(data.message)}<br><small style="color:#a7f3d0;">${escapeHtml(data.server_info || '')}</small>`;
-      showToast('MySQL டேட்டாபேஸ் வெற்றிகரமாக இணைக்கப்பட்டது!', 'success');
+      statusBox.innerHTML = `✅ <strong>Connected!</strong> ${escapeHtml(data.message)}<br><small style="color:#a7f3d0;">${escapeHtml(data.server_info || '')}</small>`;
+      showToast('MySQL connected cleanly!', 'success');
     } else {
       statusBox.style.background = 'rgba(239, 68, 68, 0.15)';
       statusBox.style.border = '1px solid rgba(239, 68, 68, 0.35)';
       statusBox.style.color = '#fca5a5';
-      statusBox.innerHTML = `❌ <strong>இணைப்பு தோல்வி:</strong> ${escapeHtml(data.message)}<br><small>குறிப்பு: XAMPP MySQL ஆன் செய்யப்பட்டுள்ளதா அல்லது JSON Storage Mode பயன்படுத்தவும்.</small>`;
-      showToast('டேட்டாபேஸ் இணைப்பு தோல்வி', 'error');
+      statusBox.innerHTML = `❌ <strong>Connection Failed:</strong> ${escapeHtml(data.message)}<br><small>Check MySQL credentials or toggle storage mode.</small>`;
+      showToast('Database connection failed', 'error');
     }
   } catch (err) {
     statusBox.style.background = 'rgba(245, 158, 11, 0.15)';
     statusBox.style.border = '1px solid rgba(245, 158, 11, 0.35)';
     statusBox.style.color = '#fde68a';
-    statusBox.innerHTML = `ℹ️ API இணைப்பு இல்லை, ஆனால் JSON தானியங்கி சேமிப்பு (JSON Auto Fallback Mode) இயக்கத்தில் உள்ளது.`;
+    statusBox.innerHTML = `ℹ️ DB offline; JSON fallback storage active.`;
   }
 }
 
 async function resetEnvConfig() {
-  if (!confirm('அனைத்து பிராண்டிங் & சுற்றுச்சூழல் அமைப்புகளையும் ஆரம்ப நிலைக்கு மாற்ற விரும்புகிறீர்களா? (Reset all white-label & .env settings?)')) {
+  if (!confirm('Reset all white-label and .env settings to factory defaults?')) {
     return;
   }
 
@@ -2288,7 +2326,7 @@ async function resetEnvConfig() {
     const res = await fetch(`${API_BASE}/env.php?action=reset`, { method: 'POST' });
     const data = await res.json();
     if (data.success) {
-      showToast(data.message || 'அமைப்புகள் ஆரம்ப நிலைக்கு மாற்றப்பட்டன', 'info');
+      showToast(data.message || 'Settings reset to defaults.', 'info');
       await fetchEnvConfig();
     }
   } catch (err) {
@@ -2449,6 +2487,9 @@ function switchTab(tabId) {
   if (tabId === 'pending-ads') {
     renderPendingApprovalsSection();
   }
+  if (tabId === 'requirements') {
+    fetchRequirements();
+  }
   if (tabId === 'settings') {
     fetchEnvConfig();
   }
@@ -2493,7 +2534,7 @@ async function loadPaymentsData() {
       const sumPrice = document.getElementById('paySummaryPrice');
       if (sumPrice) {
         const effPrice = config.effectivePrice !== undefined ? config.effectivePrice : (config.unlockPrice || 30);
-        sumPrice.innerText = '₹' + effPrice + (config.offerActive ? ' (ஆஃபர்)' : '');
+        sumPrice.innerText = '₹' + effPrice + (config.offerActive ? ' (Offer)' : '');
       }
 
       // Populate Pricing and Offer form fields
@@ -2507,7 +2548,7 @@ async function loadPaymentsData() {
         setVal('pricing_UNLOCK_CONTACTS_COUNT', config.unlockContactsCount || 1);
         setVal('pricing_OFFER_UNLOCK_PRICE', config.offerPrice || 10);
         setVal('pricing_OFFER_CONTACTS_COUNT', config.offerContactsCount || 1);
-        setVal('pricing_OFFER_BANNER_TEXT', config.offerBannerText || 'சிறப்பு சலுகை: வெறும் ₹10 செலுத்தி உரிமையாளர் எண்ணை உடனே பெறலாம்!');
+        setVal('pricing_OFFER_BANNER_TEXT', config.offerBannerText || 'Special Offer: Unlock verified owner contact now for just ₹10!');
 
         const offerActiveEl = document.getElementById('pricing_OFFER_ACTIVE');
         if (offerActiveEl) {
@@ -2529,11 +2570,11 @@ function updateOfferBadgeStatus(isActive) {
   if (isActive) {
     badge.style.background = 'rgba(16, 185, 129, 0.2)';
     badge.style.color = '#34d399';
-    badge.innerHTML = '🔥 ஆஃபர் நேரலையில் உள்ளது (Offer Active)';
+    badge.innerHTML = 'Offer Active';
   } else {
     badge.style.background = 'rgba(148, 163, 184, 0.15)';
     badge.style.color = '#94a3b8';
-    badge.innerHTML = 'ஆஃபர் முடக்கத்தில் உள்ளது (Offer Inactive)';
+    badge.innerHTML = 'Offer Inactive';
   }
 }
 
@@ -2554,7 +2595,7 @@ function applyPricingPreset(freeLimit, regularPrice, unlockCount, offerActive, o
     offerCheck.checked = !!offerActive;
     updateOfferBadgeStatus(offerCheck.checked);
   }
-  showToast('பரிந்துரைக்கப்பட்ட அமைப்பு நிரப்பப்பட்டது! "அமைப்புகளை சேமி" பொத்தானை கிளிக் செய்யவும்.', 'info');
+  showToast('Preset applied! Click Save Pricing & Offers to persist.', 'info');
 }
 
 async function savePricingOfferSettings() {
@@ -2585,14 +2626,14 @@ async function savePricingOfferSettings() {
     });
     const result = await res.json();
     if (result && result.success) {
-      showToast('🎉 கட்டணங்கள் & ஆஃபர் அமைப்புகள் வெற்றிகரமாக சேமிக்கப்பட்டன! (Pricing & Offers Updated)', 'success');
+      showToast('Pricing & promotional offers updated!', 'success');
       loadPaymentsData();
     } else {
-      showToast(result.message || 'அமைப்புகளை சேமிக்க முடியவில்லை.', 'error');
+      showToast(result.message || 'Failed to save pricing.', 'error');
     }
   } catch (err) {
     console.error('savePricingOfferSettings error:', err);
-    showToast('சேமிப்பில் பிழை ஏற்பட்டது: ' + err.message, 'error');
+    showToast('Error saving changes: ' + err.message, 'error');
   }
 }
 
@@ -2601,7 +2642,7 @@ function renderPaymentsTable(payments) {
   if (!tbody) return;
 
   if (!payments || payments.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:30px; color:var(--text-muted);">பரிவர்த்தனைகள் எதுவும் இல்லை (No transactions recorded yet)</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:30px; color:var(--text-muted);">No transactions recorded yet</td></tr>';
     return;
   }
 
@@ -2619,7 +2660,7 @@ function renderPaymentsTable(payments) {
       </td>
       <td><span class="badge" style="background:rgba(2,132,199,0.2); color:#38BDF8; font-weight:700;">${p.method || 'Razorpay UPI'}</span></td>
       <td><span style="font-size:15px; font-weight:800; color:#10B981;">₹${p.amount}</span></td>
-      <td><span class="badge badge-success">✓ வெற்றி (Success)</span></td>
+      <td><span class="badge badge-success">✓ Success</span></td>
     </tr>
   `).join('');
 }
@@ -2654,7 +2695,7 @@ function formatDateTime(dateStr) {
   try {
     const d = new Date(dateStr);
     if (isNaN(d.getTime())) return dateStr;
-    return d.toLocaleDateString('ta-IN', {
+    return d.toLocaleDateString('en-IN', {
       day: '2-digit',
       month: 'short',
       year: 'numeric',
@@ -2667,26 +2708,26 @@ function formatDateTime(dateStr) {
 }
 
 function formatTamilPrice(price, type) {
-  if (!price || price === 0) return 'விலை விவரம் கேட்கவும்';
+  if (!price || price === 0) return 'Contact for Price';
   const lowType = (type || '').toLowerCase();
   const isMonthly = lowType.includes('rental') || lowType.includes('lease') || lowType.includes('job');
   const symbol = AppState.envConfig && AppState.envConfig.CURRENCY_SYMBOL ? AppState.envConfig.CURRENCY_SYMBOL : '₹';
 
   if (price >= 10000000) {
-    return symbol + (price / 10000000).toFixed(2) + ' கோடி' + (isMonthly ? '/மாதம்' : '');
+    return symbol + (price / 10000000).toFixed(2) + ' Cr' + (isMonthly ? '/mo' : '');
   } else if (price >= 100000) {
-    return symbol + (price / 100000).toFixed(2) + ' லட்சம்' + (isMonthly ? '/மாதம்' : '');
+    return symbol + (price / 100000).toFixed(2) + ' Lakhs' + (isMonthly ? '/mo' : '');
   } else {
-    return symbol + Number(price).toLocaleString('en-IN') + (isMonthly ? '/மாதம்' : '');
+    return symbol + Number(price).toLocaleString('en-IN') + (isMonthly ? '/mo' : '');
   }
 }
 
 function formatRequirementBudget(min, max) {
-  if (!min && !max) return 'பேசலாம்';
+  if (!min && !max) return 'Negotiable';
   const symbol = AppState.envConfig && AppState.envConfig.CURRENCY_SYMBOL ? AppState.envConfig.CURRENCY_SYMBOL : '₹';
   const formatVal = (v) => {
-    if (v >= 10000000) return (v / 10000000).toFixed(2) + ' கோடி';
-    if (v >= 100000) return (v / 100000).toFixed(1) + ' லட்சம்';
+    if (v >= 10000000) return (v / 10000000).toFixed(2) + ' Cr';
+    if (v >= 100000) return (v / 100000).toFixed(1) + ' Lakhs';
     return v.toLocaleString('en-IN');
   };
   return `${symbol}${formatVal(min)} - ${symbol}${formatVal(max)}`;
@@ -2695,8 +2736,8 @@ function formatRequirementBudget(min, max) {
 function formatIndianCurrency(amount) {
   if (isNaN(amount) || amount === 0) return '₹0';
   const symbol = AppState.envConfig && AppState.envConfig.CURRENCY_SYMBOL ? AppState.envConfig.CURRENCY_SYMBOL : '₹';
-  if (amount >= 10000000) return symbol + (amount / 10000000).toFixed(2) + ' கோடி (Crore)';
-  if (amount >= 100000) return symbol + (amount / 100000).toFixed(2) + ' லட்சம் (Lakhs)';
+  if (amount >= 10000000) return symbol + (amount / 10000000).toFixed(2) + ' Cr';
+  if (amount >= 100000) return symbol + (amount / 100000).toFixed(2) + ' Lakhs';
   return symbol + Math.round(amount).toLocaleString('en-IN');
 }
 
@@ -2770,7 +2811,7 @@ function populateAppConfigUI(cfg) {
   setVal('app_FREE_CONTACT_LIMIT', cfg.free_contact_limit !== undefined ? cfg.free_contact_limit : 3);
   setVal('app_CONTACT_UNLOCK_PRICE', cfg.contact_unlock_price || 30);
   setVal('app_OFFER_UNLOCK_PRICE', cfg.offer_unlock_price || 10);
-  setVal('app_OFFER_BANNER_TEXT', cfg.offer_banner_text || 'சிறப்பு சலுகை: வெறும் ₹10 செலுத்தி உரிமையாளர் எண்ணை உடனே அறியலாம்!');
+  setVal('app_OFFER_BANNER_TEXT', cfg.offer_banner_text || 'Special Offer: Unlock verified owner contact now for just ₹10!');
   setVal('app_RAZORPAY_ACCOUNT_ID', cfg.razorpay_account_id || '');
   setVal('app_RAZORPAY_KEY_ID', cfg.razorpay_key_id || '');
 
@@ -2887,13 +2928,13 @@ async function saveAppConfigSettings() {
     });
     const data = await res.json();
     if (data && data.success) {
-      showToast(data.message || 'செயலி அமைப்புகள் வெற்றிகரமாக சேமிக்கப்பட்டன!', 'success');
+      showToast(data.message || 'App configuration saved!', 'success');
       AppState.appConfig = data.config;
     } else {
-      showToast('சேமிப்பதில் பிழை ஏற்பட்டது', 'error');
+      showToast('Error saving settings', 'error');
     }
   } catch (err) {
-    showToast('சேமிக்க முடியவில்லை: ' + err.message, 'error');
+    showToast('Save error: ' + err.message, 'error');
   }
 }
 
@@ -2946,7 +2987,7 @@ function renderPostersTable(posters) {
     tbody.innerHTML = `
       <tr>
         <td colspan="6" style="text-align:center; padding: 40px; color: var(--text-muted);">
-          விளம்பரம் பதிவிட்ட விற்பனையாளர்கள் விவரம் கிடைக்கவில்லை.
+          No active seller accounts found.
         </td>
       </tr>
     `;
@@ -2959,7 +3000,7 @@ function renderPostersTable(posters) {
       <tr>
         <td>
           <div style="font-weight:700; color:#fff; font-size:14px;">🏷️ ${escapeHtml(p.seller_name || 'Direct Owner')}</div>
-          <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">பதிவாளர் (Property Poster)</div>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">Ad Poster</div>
         </td>
         <td>
           <div style="font-weight:700; color:#38bdf8; font-size:13.5px;">📞 ${escapeHtml(p.seller_phone || '-')}</div>
@@ -2972,22 +3013,22 @@ function renderPostersTable(posters) {
         </td>
         <td>
           <span class="badge badge-verified" style="font-size:13px; font-weight:800; padding:4px 10px;">
-            🏠 ${p.total_properties || 0} விளம்பரங்கள்
+            🏠 ${p.total_properties || 0} Listings
           </span>
         </td>
         <td>
           <span style="font-size:14px; font-weight:800; color:#38bdf8;">
-            👁️ ${p.total_views_received || 0} பார்வைகள்
+            👁️ ${p.total_views_received || 0} Views
           </span>
         </td>
         <td>
           <span style="font-size:13px; font-weight:800; color:#10b981;">
-            🔓 ${p.total_unlocks_received || 0} திறப்புகள்
+            🔓 ${p.total_unlocks_received || 0} Unlocks
           </span>
         </td>
         <td>
           <button class="btn btn-primary" style="padding:6px 12px; font-size:11.5px;" onclick="openPosterAdsModal('${escapeHtml(p.seller_phone)}')">
-            📋 விளம்பரங்கள் & பார்வைகள்
+            Listings & Views
           </button>
         </td>
       </tr>
@@ -3003,20 +3044,20 @@ function openPosterAdsModal(sellerPhone) {
   const title = document.getElementById('posterAdsModalTitle');
   const content = document.getElementById('posterAdsModalContent');
 
-  if (title) title.innerText = `📢 ${seller.seller_name} (${seller.seller_phone}) - விளம்பரங்கள்`;
+  if (title) title.innerText = `${seller.seller_name} (${seller.seller_phone}) — Listings`;
   
   const props = seller.properties || [];
   if (props.length === 0) {
-    content.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:20px;">விளம்பரங்கள் எதுவும் இல்லை.</p>`;
+    content.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:20px;">No listings found.</p>`;
   } else {
     content.innerHTML = `
       <div style="margin-bottom:16px; display:flex; gap:12px;">
         <div style="background:rgba(59,130,246,0.15); padding:10px 14px; border-radius:8px; border:1px solid rgba(59,130,246,0.3);">
-          <div style="font-size:11px; color:#93c5fd;">மொத்த விளம்பரங்கள்</div>
+          <div style="font-size:11px; color:#93c5fd;">Total Listings</div>
           <div style="font-size:16px; font-weight:800; color:#fff;">${props.length}</div>
         </div>
         <div style="background:rgba(16,185,129,0.15); padding:10px 14px; border-radius:8px; border:1px solid rgba(16,185,129,0.3);">
-          <div style="font-size:11px; color:#6ee7b7;">பெற்ற மொத்த பார்வைகள்</div>
+          <div style="font-size:11px; color:#6ee7b7;">Total Views</div>
           <div style="font-size:16px; font-weight:800; color:#fff;">${seller.total_views_received || 0}</div>
         </div>
       </div>
@@ -3026,20 +3067,20 @@ function openPosterAdsModal(sellerPhone) {
             <div style="display:flex; justify-content:space-between; align-items:flex-start;">
               <div>
                 <div style="font-weight:700; color:#fff; font-size:14px;">${getCategoryIcon(p.propertyType)} ${escapeHtml(p.title)}</div>
-                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">விலை: ₹${p.price.toLocaleString('en-IN')} | வகை: ${p.propertyType}</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Price: ₹${p.price.toLocaleString('en-IN')} | Category: ${p.propertyType}</div>
               </div>
               <div style="text-align:right;">
-                <span class="badge badge-verified" style="font-size:12px; font-weight:800;">👁️ ${p.views_count || 0} பார்வைகள்</span>
-                <div style="font-size:11px; color:#10b981; font-weight:700; margin-top:4px;">🔓 ${p.unlocks_count || 0} திறப்புகள்</div>
+                <span class="badge badge-verified" style="font-size:12px; font-weight:800;">👁️ ${p.views_count || 0} Views</span>
+                <div style="font-size:11px; color:#10b981; font-weight:700; margin-top:4px;">🔓 ${p.unlocks_count || 0} Unlocks</div>
               </div>
             </div>
             ${p.viewers && p.viewers.length > 0 ? `
               <div style="margin-top:10px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.06);">
-                <div style="font-size:11px; font-weight:700; color:#94a3b8; margin-bottom:6px;">பார்த்த வாடிக்கையாளர்கள் (Recent Viewers):</div>
+                <div style="font-size:11px; font-weight:700; color:#94a3b8; margin-bottom:6px;">Recent Viewers:</div>
                 <div style="display:flex; flex-direction:column; gap:4px;">
                   ${p.viewers.slice(0, 5).map(v => `
                     <div style="display:flex; justify-content:space-between; font-size:12px; color:#cbd5e1; background:rgba(255,255,255,0.03); padding:4px 8px; border-radius:6px;">
-                      <span>👤 ${escapeHtml(v.user_name)} (${escapeHtml(v.user_phone || 'எண் இல்லை')})</span>
+                      <span>👤 ${escapeHtml(v.user_name)} (${escapeHtml(v.user_phone || 'No phone')})</span>
                       <span style="color:#64748b; font-size:11px;">${v.viewed_at ? v.viewed_at.substring(0, 16) : ''}</span>
                     </div>
                   `).join('')}
@@ -3068,7 +3109,7 @@ function renderPropertyViewsTable(propViews) {
     tbody.innerHTML = `
       <tr>
         <td colspan="6" style="text-align:center; padding: 40px; color: var(--text-muted);">
-          பார்வையாளர்கள் விவரம் எதுவும் கிடைக்கவில்லை.
+          No viewer logs recorded yet.
         </td>
       </tr>
     `;
@@ -3079,7 +3120,7 @@ function renderPropertyViewsTable(propViews) {
     return `
       <tr>
         <td>
-          <div style="font-weight:700; color:#fff; font-size:13.5px;">🏡 ${escapeHtml(pv.property_title || 'சொத்து')}</div>
+          <div style="font-weight:700; color:#fff; font-size:13.5px;">🏡 ${escapeHtml(pv.property_title || 'Listing')}</div>
           <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">ID: ${escapeHtml(pv.property_id)}</div>
         </td>
         <td>
@@ -3091,17 +3132,17 @@ function renderPropertyViewsTable(propViews) {
         </td>
         <td>
           <span style="font-size:15px; font-weight:800; color:#38bdf8;">
-            👁️ ${pv.views_count || 0} பார்வைகள்
+            👁️ ${pv.views_count || 0} Views
           </span>
         </td>
         <td>
           <span style="font-size:13px; font-weight:800; color:#10b981;">
-            🔓 ${(pv.viewers ? pv.viewers.length : 0)} பயனர்கள்
+            🔓 ${(pv.viewers ? pv.viewers.length : 0)} Viewers
           </span>
         </td>
         <td>
           <button class="btn btn-primary" style="padding:6px 12px; font-size:11.5px;" onclick="openPropertyViewersModal('${escapeHtml(pv.property_id)}')">
-            👥 பார்த்தவர்கள் பட்டியல் (${pv.views_count || 0})
+            Viewers List (${pv.views_count || 0})
           </button>
         </td>
       </tr>
@@ -3117,15 +3158,15 @@ function openPropertyViewersModal(propId) {
   const title = document.getElementById('propertyViewersModalTitle');
   const content = document.getElementById('propertyViewersModalContent');
 
-  if (title) title.innerText = `👁️ "${prop.property_title}" - பார்த்தவர்கள் பட்டியல் (${prop.views_count || 0})`;
+  if (title) title.innerText = `"${prop.property_title}" — Viewers (${prop.views_count || 0})`;
 
   const viewers = prop.viewers || [];
   if (viewers.length === 0) {
-    content.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:20px;">பார்த்தவர்கள் விவரம் எதுவும் பதிவு செய்யப்படவில்லை.</p>`;
+    content.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:20px;">No viewers recorded for this listing.</p>`;
   } else {
     content.innerHTML = `
       <div style="margin-bottom:14px; font-size:12px; color:var(--text-muted);">
-        இந்த சொத்தை பார்வையிட்ட வாடிக்கையாளர்களின் பட்டியல் மற்றும் தொடர்பு எண்கள்:
+        Customers who inspected this listing and their contacts:
       </div>
       <div style="display:flex; flex-direction:column; gap:8px;">
         ${viewers.map((v, i) => {
@@ -3134,7 +3175,7 @@ function openPropertyViewersModal(propId) {
             <div style="background:rgba(15,23,42,0.7); border:1px solid var(--border-glass); border-radius:8px; padding:12px; display:flex; justify-content:space-between; align-items:center;">
               <div>
                 <div style="font-weight:700; color:#fff; font-size:13.5px;">${i + 1}. 👤 ${escapeHtml(v.user_name || 'Customer')}</div>
-                <div style="font-size:12px; color:#38bdf8; font-weight:600; margin-top:2px;">📞 ${escapeHtml(v.user_phone || 'எண் இல்லை')}</div>
+                <div style="font-size:12px; color:#38bdf8; font-weight:600; margin-top:2px;">📞 ${escapeHtml(v.user_phone || 'No phone')}</div>
                 ${v.user_email ? `<div style="font-size:11px; color:var(--text-muted);">✉️ ${escapeHtml(v.user_email)}</div>` : ''}
               </div>
               <div style="text-align:right;">
@@ -3164,7 +3205,7 @@ function closePropertyViewersModal() {
 async function loadAdminChats() {
   const tbody = document.getElementById('chatsTableBody');
   if (tbody) {
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; color:var(--text-muted);">சாட் உரையாடல்கள் ஏற்றப்படுகிறது...</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; color:var(--text-muted);">Loading chat conversations...</td></tr>`;
   }
   try {
     const res = await fetch(`${API_BASE}/chat.php?action=admin_all`);
@@ -3174,7 +3215,7 @@ async function loadAdminChats() {
     }
   } catch (err) {
     if (tbody) {
-      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; color:var(--text-muted);">சாட் தரவு ஏற்றுவதில் பிழை.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; color:var(--text-muted);">Failed to load chat data.</td></tr>`;
     }
   }
 }
@@ -3187,7 +3228,7 @@ function renderAdminChatsTable(convs) {
     tbody.innerHTML = `
       <tr>
         <td colspan="6" style="text-align:center; padding: 40px; color: var(--text-muted);">
-          வாங்குபவர்-விற்பனையாளர் அரட்டை உரையாடல்கள் எதுவும் இல்லை.
+          No buyer-seller chats found.
         </td>
       </tr>
     `;
@@ -3198,7 +3239,7 @@ function renderAdminChatsTable(convs) {
     return `
       <tr>
         <td>
-          <div style="font-weight:700; color:#fff; font-size:13.5px;">🏡 ${escapeHtml(c.property_title || 'சொத்து')}</div>
+          <div style="font-weight:700; color:#fff; font-size:13.5px;">🏡 ${escapeHtml(c.property_title || 'Listing')}</div>
           <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">ID: ${escapeHtml(c.property_id)}</div>
         </td>
         <td>
@@ -3219,7 +3260,7 @@ function renderAdminChatsTable(convs) {
         </td>
         <td>
           <button class="btn btn-primary" style="padding:6px 12px; font-size:11.5px;" onclick="openAdminChatModal('${escapeHtml(c.id)}')">
-            💬 சாட் பார்க்க
+            View Chat
           </button>
         </td>
       </tr>
@@ -3231,7 +3272,7 @@ async function openAdminChatModal(convId) {
   const modal = document.getElementById('adminChatModal');
   const container = document.getElementById('adminChatModalMessages');
   if (container) {
-    container.innerHTML = `<div style="text-align:center; padding:20px; color:var(--text-muted);">செய்திகள் ஏற்றப்படுகிறது...</div>`;
+    container.innerHTML = `<div style="text-align:center; padding:20px; color:var(--text-muted);">Loading messages...</div>`;
   }
   if (modal) modal.style.display = 'flex';
 
@@ -3241,14 +3282,14 @@ async function openAdminChatModal(convId) {
     if (data && data.success && container) {
       const msgs = data.messages || [];
       if (msgs.length === 0) {
-        container.innerHTML = `<div style="text-align:center; padding:20px; color:var(--text-muted);">செய்திகள் எதுவும் இல்லை.</div>`;
+        container.innerHTML = `<div style="text-align:center; padding:20px; color:var(--text-muted);">No messages in thread.</div>`;
       } else {
         container.innerHTML = msgs.map(m => {
           const isBuyer = (m.sender_role === 'buyer');
           return `
             <div style="display:flex; flex-direction:column; align-items:${isBuyer ? 'flex-start' : 'flex-end'}; margin-bottom:10px;">
               <div style="font-size:11px; color:#94a3b8; margin-bottom:2px;">
-                ${isBuyer ? '👤 வாங்குபவர்' : '🏷️ விற்பனையாளர்'} (${escapeHtml(m.sender_name || m.sender_phone)})
+                ${isBuyer ? '👤 Buyer' : '🏷️ Seller'} (${escapeHtml(m.sender_name || m.sender_phone)})
               </div>
               <div style="background:${isBuyer ? '#1e3a8a' : '#065f46'}; color:#fff; padding:8px 12px; border-radius:10px; max-width:80%; font-size:13.5px;">
                 ${escapeHtml(m.message || '')}
@@ -3264,7 +3305,7 @@ async function openAdminChatModal(convId) {
     }
   } catch (err) {
     if (container) {
-      container.innerHTML = `<div style="text-align:center; padding:20px; color:var(--text-muted);">பிழை: செய்திகளை ஏற்ற முடியவில்லை.</div>`;
+      container.innerHTML = `<div style="text-align:center; padding:20px; color:var(--text-muted);">Failed to load chat messages.</div>`;
     }
   }
 }
@@ -3294,10 +3335,10 @@ function populateActivityUserDropdown(users) {
   if (!select) return;
 
   const currentVal = select.value;
-  let html = '<option value="">👤 அனைத்து பயனர்கள் (All Users)</option>';
+  let html = '<option value="">👤 All Users</option>';
   users.forEach(u => {
     const phoneDisplay = u.phone ? ` (${u.phone})` : '';
-    html += `<option value="${escapeHtml(u.key)}">${escapeHtml(u.name)}${phoneDisplay} - ${u.totalActivities} செயல்கள்</option>`;
+    html += `<option value="${escapeHtml(u.key)}">${escapeHtml(u.name)}${phoneDisplay} - ${u.totalActivities} events</option>`;
   });
   select.innerHTML = html;
   select.value = currentVal;
@@ -3346,9 +3387,9 @@ function filterActivitiesByUser(userKey) {
   if (userObj && banner) {
     banner.style.display = 'flex';
     document.getElementById('actBannerUserName').innerText = userObj.name || 'User';
-    document.getElementById('actBannerUserPhone').innerText = userObj.phone || 'எண் இல்லை';
+    document.getElementById('actBannerUserPhone').innerText = userObj.phone || 'No phone';
     document.getElementById('actBannerUserEmail').innerText = userObj.email || '-';
-    document.getElementById('actBannerActivityCount').innerText = `${userObj.totalActivities || 0} செயல்பாடுகள் (${userObj.unlocksCount || 0} எண்கள் திறப்பு)`;
+    document.getElementById('actBannerActivityCount').innerText = `${userObj.totalActivities || 0} events (${userObj.unlocksCount || 0} unlocks)`;
   }
   filterActivitiesList();
 }
@@ -3375,7 +3416,7 @@ function renderActivitiesTable(list) {
     tbody.innerHTML = `
       <tr>
         <td colspan="7" style="text-align:center; padding: 40px; color: var(--text-muted);">
-          செயல்பாடுகள் எதுவும் கிடைக்கவில்லை (No activities found).
+          No activity records found.
         </td>
       </tr>
     `;
@@ -3390,7 +3431,7 @@ function renderActivitiesTable(list) {
     const uEmail = item.user_email || item.userEmail || '';
     const cleanUserPhone = uPhone.replace(/[^0-9]/g, '');
 
-    const propTitle = item.property_title || item.propertyTitle || 'சொத்து விவரம்';
+    const propTitle = item.property_title || item.propertyTitle || 'Listing';
     const propType = item.property_type || item.propertyType || 'Land';
     const propLoc = item.property_location || item.propertyLocation || 'Tenkasi';
     const catIcon = getCategoryIcon(propType);
@@ -3402,19 +3443,19 @@ function renderActivitiesTable(list) {
     const amt = parseFloat(item.amount || 0);
 
     let badgeClass = 'badge-pending';
-    let badgeText = '👁️ சொத்து பார்வை';
+    let badgeText = '👁️ Listing View';
     if (actType === 'contact_unlock_free' || actType === 'contact_view_free') {
       badgeClass = 'badge-verified';
-      badgeText = '🔓 இலவச தொடர்பு திறப்பு';
+      badgeText = '🔓 Free Contact Unlock';
     } else if (actType === 'contact_unlock_paid') {
       badgeClass = 'badge-super-admin';
-      badgeText = '💰 கட்டண தொடர்பு (₹30)';
+      badgeText = '💰 Paid Unlock';
     } else if (actType === 'property_post') {
       badgeClass = 'badge-sold';
-      badgeText = '📝 புதிய விளம்பரம் பதிவு';
+      badgeText = '📝 Ad Posted';
     } else if (actType === 'chat_message') {
       badgeClass = 'badge-pending';
-      badgeText = '💬 அரட்டை செய்தி';
+      badgeText = '💬 Chat Message';
     }
 
     return `
@@ -3437,18 +3478,18 @@ function renderActivitiesTable(list) {
         </td>
         <td>
           <div style="font-weight:700; color:#fde68a; font-size:13px;">🏷️ ${escapeHtml(sName)}</div>
-          <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">📞 ${escapeHtml(sPhone || 'எண் இல்லை')}</div>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">📞 ${escapeHtml(sPhone || 'N/A')}</div>
         </td>
         <td>
           <span style="font-weight:800; color:${amt > 0 ? '#10b981' : '#94a3b8'}; font-size:13.5px;">
-            ${amt > 0 ? '₹' + amt : 'இலவசம் (₹0)'}
+            ${amt > 0 ? '₹' + amt : 'Free (₹0)'}
           </span>
         </td>
         <td>
           <div style="display:flex; gap:6px; flex-wrap:nowrap;">
             ${cleanUserPhone ? `
               <a href="tel:${cleanUserPhone}" class="btn btn-secondary" style="padding:4px 8px; font-size:11px;" title="Call Buyer">📞</a>
-              <a href="https://wa.me/91${cleanUserPhone}?text=${encodeURIComponent('வணக்கம் ' + uName + ', mithraads.com மூலம் நீங்கள் பார்த்த ' + propTitle + ' தொடர்பாக அழைக்கிறோம்.')}" target="_blank" class="btn btn-emerald" style="padding:4px 8px; font-size:11px;" title="WhatsApp Buyer">💬</a>
+              <a href="https://wa.me/91${cleanUserPhone}?text=${encodeURIComponent('Hello ' + uName + ', reaching out regarding "' + propTitle + '" you viewed on MithraAds.com.')}" target="_blank" class="btn btn-emerald" style="padding:4px 8px; font-size:11px;" title="WhatsApp Buyer">💬</a>
             ` : '-'}
           </div>
         </td>
@@ -3536,7 +3577,7 @@ function renderLiveUsersTable() {
     tbody.innerHTML = `
       <tr>
         <td colspan="6" style="text-align:center; padding:40px; color:var(--text-muted);">
-          🔍 தற்போதைய வடிகட்டலுக்கு எந்த பயனரும் கிடைக்கவில்லை.
+          No live users match your current filter.
         </td>
       </tr>
     `;
@@ -3552,20 +3593,20 @@ function renderLiveUsersTable() {
       statusBadge = `
         <span class="badge badge-emerald" style="display:inline-flex; align-items:center; gap:6px; font-weight:700; padding:4px 10px;">
           <span style="width:8px; height:8px; border-radius:50%; background:#10b981; display:inline-block; box-shadow:0 0 6px #10b981;"></span>
-          🟢 நேரலையில் (Online)
+          🟢 Online
         </span>
       `;
     } else if (isIdle) {
       statusBadge = `
         <span class="badge" style="background:rgba(234,179,8,0.15); color:#fbbf24; border:1px solid rgba(234,179,8,0.3); display:inline-flex; align-items:center; gap:6px; font-weight:600; padding:4px 10px;">
           <span style="width:8px; height:8px; border-radius:50%; background:#fbbf24; display:inline-block;"></span>
-          🟡 சற்று முன் (Idle)
+          🟡 Idle
         </span>
       `;
     } else {
       statusBadge = `
         <span class="badge" style="background:rgba(148,163,184,0.12); color:#94a3b8; border:1px solid rgba(148,163,184,0.25); font-size:11px; padding:3px 8px;">
-          ⚪ ஆஃப்லைன்
+          ⚪ Offline
         </span>
       `;
     }
@@ -3575,10 +3616,10 @@ function renderLiveUsersTable() {
 
     // Time elapsed string in Tamil
     const diffSec = u.last_active_diff || 0;
-    let timeText = 'இப்போது';
+    let timeText = 'Just now';
     if (diffSec > 60) {
       const mins = Math.floor(diffSec / 60);
-      timeText = mins < 60 ? `${mins} நிமிடம் முன்` : `${Math.floor(mins / 60)} மணி நேரம் முன்`;
+      timeText = mins < 60 ? `${mins}m ago` : `${Math.floor(mins / 60)}h ago`;
     }
 
     return `
@@ -3607,12 +3648,12 @@ function renderLiveUsersTable() {
         </td>
         <td style="text-align: right;">
           <div style="display:inline-flex; gap:6px; justify-content:flex-end;">
-            <button type="button" class="btn btn-primary" style="padding:5px 10px; font-size:11.5px; font-weight:700;" onclick="openAdminDirectMsgModal('${escapeHtml(u.user_id || '')}', '${escapeHtml(u.user_name || 'Customer')}', '${escapeHtml(u.user_phone || '')}')" title="பயனருக்கு நேரடி செய்தி அனுப்புக">
-              💬 செய்தி
+            <button type="button" class="btn btn-primary" style="padding:5px 10px; font-size:11.5px; font-weight:700;" onclick="openAdminDirectMsgModal('${escapeHtml(u.user_id || '')}', '${escapeHtml(u.user_name || 'Customer')}', '${escapeHtml(u.user_phone || '')}')" title="Send Direct Message">
+              💬 Message
             </button>
             ${cleanPhone ? `
-              <a href="tel:${cleanPhone}" class="btn btn-secondary" style="padding:5px 8px; font-size:11.5px;" title="நேரடி அழைப்பு">📞</a>
-              <a href="https://wa.me/91${cleanPhone}?text=${encodeURIComponent('வணக்கம் ' + (u.user_name || '') + ', mithraads.com தளத்திலிருந்து தொடர்பு கொள்கிறோம்.')}" target="_blank" class="btn btn-emerald" style="padding:5px 8px; font-size:11.5px;" title="WhatsApp செய்தி">💬</a>
+              <a href="tel:${cleanPhone}" class="btn btn-secondary" style="padding:5px 8px; font-size:11.5px;" title="Call User">📞</a>
+              <a href="https://wa.me/91${cleanPhone}?text=${encodeURIComponent('Hello ' + (u.user_name || '') + ', contacting you from MithraAds.com Support.')}" target="_blank" class="btn btn-emerald" style="padding:5px 8px; font-size:11.5px;" title="WhatsApp User">💬</a>
             ` : ''}
           </div>
         </td>
@@ -3651,13 +3692,13 @@ async function submitAdminDirectMsg(e) {
   const btn = document.getElementById('btnSendAdminMsg');
 
   if (!text) {
-    showToast('தயவுசெய்து செய்தியை உள்ளிடவும்', 'error');
+    showToast('Please enter a message.', 'error');
     return;
   }
 
   if (btn) {
     btn.disabled = true;
-    btn.innerText = 'அனுப்பப்படுகிறது...';
+    btn.innerText = 'Sending...';
   }
 
   try {
@@ -3675,17 +3716,17 @@ async function submitAdminDirectMsg(e) {
     });
     const data = await res.json();
     if (data && data.success) {
-      showToast('🎉 செய்தி வெற்றிகரமாக அனுப்பப்பட்டது!', 'success');
+      showToast('Message delivered cleanly!', 'success');
       closeModal('adminDirectMsgModal');
     } else {
-      showToast(data.message || 'செய்தி அனுப்புவதில் பிழை', 'error');
+      showToast(data.message || 'Failed to send message', 'error');
     }
   } catch (err) {
-    showToast('API இணைப்பு தோல்வி', 'error');
+    showToast('API connection failed', 'error');
   } finally {
     if (btn) {
       btn.disabled = false;
-      btn.innerText = '🚀 செய்தி அனுப்பு (Send Message)';
+      btn.innerText = 'Send Message';
     }
   }
 }
@@ -3717,13 +3758,13 @@ async function submitAdminBroadcast(e) {
   const btn = document.getElementById('btnSendAdminBroadcast');
 
   if (!title || !message) {
-    showToast('தலைப்பு மற்றும் செய்தியை உள்ளிடவும்', 'error');
+    showToast('Title and message are required.', 'error');
     return;
   }
 
   if (btn) {
     btn.disabled = true;
-    btn.innerText = 'அனுப்பப்படுகிறது...';
+    btn.innerText = 'Sending...';
   }
 
   try {
@@ -3739,17 +3780,17 @@ async function submitAdminBroadcast(e) {
     });
     const data = await res.json();
     if (data && data.success) {
-      showToast('📢 அறிவிப்பு அனைத்து பயனர்களுக்கும் வெற்றிகரமாக அனுப்பப்பட்டது!', 'success');
+      showToast('Broadcast pushed to all users!', 'success');
       closeModal('adminBroadcastModal');
     } else {
-      showToast(data.message || data.error || 'அறிவிப்பு அனுப்புவதில் பிழை', 'error');
+      showToast(data.message || data.error || 'Broadcast failed', 'error');
     }
   } catch (err) {
-    showToast('API இணைப்பு தோல்வி', 'error');
+    showToast('API connection failed', 'error');
   } finally {
     if (btn) {
       btn.disabled = false;
-      btn.innerText = '📢 அனைவருக்கும் அனுப்புக (Broadcast to All)';
+      btn.innerText = 'Broadcast to All Users';
     }
   }
 }
@@ -3757,12 +3798,18 @@ async function submitAdminBroadcast(e) {
 /* ==================== APK DOWNLOAD MODAL & HELPERS ==================== */
 function openApkDownloadModal() {
   const modal = document.getElementById('apkDownloadModal');
-  if (modal) modal.classList.add('show');
+  if (modal) {
+    modal.classList.add('show');
+    modal.style.display = 'flex';
+  }
 }
 
 function closeApkDownloadModal() {
   const modal = document.getElementById('apkDownloadModal');
-  if (modal) modal.classList.remove('show');
+  if (modal) {
+    modal.classList.remove('show');
+    modal.style.display = 'none';
+  }
 }
 
 function copyApkDownloadLink(type) {
@@ -3771,12 +3818,12 @@ function copyApkDownloadLink(type) {
     : 'https://mithraads.com/Ads_2026-12-22_15-15.apk';
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(url).then(() => {
-      showToast('APK நேரடி பதிவிறக்க இணைப்பு நகலெடுக்கப்பட்டது! (Link copied)', 'success');
+      showToast('APK download link copied!', 'success');
     }).catch(() => {
-      prompt('APK பதிவிறக்க இணைப்பு (Copy link):', url);
+      prompt('Copy APK download link:', url);
     });
   } else {
-    prompt('APK பதிவிறக்க இணைப்பு (Copy link):', url);
+    prompt('Copy APK download link:', url);
   }
 }
 

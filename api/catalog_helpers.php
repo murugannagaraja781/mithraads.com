@@ -299,40 +299,84 @@ function mithraBuildAdUrl($prop, $absolute = false) {
     return $absolute ? ('https://mithraads.com/' . $rel) : $rel;
 }
 
+function mithraGetCustomFieldsForAd($adId) {
+    $pdo = getDbConnection();
+    if (!$pdo || empty($adId)) return [];
+    try {
+        $stmt = $pdo->prepare("SELECT cf.`field_name`, cf.`field_label`, v.`value`
+            FROM `ad_custom_values` v
+            INNER JOIN `category_custom_fields` cf ON cf.`id` = v.`custom_field_id`
+            WHERE v.`ad_id` = ? AND COALESCE(TRIM(v.`value`), '') != ''
+            ORDER BY cf.`display_order` ASC, cf.`id` ASC");
+        $stmt->execute([$adId]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $r) {
+            $val = trim((string)$r['value']);
+            if (str_starts_with($val, '[')) {
+                $arr = json_decode($val, true);
+                if (is_array($arr)) $val = implode(', ', $arr);
+            }
+            $out[] = ['label' => trim((string)($r['field_label'] ?: $r['field_name'])), 'val' => $val];
+        }
+        return $out;
+    } catch (Exception $e) {
+        return [];
+    }
+}
+
 function mithraGetSpecsRows($prop) {
     $type = strtolower((string)($prop['propertyType'] ?? ''));
+    $rows = [];
     if (mithraIsRealEstate($prop)) {
-        return [
+        $rows = [
             ['label' => 'Property Type', 'val' => $prop['propertyType'] ?: 'Property'],
-            ['label' => 'Area', 'val' => mithraFormatAreaDisplay($prop)],
+            ['label' => 'Area / Size', 'val' => mithraFormatAreaDisplay($prop)],
             ['label' => 'Facing', 'val' => $prop['facing'] ?: 'East'],
             ['label' => 'Approval', 'val' => $prop['approvalType'] ?: 'Patta / Approved']
         ];
-    }
-    if (str_contains($type, 'job')) {
-        return [
+        if (!empty($prop['bedrooms'])) $rows[] = ['label' => 'Bedrooms', 'val' => $prop['bedrooms'] . ' BHK'];
+        if (!empty($prop['bathrooms'])) $rows[] = ['label' => 'Bathrooms', 'val' => (string)$prop['bathrooms']];
+        if (!empty($prop['furnishingStatus'])) $rows[] = ['label' => 'Furnishing', 'val' => $prop['furnishingStatus']];
+        if (!empty($prop['floor'])) $rows[] = ['label' => 'Floor', 'val' => $prop['floor']];
+        if (!empty($prop['advanceAmount'])) $rows[] = ['label' => 'Advance Deposit', 'val' => '₹ ' . mithraFormatInr($prop['advanceAmount'])];
+    } elseif (str_contains($type, 'job')) {
+        $rows = [
             ['label' => 'Category', 'val' => $prop['rentalSubType'] ?: 'Jobs'],
             ['label' => 'Role / Shift', 'val' => $prop['landmark'] ?: 'Full Time'],
             ['label' => 'Experience', 'val' => $prop['furnishingStatus'] ?: 'Fresher / Experienced'],
             ['label' => 'Joining', 'val' => $prop['approvalType'] ?: 'Immediate Joining']
         ];
-    }
-    foreach (['car', 'bike', 'scooter', 'motorcycle', 'commercial vehicle', 'truck', 'pickup'] as $kw) {
-        if (str_contains($type, $kw)) {
-            return [
+    } else {
+        $isVehicle = false;
+        foreach (['car', 'bike', 'scooter', 'motorcycle', 'commercial vehicle', 'truck', 'pickup'] as $kw) {
+            if (str_contains($type, $kw)) { $isVehicle = true; break; }
+        }
+        if ($isVehicle) {
+            $rows = [
+                ['label' => 'Category', 'val' => $prop['propertyType'] ?: 'Vehicle'],
                 ['label' => 'Brand / Model', 'val' => $prop['rentalSubType'] ?: ($prop['propertyType'] ?: 'Vehicle')],
                 ['label' => 'Key Specs', 'val' => $prop['landmark'] ?: 'Well Maintained'],
                 ['label' => 'Condition', 'val' => $prop['furnishingStatus'] ?: 'Used - Good'],
                 ['label' => 'Location', 'val' => trim(explode(',', (string)($prop['location'] ?: 'Tenkasi'))[0])]
             ];
+        } else {
+            $rows = [
+                ['label' => 'Category', 'val' => $prop['propertyType'] ?: 'Classified'],
+                ['label' => 'Sub-Category', 'val' => $prop['rentalSubType'] ?: 'Standard'],
+                ['label' => 'Highlights', 'val' => $prop['landmark'] ?: 'Original Quality'],
+                ['label' => 'Condition', 'val' => $prop['furnishingStatus'] ?: 'Like New'],
+                ['label' => 'Location', 'val' => trim(explode(',', (string)($prop['location'] ?: 'Tenkasi'))[0])]
+            ];
         }
     }
-    return [
-        ['label' => 'Category', 'val' => $prop['propertyType'] ?: 'Classified'],
-        ['label' => 'Sub-Category', 'val' => $prop['rentalSubType'] ?: 'Standard'],
-        ['label' => 'Highlights', 'val' => $prop['landmark'] ?: 'Original Quality'],
-        ['label' => 'Condition', 'val' => $prop['furnishingStatus'] ?: 'Like New']
-    ];
+
+    if (!empty($prop['id'])) {
+        $custom = mithraGetCustomFieldsForAd($prop['id']);
+        foreach ($custom as $cf) {
+            $rows[] = $cf;
+        }
+    }
+    return $rows;
 }
 
 function mithraGetRelatedAds($currentAd, $allAds, $limit = 8) {
@@ -462,12 +506,20 @@ function mithraBuildSeoMeta($ad, $canonicalUrl, $images) {
     ];
 
     $priceVal = (float)($ad['price'] ?? 0);
+    $specsForSchema = [];
+    foreach (mithraGetSpecsRows($ad) as $sr) {
+        $specsForSchema[] = ['@type' => 'PropertyValue', 'name' => $sr['label'], 'value' => $sr['val']];
+    }
+    $validUntil = date('Y-m-d', strtotime('+45 days', strtotime((string)($ad['postedDate'] ?? 'now')) ?: time()));
+    $isVehicleCat = in_array($cat['id'], ['cars', 'bikes', 'commercial'], true);
+
     if (str_contains(strtolower((string)($ad['propertyType'] ?? '')), 'job')) {
         $itemSchema = [
             '@type' => 'JobPosting',
             'title' => $title,
             'description' => $descRaw ?: $metaDesc,
             'datePosted' => date('Y-m-d', strtotime((string)($ad['postedDate'] ?? 'now')) ?: time()),
+            'validThrough' => $validUntil,
             'hiringOrganization' => ['@type' => 'Organization', 'name' => $sellerName],
             'jobLocation' => [
                 '@type' => 'Place',
@@ -489,10 +541,12 @@ function mithraBuildSeoMeta($ad, $canonicalUrl, $images) {
             'url' => $canonicalUrl,
             'image' => $absImages,
             'datePosted' => date('Y-m-d', strtotime((string)($ad['postedDate'] ?? 'now')) ?: time()),
+            'additionalProperty' => $specsForSchema,
             'offers' => [
                 '@type' => 'Offer',
                 'price' => $priceVal > 0 ? $priceVal : 0,
                 'priceCurrency' => 'INR',
+                'priceValidUntil' => $validUntil,
                 'availability' => 'https://schema.org/InStock',
                 'url' => $canonicalUrl,
                 'seller' => ['@type' => 'Person', 'name' => $sellerName]
@@ -500,17 +554,19 @@ function mithraBuildSeoMeta($ad, $canonicalUrl, $images) {
         ];
     } else {
         $itemSchema = [
-            '@type' => 'Product',
+            '@type' => $isVehicleCat ? ['Product', 'Vehicle'] : 'Product',
             'name' => $title,
             'description' => $descRaw ?: $metaDesc,
             'category' => $cat['en'],
             'sku' => (string)($ad['id'] ?? ''),
             'image' => $absImages,
             'brand' => ['@type' => 'Brand', 'name' => $ad['rentalSubType'] ?: $cat['en']],
+            'additionalProperty' => $specsForSchema,
             'offers' => [
                 '@type' => 'Offer',
                 'price' => $priceVal > 0 ? $priceVal : 0,
                 'priceCurrency' => 'INR',
+                'priceValidUntil' => $validUntil,
                 'availability' => 'https://schema.org/InStock',
                 'itemCondition' => 'https://schema.org/UsedCondition',
                 'url' => $canonicalUrl,

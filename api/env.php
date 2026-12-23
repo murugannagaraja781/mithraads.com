@@ -26,7 +26,7 @@ function saveEnvFile($path, $v) {
 
     $content .= "# 3. White-Label Branding & Identity\n";
     $content .= "APP_NAME=\"" . ($v['APP_NAME'] ?? 'Tenkasi Dreams Land') . "\"\n";
-    $content .= "APP_TAGLINE=\"" . ($v['APP_TAGLINE'] ?? 'தென்காசி கனவுகள் - ரியல் எஸ்டேட் நிர்வாகம்') . "\"\n";
+    $content .= "APP_TAGLINE=\"" . ($v['APP_TAGLINE'] ?? 'MithraAds.com — Classified Marketplace Administration') . "\"\n";
     $content .= "APP_LOGO_EMOJI=\"" . ($v['APP_LOGO_EMOJI'] ?? '🏛️') . "\"\n";
     $content .= "APP_LOGO_URL=\"" . ($v['APP_LOGO_URL'] ?? '') . "\"\n";
     $content .= "APP_FAVICON_URL=\"" . ($v['APP_FAVICON_URL'] ?? '') . "\"\n";
@@ -70,7 +70,7 @@ function saveEnvFile($path, $v) {
     $content .= "OFFER_ACTIVE=" . ((!empty($v['OFFER_ACTIVE']) && ($v['OFFER_ACTIVE'] === true || $v['OFFER_ACTIVE'] === 'true')) ? 'true' : 'false') . "\n";
     $content .= "OFFER_UNLOCK_PRICE=" . ($v['OFFER_UNLOCK_PRICE'] ?? 10) . "\n";
     $content .= "OFFER_CONTACTS_COUNT=" . ($v['OFFER_CONTACTS_COUNT'] ?? 1) . "\n";
-    $content .= "OFFER_BANNER_TEXT=\"" . ($v['OFFER_BANNER_TEXT'] ?? 'சிறப்பு சலுகை: வெறும் ₹10 செலுத்தி உரிமையாளர் எண்ணை உடனே பெறலாம்!') . "\"\n";
+    $content .= "OFFER_BANNER_TEXT=\"" . ($v['OFFER_BANNER_TEXT'] ?? 'Special Offer: Unlock verified owner contact now for just ₹10!') . "\"\n";
 
     file_put_contents($path, $content);
 }
@@ -102,7 +102,7 @@ switch ($method) {
 
                 // White-Label & Branding
                 'APP_NAME' => $envData['APP_NAME'] ?? 'Tenkasi Dreams Land',
-                'APP_TAGLINE' => $envData['APP_TAGLINE'] ?? 'தென்காசி கனவுகள் - ரியல் எஸ்டேட் நிர்வாகம்',
+                'APP_TAGLINE' => $envData['APP_TAGLINE'] ?? 'MithraAds.com — Classified Marketplace Administration',
                 'APP_LOGO_EMOJI' => $envData['APP_LOGO_EMOJI'] ?? '🏛️',
                 'APP_LOGO_URL' => $envData['APP_LOGO_URL'] ?? '',
                 'APP_FAVICON_URL' => $envData['APP_FAVICON_URL'] ?? '',
@@ -145,7 +145,7 @@ switch ($method) {
                 'OFFER_ACTIVE' => strtolower((string)($envData['OFFER_ACTIVE'] ?? 'false')) === 'true',
                 'OFFER_UNLOCK_PRICE' => (int)($envData['OFFER_UNLOCK_PRICE'] ?? 10),
                 'OFFER_CONTACTS_COUNT' => (int)($envData['OFFER_CONTACTS_COUNT'] ?? 1),
-                'OFFER_BANNER_TEXT' => $envData['OFFER_BANNER_TEXT'] ?? 'சிறப்பு சலுகை: வெறும் ₹10 செலுத்தி உரிமையாளர் எண்ணை உடனே பெறலாம்!'
+                'OFFER_BANNER_TEXT' => $envData['OFFER_BANNER_TEXT'] ?? 'Special Offer: Unlock verified owner contact now for just ₹10!'
             ],
             'raw' => $rawContent,
             'env_file_path' => $envPath
@@ -179,7 +179,7 @@ switch ($method) {
 
                         sendResponse([
                             'success' => true,
-                            'message' => 'படம் வெற்றிகரமாக பதிவேற்றப்பட்டது! (Image uploaded successfully)',
+                            'message' => 'Image uploaded successfully!',
                             'url' => $relativeUrl,
                             'type' => $type
                         ]);
@@ -204,13 +204,13 @@ switch ($method) {
 
                     sendResponse([
                         'success' => true,
-                        'message' => 'படம் வெற்றிகரமாக பதிவேற்றப்பட்டது! (Image saved)',
+                        'message' => 'Image saved successfully!',
                         'url' => $relativeUrl,
                         'type' => $type
                     ]);
                 }
             }
-            sendResponse(['success' => false, 'message' => 'படம் பதிவேற்றம் தோல்வி (Image upload failed)'], 400);
+            sendResponse(['success' => false, 'message' => 'Image upload failed'], 400);
         }
 
         // 2. Action: Test Database Connection
@@ -232,14 +232,14 @@ switch ($method) {
                 sendResponse([
                     'success' => true,
                     'connected' => true,
-                    'message' => "MySQL டேட்டாபேஸ் இணைப்பு வெற்றிகரமாக முடிந்தது! (Connected to MySQL $version successfully)",
+                    'message' => "Connected to MySQL $version cleanly",
                     'server_info' => "MySQL $version on $host:$port/$name"
                 ]);
             } catch (Exception $e) {
                 sendResponse([
                     'success' => false,
                     'connected' => false,
-                    'message' => "டேட்டாபேஸ் இணைப்பு தோல்வி: " . $e->getMessage(),
+                    'message' => "Database connection failed: " . $e->getMessage(),
                     'error_details' => $e->getMessage()
                 ], 400);
             }
@@ -256,7 +256,7 @@ switch ($method) {
 
             sendResponse([
                 'success' => true,
-                'message' => '.env கோப்பு வெற்றிகரமாக புதுப்பிக்கப்பட்டது! (.env saved successfully)'
+                'message' => '.env configuration saved successfully!'
             ]);
         }
 
@@ -272,7 +272,7 @@ switch ($method) {
                 'SUPER_ADMIN_PASS' => '000003',
                 'SESSION_LIFETIME_HOURS' => '24',
                 'APP_NAME' => 'Tenkasi Dreams Land',
-                'APP_TAGLINE' => 'தென்காசி கனவுகள் - ரியல் எஸ்டேட் நிர்வாகம்',
+                'APP_TAGLINE' => 'MithraAds.com — Classified Marketplace Administration',
                 'APP_LOGO_EMOJI' => '🏛️',
                 'APP_LOGO_URL' => '',
                 'APP_FAVICON_URL' => '',
@@ -304,14 +304,14 @@ switch ($method) {
                 'OFFER_ACTIVE' => false,
                 'OFFER_UNLOCK_PRICE' => 10,
                 'OFFER_CONTACTS_COUNT' => 1,
-                'OFFER_BANNER_TEXT' => 'சிறப்பு சலுகை: வெறும் ₹10 செலுத்தி உரிமையாளர் எண்ணை உடனே பெறலாம்!'
+                'OFFER_BANNER_TEXT' => 'Special Offer: Unlock verified owner contact now for just ₹10!'
             ];
             saveEnvFile($envPath, $defaults);
             loadEnvFile($envPath);
 
             sendResponse([
                 'success' => true,
-                'message' => 'அமைப்புகள் ஆரம்ப நிலைக்கு மாற்றப்பட்டன (Reset to default .env)!',
+                'message' => 'Reset to default .env cleanly!',
                 'config' => $defaults
             ]);
         }
@@ -326,7 +326,7 @@ switch ($method) {
 
         sendResponse([
             'success' => true,
-            'message' => 'ஒயிட் லேபில் மற்றும் சுற்றுச்சூழல் அமைப்புகள் வெற்றிகரமாக சேமிக்கப்பட்டன! (White-label settings saved)',
+            'message' => 'White-label and environment settings saved!',
             'config' => $merged
         ]);
         break;

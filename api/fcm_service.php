@@ -180,13 +180,13 @@ function sendFcmNotification($target, $title, $body, $data = [], $isTopic = true
  * Trigger high-priority Super Admin alert when a user submits a new property ad
  */
 function sendAdminNewAdNotification($property) {
-    $title = '🔔 புதிய விளம்பரம் அப்ரூவலுக்கு வந்துள்ளது!';
-    $sellerName = $property['sellerName'] ?? $property['contactPhone'] ?? 'பயனர்';
+    $title = 'Pending Ad Review Required!';
+    $sellerName = $property['sellerName'] ?? $property['contactPhone'] ?? 'User';
     $sellerPhone = $property['sellerPhone'] ?? $property['contactPhone'] ?? '';
-    $adTitle = $property['title'] ?? 'புதிய விளம்பரம்';
+    $adTitle = $property['title'] ?? 'New Listing';
     $price = isset($property['price']) ? '₹' . number_format((float)$property['price']) : '';
 
-    $body = "{$sellerName} ({$sellerPhone}) என்பவர் '{$adTitle}' ({$price}) என்ற புதிய விளம்பரத்தை பதிவிட்டுள்ளார். உடனே சரிபார்க்கவும்!";
+    $body = "{$sellerName} ({$sellerPhone}) posted '{$adTitle}' ({$price}). Review and moderate now.";
 
     $data = [
         'type' => 'new_property_ad',

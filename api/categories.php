@@ -15,6 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 }
 
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/core/rbac.php';
 
 $categoriesFile = DATA_DIR . '/categories.json';
 
@@ -170,14 +171,29 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if ($method === 'GET') {
     $categories = getCategories($categoriesFile, $defaultCategories);
     $loginMethod = defined('LOGIN_METHOD') ? LOGIN_METHOD : ($_ENV['LOGIN_METHOD'] ?? 'both');
+    $customFieldsByCategory = [];
+    $pdo = getDbConnection();
+    if ($pdo) {
+        try {
+            $cfRows = $pdo->query("SELECT * FROM `category_custom_fields` WHERE `is_active` = 1 ORDER BY `display_order` ASC, `id` ASC")->fetchAll(PDO::FETCH_ASSOC);
+            foreach ($cfRows as $row) {
+                $catKey = $row['category_id'];
+                $row['options'] = $row['options_json'] ? json_decode($row['options_json'], true) : [];
+                $customFieldsByCategory[$catKey][] = $row;
+            }
+        } catch (Exception $e) {}
+    }
     sendResponse([
         'success' => true,
         'categories' => $categories,
+        'customFieldsByCategory' => $customFieldsByCategory,
         'loginMethod' => $loginMethod
     ]);
 }
 
 if ($method === 'POST') {
+    $pdo = getDbConnection();
+    $actor = $pdo ? requirePermission($pdo, 'categories', 'edit') : null;
     $input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
     
     // Update category by ID
@@ -224,6 +240,13 @@ if ($method === 'POST') {
     
     if ($updated) {
         file_put_contents($categoriesFile, json_encode($current, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+        if ($pdo) {
+            try {
+                $uStmt = $pdo->prepare("UPDATE `categories` SET `name` = COALESCE(NULLIF(?, ''), `name`), `name_ta` = COALESCE(NULLIF(?, ''), `name_ta`), `image` = COALESCE(NULLIF(?, ''), `image`), `description` = COALESCE(NULLIF(?, ''), `description`) WHERE `id` = ?");
+                $uStmt->execute([$newNameEn, $newNameTa, $newImage, $newBadge, $catId]);
+                logAudit($pdo, $actor, 'update_category_legacy', 'categories', 'category', $catId, null, ['image' => $newImage, 'nameEn' => $newNameEn]);
+            } catch (Exception $e) {}
+        }
         sendResponse([
             'success' => true,
             'message' => 'Category image & details saved successfully!',
